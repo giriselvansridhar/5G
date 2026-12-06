@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
   <span class="brand">5G visual revision</span>
   <span class="q" id="qlabel">Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks</span>
   <label for="qpick" style="position:absolute;left:-9999px">Question</label>
-  <select id="qpick"><option value="q1">Q1 · FDMA, TDMA, CDMA</option><option value="q2">Q2 · Advantages of TDMA</option><option value="q4">Q4 · Working principle of FDMA</option><option value="q5">Q5 · Key features of 5G</option><option value="q6">Q6 · 4G vs 5G</option><option value="m1">8M · Use cases of 5G</option><option value="qpsk">8M · QPSK</option><option value="chal">8M · Challenges and opportunities</option><option value="ofdm">8M · OFDM</option><option value="qam">8M · QAM</option><option value="cdma">12M · CDMA with example</option><option value="edge">Q3 · Edge computing</option><option value="slice">Q7 + 8M · Network slicing</option><option value="sdn">12M + 8M · SDN and NFV</option><option value="ran">8M · RAN</option><option value="cran">12M · C-RAN</option><option value="nr">Q1 · NR and numerology</option><option value="mimo">8M · Massive MIMO + HetNets</option><option value="beam">12M · Beamforming</option><option value="cells">8M · Small cells</option><option value="mmw">8M · mmWave propagation</option></select>
+  <select id="qpick"><option value="q1">Q1 · FDMA, TDMA, CDMA</option><option value="q2">Q2 · Advantages of TDMA</option><option value="q4">Q4 · Working principle of FDMA</option><option value="q5">Q5 · Key features of 5G</option><option value="q6">Q6 · 4G vs 5G</option><option value="m1">8M · Use cases of 5G</option><option value="qpsk">8M · QPSK</option><option value="chal">8M · Challenges and opportunities</option><option value="ofdm">8M · OFDM</option><option value="qam">8M · QAM</option><option value="cdma">12M · CDMA with example</option><option value="edge">Q3 · Edge computing</option><option value="slice">Q7 + 8M · Network slicing</option><option value="sdn">12M + 8M · SDN and NFV</option><option value="ran">8M · RAN</option><option value="cran">12M · C-RAN</option><option value="nr">Q1 · NR and numerology</option><option value="mimo">8M · Massive MIMO + HetNets</option><option value="beam">12M · Beamforming</option><option value="cells">8M · Small cells</option><option value="mmw">8M · mmWave propagation</option><option value="secfw">Q2 · Security framework + IMSI</option><option value="auth">8M · Authentication</option><option value="secsc">Q3 + 8M · Security scenario</option><option value="ota">8M · Secure OTA updates</option><option value="iot">12M + 8M · 5G-IoT, LPWAN, smart cities</option><option value="health">Q4 + 12M · Healthcare and smart cities</option><option value="v2x">8M · Autonomous vehicles, V2V</option><option value="arvr">12M · AR/VR</option></select>
 </header>
 <style>
 .ubar{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px);background:var(--zone);border-bottom:1px solid var(--line);scrollbar-width:none}
@@ -1083,6 +1083,258 @@ Infrastructure      switches, routers, gNB (forward only)</div>
   <div class="bd"><div class="qs" id="qs-mmw"></div><button class="chip" id="qreset-mmw" style="margin-top:14px">Reset quiz</button></div>
 </section>
 
+<style>
+.htg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hth{margin:10px 0 6px;font-weight:600}
+.ht{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:opacity .2s}
+.ht.dim{opacity:.25}
+.ht b{font-weight:600;font-size:15px}
+.tg{font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.tg-eMBB{background:color-mix(in srgb,var(--u1) 18%,var(--bg));color:var(--u1)}
+.tg-URLLC{background:color-mix(in srgb,var(--u2) 18%,var(--bg));color:var(--u2)}
+.tg-mMTC{background:color-mix(in srgb,var(--u4) 22%,var(--bg));color:var(--u4)}
+.lim{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--u2);z-index:1}
+#cmp2 .bar .v{min-width:150px}
+@media(max-width:600px){.htg{grid-template-columns:minmax(0,1fr)}#cmp2 .bar .v{min-width:0;white-space:normal;font-size:13px}}
+</style>
+<section class="slide" id="secfw-1" data-q="secfw" aria-label="5G hides who you are, even from fake towers">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 4 · Security framework + IMSI protection (4–6 marks)</span>
+    <h2>5G hides who you are, even from fake towers</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Framework (3GPP TS 33.501):</b> UE (USIM/eSIM with key K) ↔ serving network (AMF, SEAF) ↔ home network (AUSF, UDM/ARPF).</p>
+    <ol class="pts">
+      <li><b>Authentication:</b> 5G-AKA or EAP-AKA′ (EAP-TLS for IoT). <b>Mutual</b>: the UE checks the network too, so fake base stations fail. The home network confirms every authentication, even when roaming.</li>
+      <li><b>Privacy:</b> temporary 5G-GUTI changed often; identity and location not linkable.</li>
+      <li><b>IMSI protection:</b> the permanent ID (<b>SUPI</b>) is never sent in clear. The UE encrypts it with the home network's public key → <b>SUCI</b>. Only the home network (SIDF in UDM) can decrypt it. This defeats IMSI catchers.</li>
+      <li><b>Confidentiality and integrity:</b> 128-bit NEA/NIA (AES, SNOW 3G, ZUC) on control and user planes.</li>
+      <li><b>Mitigation:</b> slice isolation, SDN monitoring against DoS and signaling storms, secure OTA, AI intrusion detection, SEPP for roaming.</li>
+    </ol>
+    <p class="note"><b>Remember:</b> SUPI = permanent, SUCI = concealed SUPI, GUTI = temporary.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c23"></canvas></div>
+    <div class="chips" role="group" aria-label="Generation"><button class="chip" data-im="4" aria-pressed="false">4G: IMSI in clear</button><button class="chip" data-im="5" aria-pressed="true">5G: SUCI</button></div>
+    <p class="figcap">A fake tower (IMSI catcher) listens to the air. In 4G it can read the permanent ID; in 5G it only sees encrypted SUCI.</p>
+  </div>
+</section>
+<section class="slide wide" id="secfw-quiz" data-q="secfw" aria-label="Quiz secfw">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: Security framework + IMSI protection</h2>
+    <p class="score" id="score-secfw" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-secfw"></div><button class="chip" id="qreset-secfw" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="auth-1" data-q="auth" aria-label="5G-AKA: phone and network prove themselves to each other">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 4 · Authentication (8 marks)</span>
+    <h2>5G-AKA: phone and network prove themselves to each other</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Basics:</b> authentication = who you are; authorization = what you may use; access control enforces it. Cellular networks use <b>AKA</b> (Authentication and Key Agreement).</p>
+    <p class="note" style="margin:0 0 10px"><b>Entities:</b> UE (USIM/eSIM: key K, SUPI) → serving network (AMF + SEAF) → home network (AUSF + UDM/ARPF).</p>
+    <ol class="pts" id="authsteps"></ol>
+    <div class="scroll"><table><thead><tr><th>Challenge</th><th>How authentication fixes it</th></tr></thead><tbody>
+      <tr><td>Fake base stations</td><td>mutual authentication via AUTN</td></tr>
+      <tr><td>IMSI catching, tracking</td><td>SUCI + frequent 5G-GUTI</td></tr>
+      <tr><td>Roaming fraud</td><td>home network confirms every authentication</td></tr>
+      <tr><td>Eavesdropping, tampering</td><td>AKA keys feed NEA/NIA encryption and integrity</td></tr>
+      <tr><td>Massive IoT, Wi-Fi access</td><td>EAP framework, EAP-TLS certificates</td></tr>
+      <tr><td>SIM cloning</td><td>keys never leave the UICC/eSIM</td></tr></tbody></table></div>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c24"></canvas></div>
+    <div class="chips"><button class="chip" id="aprev">← Step</button><button class="chip" id="anext">Step →</button><button class="chip" id="aauto" aria-pressed="true">Auto play</button></div>
+    <p class="note" id="adesc" aria-live="polite"></p>
+  </div>
+</section>
+<section class="slide wide" id="auth-quiz" data-q="auth" aria-label="Quiz auth">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: Authentication</h2>
+    <p class="score" id="score-auth" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-auth"></div><button class="chip" id="qreset-auth" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="secsc-1" data-q="secsc" aria-label="Fulfilling 5G security demands: a smart hospital">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 4 · Security demands with a scenario (appears twice)</span>
+    <h2>Fulfilling 5G security demands: a smart hospital</h2></div>
+  <div class="bd">
+    <p class="lead">Pick a scenario, list each security demand, the risk, and the 5G fix. Use the hospital for 4–6 marks; add the factory for 8 marks.</p>
+    <p style="margin:0 0 4px;font-weight:600">Second scenario: smart factory on private 5G</p>
+    <ol class="pts">
+      <li><b>Access only for factory devices:</b> EAP-TLS certificates or SIM-based 5G-AKA.</li>
+      <li><b>Isolation:</b> private network / dedicated slice; separate URLLC slice for robots.</li>
+      <li><b>Confidentiality and integrity:</b> NEA/NIA protect robot commands.</li>
+      <li><b>Availability:</b> SDN monitoring, rate limiting against DoS and signaling storms.</li>
+      <li><b>Edge security:</b> MEC keeps production data inside the factory.</li>
+      <li><b>Threat detection:</b> AI intrusion detection; protect ML models from poisoning.</li>
+      <li><b>Device integrity:</b> signed, encrypted OTA updates, secure boot, no hard-coded passwords.</li>
+      <li><b>Virtualization security:</b> hardened hypervisors, VNF verification (FCAPS).</li>
+    </ol>
+  </div>
+  <div class="figwrap">
+    <p style="margin:0 0 6px;font-weight:600">Smart hospital: say the fix, then tap to check</p>
+    <div class="scroll"><table class="rc"><thead><tr><th>Demand</th><th>Risk</th><th>5G fix</th></tr></thead><tbody id="sctab"></tbody></table></div>
+    <div class="chips"><button class="chip" id="scall">Reveal all</button><button class="chip" id="schide">Hide all</button></div>
+  </div>
+</section>
+<section class="slide wide" id="secsc-quiz" data-q="secsc" aria-label="Quiz secsc">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: Security demands with a scenario</h2>
+    <p class="score" id="score-secsc" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-secsc"></div><button class="chip" id="qreset-secsc" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="ota-1" data-q="ota" aria-label="Secure OTA: only genuine updates get installed">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 4 · Secure OTA updates (8 marks)</span>
+    <h2>Secure OTA: only genuine updates get installed</h2></div>
+  <div class="bd">
+    <p class="lead"><b>OTA update:</b> wireless delivery of firmware, OS, software or config to phones, IoT devices and network equipment; automatic (pushed) or manual (user accepts). IoT: edge-to-cloud or gateway-to-cloud.</p>
+    <ol class="pts">
+      <li><b>Code signing:</b> vendor signs with a private key; device verifies with the public key.</li>
+      <li><b>Hash check:</b> SHA-256 confirms nothing was altered.</li>
+      <li><b>Encrypted delivery:</b> TLS channel and encrypted image.</li>
+      <li><b>Mutual authentication</b> between device and update server.</li>
+      <li><b>Secure boot / chain of trust</b> from a hardware root of trust.</li>
+      <li><b>Anti-rollback:</b> blocks older vulnerable versions.</li>
+      <li><b>A/B partitions:</b> if the update fails, boot the old working image.</li>
+      <li><b>Staged rollout:</b> small, tested updates to a few devices first.</li>
+    </ol>
+    <p class="note"><b>Contribution:</b> integrity (only genuine code runs), reliability (no bricked devices, fast patching of millions of IoT devices), availability, trust in remote devices like cars and sensors.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c25"></canvas></div>
+    <div class="chips" role="group" aria-label="Update"><button class="chip" data-ot="g" aria-pressed="true">Genuine update</button><button class="chip" data-ot="t" aria-pressed="false">Tampered update</button></div>
+    <p class="figcap">A tampered update fails the signature check, so it is never installed.</p>
+  </div>
+</section>
+<section class="slide wide" id="ota-quiz" data-q="ota" aria-label="Quiz ota">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: Secure OTA updates</h2>
+    <p class="score" id="score-ota" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-ota"></div><button class="chip" id="qreset-ota" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="iot-1" data-q="iot" aria-label="5G turns billions of sensors into one IoT network">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 5 · 5G-IoT + LPWAN (12 marks) · smart cities and industry (8 marks)</span>
+    <h2>5G turns billions of sensors into one IoT network</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Why 5G:</b> mMTC (1M devices/km²), URLLC (1 ms), eMBB, plus slicing and MEC. Architecture: sensors → IoT gateway → 5G gNB → cloud/edge → application. Core functions: AMF, AUSF, NSSF, PCF, NEF.</p>
+    <p class="note" style="margin:0 0 10px"><b>Requirements:</b> ~1 ms for critical uses, low energy, ~25 Mbps for AR/VR, strong security, mobility. <b>IoT traits:</b> availability, mobility, scalability, security, performance.</p>
+    <p style="margin:0 0 4px;font-weight:600">LPWAN: low power, wide area (2–1000 km), ≤200 kbps, 10–1000 B packets, star topology</p>
+    <div class="scroll"><table><thead><tr><th>Tech</th><th>Spectrum</th><th>Notes</th></tr></thead><tbody>
+      <tr><td><b>NB-IoT</b></td><td>licensed, 3GPP</td><td>200 kHz, ~200 kbps, on LTE/GSM; part of 5G mMTC</td></tr>
+      <tr><td><b>LTE-M</b></td><td>licensed, 3GPP</td><td>more bandwidth, mobility, voice</td></tr>
+      <tr><td><b>Sigfox</b></td><td>unlicensed</td><td>ultra-narrowband</td></tr>
+      <tr><td><b>LoRaWAN</b></td><td>unlicensed</td><td>long range, private networks</td></tr></tbody></table></div>
+    <p style="margin:10px 0 4px;font-weight:600">How LPWAN supports 5G</p>
+    <ol class="pts"><li>NB-IoT and LTE-M are officially 5G mMTC.</li><li>Carries low-rate traffic, freeing NR for eMBB/URLLC.</li><li>Deep indoor and rural coverage.</li><li>10-year battery (PSM, eDRX); cheap devices, 1M/km².</li><li>Runs in an IoT slice with SIM security; LoRa joins via gateways.</li></ol>
+    <p class="note"><b>Smart city:</b> traffic, CCTV, smart grid, lighting, parking, waste. <b>Industry 4.0:</b> URLLC robots/AGVs, predictive maintenance, AR for technicians, private 5G, digital twins. <b>Challenges:</b> cost, data, security, privacy, standards.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c26"></canvas></div>
+    <p class="figcap">Many tiny sensor messages flow through the gateway and the 5G cell to the cloud and the app.</p>
+  </div>
+</section>
+<section class="slide wide" id="iot-quiz" data-q="iot" aria-label="Quiz iot">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: smart cities and industry</h2>
+    <p class="score" id="score-iot" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-iot"></div><button class="chip" id="qreset-iot" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="health-1" data-q="health" aria-label="5G in hospitals and cities, by use case">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 5 · Healthcare (4–6) + healthcare and smart cities (12 marks)</span>
+    <h2>5G in hospitals and cities, by use case</h2></div>
+  <div class="bd">
+    <p style="margin:0 0 4px;font-weight:600">Healthcare</p>
+    <ol class="pts">
+      <li><b>Remote patient monitoring:</b> wearables stream ECG, glucose, SpO₂ (mMTC).</li>
+      <li><b>Connected ambulance:</b> live video and vitals to the hospital en route.</li>
+      <li><b>HD telemedicine</b> for rural patients (eMBB).</li>
+      <li><b>Remote / robotic surgery:</b> 1 ms + haptics (URLLC).</li>
+      <li><b>AR/VR:</b> surgical training, remote experts, therapy, help for the blind.</li>
+      <li><b>Large files:</b> MRI and CT scans in seconds (eMBB).</li>
+      <li><b>Smart hospital:</b> asset tracking, prescription management, AI video analytics, edge processing.</li>
+    </ol>
+    <p style="margin:8px 0 4px;font-weight:600">Smart cities</p>
+    <ol class="pts">
+      <li>Smart traffic: connected signals, green lights for ambulances.</li>
+      <li>Public safety: HD CCTV, real-time emergency response.</li>
+      <li>Smart energy: smart grids and meters, streetlights that dim.</li>
+      <li>Environment: air, flood and bin sensors on NB-IoT.</li>
+      <li>Smart parking, connected buses, autonomous shuttles.</li>
+      <li>Citizen services: public 5G hotspots, digital kiosks.</li>
+    </ol>
+    <p class="note"><b>Enablers:</b> mMTC sensors, URLLC control, eMBB video, MEC, slicing. <b>Challenges:</b> cost, data, cybersecurity, privacy, standards, acceptance.</p>
+  </div>
+  <div class="figwrap">
+    <div class="chips" role="group" aria-label="Filter by use case" style="margin-top:0"><button class="chip" data-hf="all" aria-pressed="true">All</button><button class="chip" data-hf="eMBB" aria-pressed="false">eMBB</button><button class="chip" data-hf="URLLC" aria-pressed="false">URLLC</button><button class="chip" data-hf="mMTC" aria-pressed="false">mMTC</button></div>
+    <div class="htiles" id="htiles"></div>
+    <p class="figcap">Tap a use case to see which applications depend on it.</p>
+  </div>
+</section>
+<section class="slide wide" id="health-quiz" data-q="health" aria-label="Quiz health">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: Healthcare</h2>
+    <p class="score" id="score-health" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-health"></div><button class="chip" id="qreset-health" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="v2x-1" data-q="v2x" aria-label="5G lets cars talk to cars, lights, people and the cloud">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 5 · Autonomous vehicles and V2V (8 marks)</span>
+    <h2>5G lets cars talk to cars, lights, people and the cloud</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Needs:</b> terabytes of sensor data; safety messages under ~10 ms (ideally 1 ms) and very high reliability, even at speed.</p>
+    <ol class="pts">
+      <li><b>V2V:</b> cars share speed, position, braking directly over NR sidelink (PC5).</li>
+      <li><b>V2I:</b> traffic lights, signs, toll booths.</li>
+      <li><b>V2P:</b> warnings to pedestrians' phones.</li>
+      <li><b>V2N:</b> cloud services, HD maps, traffic updates.</li>
+    </ol>
+    <p style="margin:8px 0 4px;font-weight:600">How 5G helps</p>
+    <ol class="pts"><li>URLLC: ~1 ms for emergency braking.</li><li>eMBB: HD maps, sensor sharing, infotainment.</li><li>MEC: decisions next to the road.</li><li>Slicing: a guaranteed V2X slice.</li><li>Precise positioning with mmWave beams.</li></ol>
+    <p class="note"><b>V2V uses:</b> collision warning, intersection assist, <b>platooning</b>, cooperative lane change, see-through, blind-spot alerts, remote driving. <b>Challenges:</b> coverage gaps, fake messages, privacy, roadside unit cost, standards.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c27"></canvas></div>
+    <div class="chips" role="group" aria-label="Link"><button class="chip" data-vx="V2V" aria-pressed="true">V2V</button><button class="chip" data-vx="V2I" aria-pressed="false">V2I</button><button class="chip" data-vx="V2P" aria-pressed="false">V2P</button><button class="chip" data-vx="V2N" aria-pressed="false">V2N</button></div>
+    <p class="figcap">Pick a link type. In V2V the front car warns the car behind the moment it brakes.</p>
+  </div>
+</section>
+<section class="slide wide" id="v2x-quiz" data-q="v2x" aria-label="Quiz v2x">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: Autonomous vehicles and V2V</h2>
+    <p class="score" id="score-v2x" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-v2x"></div><button class="chip" id="qreset-v2x" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="arvr-1" data-q="arvr" aria-label="AR/VR breaks on 4G; 5G makes it smooth and light">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 5 · AR/VR challenges and 5G (12 marks)</span>
+    <h2>AR/VR breaks on 4G; 5G makes it smooth and light</h2></div>
+  <div class="bd">
+    <p class="lead"><b>AR/VR needs:</b> 25 Mbps to several Gbps, motion-to-photon latency under ~20 ms (under 10 ms for cloud rendering), stable link, mobility.</p>
+    <p style="margin:0 0 4px;font-weight:600">Challenges on 4G / Wi-Fi</p>
+    <ol class="pts"><li>High latency (30–50 ms) → lag and motion sickness.</li><li>Limited bandwidth for 360° high-resolution video.</li><li>Jitter, packet loss, crowded venues.</li><li>Heavy, costly headsets doing all the rendering.</li><li>Limited mobility (small Wi-Fi range).</li><li>No guaranteed QoS.</li><li>Privacy: video, location, eye-tracking, biometrics.</li></ol>
+    <div class="scroll"><table><thead><tr><th>Challenge</th><th>5G solution</th></tr></thead><tbody>
+      <tr><td>Latency</td><td>URLLC, mini-slots, ~1 ms air latency</td></tr>
+      <tr><td>Bandwidth</td><td>eMBB up to 20 Gbps, mmWave</td></tr>
+      <tr><td>Heavy headsets</td><td>MEC renders at the edge → light headsets</td></tr>
+      <tr><td>Crowds</td><td>massive MIMO, beamforming, small cells</td></tr>
+      <tr><td>QoS</td><td>a dedicated XR slice</td></tr>
+      <tr><td>Privacy</td><td>5G encryption, SUCI, data kept at the edge</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:10px"><b>Examples:</b> live sports in VR, AR navigation, AR-guided factory repair, VR classrooms, multiplayer AR games.</p>
+  </div>
+  <div class="figwrap">
+    <div class="cmp" id="cmp2"></div>
+    <p class="figcap">Approximate figures. The dashed line is the ~20 ms limit before people feel motion sickness.</p>
+  </div>
+</section>
+<section class="slide wide" id="arvr-quiz" data-q="arvr" aria-label="Quiz arvr">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: AR/VR challenges and 5G</h2>
+    <p class="score" id="score-arvr" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-arvr"></div><button class="chip" id="qreset-arvr" style="margin-top:14px">Reset quiz</button></div>
+</section>
+
 <section class="slide wide" id="all-quiz" data-q="all" aria-label="Final test: all quizzes">
   <div class="hd"><span class="tag">Final test · every quiz question</span>
     <h2>Test yourself on everything</h2>
@@ -1162,14 +1414,14 @@ const bits=[-1,1,0,1];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,t=0,mode0='fdma',sel=-1;
 
-const QM={ran:'Unit 2 · 8 marks · Radio Access Network and applications',cran:'Unit 2 · 12 marks · C-RAN architecture and benefits',nr:'Unit 3 · 4–6 marks · NR interface and numerology',mimo:'Unit 3 · 8 marks · Massive MIMO and HetNets',beam:'Unit 3 · 12 marks · Beamforming architecture and techniques',cells:'Unit 3 · 8 marks · Small cells',mmw:'Unit 3 · 8 marks · mmWave propagation and deployment',q1:'Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks',q2:'Unit 1 · Q2 · Advantages of TDMA · 4–6 marks',q4:'Unit 1 · Q4 · Working principle of FDMA · 4–6 marks',q5:'Unit 1 · Q5 · Key features of 5G · 4–6 marks',q6:'Unit 1 · Q6 · Difference between 4G and 5G · 4–6 marks',m1:'Unit 1 · 8 marks · Use cases of 5G',qpsk:'Unit 1 · 8 marks · QPSK',chal:'Unit 1 · 8 marks · Challenges and opportunities in 5G',ofdm:'Unit 1 · 8 marks · OFDM',qam:'Unit 1 · 8 marks · QAM',cdma:'Unit 1 · 12 marks · CDMA principle with example',all:'Final test · every quiz question in one place',edge:'Unit 2 · Q3 · Edge computing · 4–6 marks',slice:'Unit 2 · Q7 (4–6) + 8 marks · Network slicing',sdn:'Unit 2 · 12 marks + 8 marks · SDN architecture, role in slicing, NFV'};
+const QM={secfw:'Unit 4 · 4–6 marks · Security framework, privacy, IMSI protection',auth:'Unit 4 · 8 marks · Authentication mechanisms',secsc:'Unit 4 · 4–6 and 8 marks · Security demands with a scenario',ota:'Unit 4 · 8 marks · Secure OTA updates',iot:'Unit 5 · 12 + 8 marks · 5G-IoT, LPWAN, smart cities, industry',health:'Unit 5 · 4–6 + 12 marks · Healthcare and smart cities',v2x:'Unit 5 · 8 marks · Autonomous vehicles and V2V',arvr:'Unit 5 · 12 marks · AR/VR challenges and 5G',ran:'Unit 2 · 8 marks · Radio Access Network and applications',cran:'Unit 2 · 12 marks · C-RAN architecture and benefits',nr:'Unit 3 · 4–6 marks · NR interface and numerology',mimo:'Unit 3 · 8 marks · Massive MIMO and HetNets',beam:'Unit 3 · 12 marks · Beamforming architecture and techniques',cells:'Unit 3 · 8 marks · Small cells',mmw:'Unit 3 · 8 marks · mmWave propagation and deployment',q1:'Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks',q2:'Unit 1 · Q2 · Advantages of TDMA · 4–6 marks',q4:'Unit 1 · Q4 · Working principle of FDMA · 4–6 marks',q5:'Unit 1 · Q5 · Key features of 5G · 4–6 marks',q6:'Unit 1 · Q6 · Difference between 4G and 5G · 4–6 marks',m1:'Unit 1 · 8 marks · Use cases of 5G',qpsk:'Unit 1 · 8 marks · QPSK',chal:'Unit 1 · 8 marks · Challenges and opportunities in 5G',ofdm:'Unit 1 · 8 marks · OFDM',qam:'Unit 1 · 8 marks · QAM',cdma:'Unit 1 · 12 marks · CDMA principle with example',all:'Final test · every quiz question in one place',edge:'Unit 2 · Q3 · Edge computing · 4–6 marks',slice:'Unit 2 · Q7 (4–6) + 8 marks · Network slicing',sdn:'Unit 2 · 12 marks + 8 marks · SDN architecture, role in slicing, NFV'};
 const pick=document.getElementById('qpick');let curQ='',onSlide=null;
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'});};
 const mark=()=>{cur=Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));const q=slides[cur]?.dataset.q||'q1';if(q!==curQ){curQ=q;dots.innerHTML=slides.map((s,i)=>s.dataset.q===q?`<button aria-label="Go to slide ${i+1}" data-i="${i}"><i></i></button>`:'').join('');document.getElementById('qlabel').textContent=QM[q];if(typeof setUnit==='function')setUnit(q);}
 [...dots.children].forEach(b=>b.setAttribute('aria-current',+b.dataset.i===cur));{const qsl=slides.filter(x=>x.dataset.q===curQ);document.getElementById('count').textContent=(qsl.indexOf(slides[cur])+1)+' / '+qsl.length;}document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===slides.length-1;if(onSlide)onSlide(cur);};
 pick.addEventListener('change',()=>go(slides.findIndex(s=>s.dataset.q===pick.value)));
 const QL={};[...pick.options].forEach(o=>QL[o.value]=o.textContent);
-const UNIT=q=>({edge:2,slice:2,sdn:2,ran:2,cran:2,nr:3,mimo:3,beam:3,cells:3,mmw:3,all:'T'})[q]||1;
+const UNIT=q=>({edge:2,slice:2,sdn:2,secfw:4,auth:4,secsc:4,ota:4,iot:5,health:5,v2x:5,arvr:5,ran:2,cran:2,nr:3,mimo:3,beam:3,cells:3,mmw:3,all:'T'})[q]||1;
 const QORD=[...new Set(slides.map(x=>x.dataset.q))];
 const UNITS=[...new Set(QORD.map(UNIT))];
 const ubar=document.getElementById('ubar');let curU=null;
@@ -1475,6 +1727,62 @@ QQ.mmw=[
 ['Oxygen absorption peaks near…',['60 GHz','6 GHz','600 GHz'],0,'Rain and water vapour also absorb.'],
 ['mmWave links are mostly…',['Line-of-sight','Through walls easily','Global coverage'],0,'Poor penetration and blockage.'],
 ['Which is a typical mmWave deployment?',['Stadiums and fixed wireless access','Wide rural coverage only','Submarines'],0,'Also dense urban hotspots and backhaul.']];
+QQ.secfw=[
+['What is SUPI?',['The permanent subscriber ID','A temporary ID','An encryption key'],0,'Like the IMSI in 4G.'],
+['What is SUCI?',['SUPI encrypted with the home network public key','A tower ID','A slice name'],0,'It hides the permanent ID over the air.'],
+['Who can decrypt SUCI?',['Only the home network (SIDF in UDM)','Any tower','The phone maker'],0,'So IMSI catchers see nothing useful.'],
+['Which ID is temporary and changed often?',['5G-GUTI','SUPI','IMEI'],0,'It stops tracking.'],
+['Why does mutual authentication matter?',['The UE also checks the network, so fake towers fail','It saves battery','It speeds up downloads'],0,'2G had no mutual authentication.'],
+['Which algorithms protect 5G data?',['NEA/NIA (AES, SNOW 3G, ZUC)','MP3 and JPEG','QPSK and QAM'],0,'128-bit encryption and integrity.']];
+QQ.auth=[
+['What does AKA stand for?',['Authentication and Key Agreement','Access Key Address','Antenna Key Array'],0,'Used since 3G.'],
+['What does the UE send first in 5G-AKA?',['A registration request with SUCI','Its password','Its IMSI in clear'],0,'The permanent ID stays hidden.'],
+['How does the UE authenticate the network?',['The USIM checks AUTN','By the tower colour','It does not'],0,'This stops fake base stations.'],
+['How does the network authenticate the UE?',['It compares the RES* response','It trusts it','It checks the phone model'],0,'SEAF and then AUSF compare.'],
+['Which 5G method uses certificates, good for IoT?',['EAP-TLS','5G-AKA only','WEP'],0,'Also used in private networks.'],
+['Where is the long-term key K stored?',['In the USIM/eSIM','On a server only','In the app'],0,'It never leaves the secure element.']];
+QQ.secsc=[
+['In a smart hospital, what stops a fake device joining?',['Mutual authentication (5G-AKA / EAP-TLS)','Bigger screens','Guard bands'],0,'Only authenticated devices connect.'],
+['What keeps a remote surgery link available during a DoS attack?',['A dedicated URLLC slice with isolation','More Wi-Fi','Lower prices'],0,'Plus SDN-based DoS detection.'],
+['What stops patient tracking by IMSI catchers?',['SUCI and changing 5G-GUTI','Turning phones off','QAM'],0,'The permanent ID is never in clear.'],
+['What keeps factory production data on site?',['MEC edge processing','Satellite backhaul','Bluetooth'],0,'Low latency and privacy.'],
+['What protects devices from malicious firmware?',['Signed, encrypted OTA updates and secure boot','Larger batteries','Bigger antennas'],0,'Genuine code only.'],
+['Which keeps hospital traffic separate from public users?',['A private network slice','A louder ringtone','A guard band'],0,'Slice isolation.']];
+QQ.ota=[
+['How does a device know an update is genuine?',['It verifies the vendor digital signature','The file name','The file size only'],0,'Code signing with a private key.'],
+['What does the SHA-256 hash check?',['That the file was not altered','The download speed','The battery'],0,'Integrity of the image.'],
+['What does anti-rollback block?',['Installing older vulnerable versions','New features','Wi-Fi'],0,'Attackers cannot downgrade.'],
+['What do A/B partitions provide?',['Fallback to the old image if the update fails','Faster charging','More storage'],0,'No bricked devices.'],
+['How is the update delivered safely?',['Over an encrypted TLS channel','By SMS','Unencrypted HTTP'],0,'Confidentiality in transit.'],
+['What is a staged rollout?',['Updating a few devices first','Updating at night only','Never updating'],0,'Limits damage from a bad update.']];
+QQ.iot=[
+['What is the 5G-IoT flow?',['Sensors → gateway → gNB → cloud/edge → app','App → sensor → SIM','Cloud → phone → TV'],0,'Five steps.'],
+['Which LPWAN technologies are part of 5G mMTC?',['NB-IoT and LTE-M','Sigfox and LoRa','Wi-Fi and Bluetooth'],0,'Both licensed 3GPP standards.'],
+['What bandwidth does NB-IoT use?',['200 kHz','20 MHz','2 GHz'],0,'About 200 kbps.'],
+['How long can LPWAN device batteries last?',['Up to 10 years','About 1 day','About 1 hour'],0,'PSM and eDRX save power.'],
+['Which is an Industry 4.0 use?',['Predictive maintenance with IIoT sensors','Watching movies','Phone gaming'],0,'Alerts before machines fail.'],
+['Which LPWAN uses unlicensed spectrum?',['LoRaWAN','NB-IoT','LTE-M'],0,'Sigfox too.']];
+QQ.health=[
+['Remote robotic surgery mainly needs…',['URLLC','mMTC','FWA'],0,'1 ms latency and haptics.'],
+['Wearables streaming vitals rely on…',['mMTC','URLLC only','Satellite'],0,'Many low-power devices.'],
+['Sending MRI scans in seconds uses…',['eMBB','mMTC','NB-IoT'],0,'High bandwidth.'],
+['What does a connected ambulance do?',['Sends live video and vitals to the hospital en route','Drives itself only','Plays music'],0,'Treatment starts before arrival.'],
+['Which is a smart city use?',['Traffic signals that give ambulances green lights','Bigger phones','Paper tickets'],0,'Connected traffic management.'],
+['Which is a smart city challenge?',['Cybersecurity and privacy','Too much bandwidth','Too few sensors'],0,'Also cost and standards.']];
+QQ.v2x=[
+['What does V2V mean?',['Vehicle-to-vehicle','Voice-to-video','Vehicle-to-voltage'],0,'Cars talk directly.'],
+['Which link warns pedestrians?',['V2P','V2I','V2N'],0,'To their phones.'],
+['Over which interface do cars talk directly in NR?',['Sidelink (PC5)','CPRI','OpenFlow'],0,'No tower needed.'],
+['Emergency braking needs which use case?',['URLLC','mMTC','FWA'],0,'About 1 ms.'],
+['What is platooning?',['Trucks driving close together, coordinated by V2V','Parking in rows','Car washing'],0,'Saves fuel.'],
+['Which is a V2X challenge?',['Fake messages and privacy','Too much fuel','Bright headlights'],0,'Security of safety messages.']];
+QQ.arvr=[
+['Why does 4G latency cause problems in VR?',['Lag between head movement and display causes motion sickness','It makes colours wrong','It drains no battery'],0,'Needs under about 20 ms.'],
+['How does MEC help AR/VR?',['Renders at the edge so headsets can be light','Adds weight','Removes video'],0,'Offloads processing.'],
+['Which 5G use case gives the bandwidth for 8K 360° video?',['eMBB','mMTC','NB-IoT'],0,'Up to 20 Gbps.'],
+['How does 5G handle AR/VR in crowded stadiums?',['Massive MIMO, beamforming, small cells','Turning off Wi-Fi','Lower resolution only'],0,'More capacity per area.'],
+['How does 5G guarantee AR/VR quality?',['A dedicated XR network slice','Cheaper headsets','Bigger batteries'],0,'Guaranteed QoS.'],
+['Which privacy risk is special to AR/VR?',['Eye-tracking and biometric data','Ringtones','Screen brightness'],0,'Headsets collect sensitive data.']];
 Object.keys(QQ).forEach(k=>mkQuiz('qs-'+k,'score-'+k,'qreset-'+k,QQ[k]));
 
 let qb=-1;document.querySelectorAll('[data-qb]').forEach(b=>b.onclick=()=>{qb=+b.dataset.qb;document.querySelectorAll('[data-qb]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
@@ -1521,7 +1829,7 @@ document.getElementById('cdout').innerHTML=`<b>Decode User ${dcU+1}:</b> <code>$
 document.getElementById('cdg').addEventListener('click',e=>{const b=e.target.closest('button[data-cb]');if(!b)return;const i=+b.dataset.cb;cdB[i]=cdB[i]===1?-1:cdB[i]===-1?0:1;cdR();});
 document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{dcU=+b.dataset.dc;document.querySelectorAll('[data-dc]').forEach(x=>x.setAttribute('aria-pressed',x===b));cdR();});cdR();
 
-const QNAME={'qs-ran':'U2 · RAN','qs-cran':'U2 · C-RAN','qs-nr':'U3 · NR and numerology','qs-mimo':'U3 · Massive MIMO + HetNets','qs-beam':'U3 · Beamforming','qs-cells':'U3 · Small cells','qs-mmw':'U3 · mmWave',qs:'Q1 · FDMA, TDMA, CDMA',qs2:'Q2 · Advantages of TDMA',qs4:'Q4 · FDMA principle',qs5:'Q5 · Key features of 5G',qs6:'Q6 · 4G vs 5G',qsm1:'Use cases of 5G','qs-qpsk':'QPSK','qs-chal':'Challenges and opportunities','qs-ofdm':'OFDM','qs-qam':'QAM','qs-cdma':'CDMA with example','qs-edge':'U2 · Edge computing','qs-slice':'U2 · Network slicing','qs-sdn':'U2 · SDN and NFV'};
+const QNAME={'qs-secfw':'U4 · Security framework','qs-auth':'U4 · Authentication','qs-secsc':'U4 · Security scenario','qs-ota':'U4 · Secure OTA','qs-iot':'U5 · 5G-IoT + LPWAN','qs-health':'U5 · Healthcare + smart cities','qs-v2x':'U5 · V2V','qs-arvr':'U5 · AR/VR','qs-ran':'U2 · RAN','qs-cran':'U2 · C-RAN','qs-nr':'U3 · NR and numerology','qs-mimo':'U3 · Massive MIMO + HetNets','qs-beam':'U3 · Beamforming','qs-cells':'U3 · Small cells','qs-mmw':'U3 · mmWave',qs:'Q1 · FDMA, TDMA, CDMA',qs2:'Q2 · Advantages of TDMA',qs4:'Q4 · FDMA principle',qs5:'Q5 · Key features of 5G',qs6:'Q6 · 4G vs 5G',qsm1:'Use cases of 5G','qs-qpsk':'QPSK','qs-chal':'Challenges and opportunities','qs-ofdm':'OFDM','qs-qam':'QAM','qs-cdma':'CDMA with example','qs-edge':'U2 · Edge computing','qs-slice':'U2 · Network slicing','qs-sdn':'U2 · SDN and NFV'};
 const ALLQ=QREG.flatMap(([id,arr])=>arr.map(q=>({t:QNAME[id]||id,q})));
 const topics=[...new Set(ALLQ.map(x=>x.t))];
 const ftSel=document.getElementById('fttopic');ftSel.innerHTML=`<option value="">All topics (${ALLQ.length} questions)</option>`+topics.map(t=>`<option value="${t}">${t} (${ALLQ.filter(x=>x.t===t).length})</option>`).join('');
@@ -1629,6 +1937,50 @@ g.strokeStyle=css('--line');g.lineWidth=1;for(let v=60;v<=120;v+=20){g.beginPath
 [[3.5,col[1],'3.5 GHz'],[28,col[0],'28 GHz'],[60,col[2],'60 GHz']].forEach(([f,cl,nm])=>{g.strokeStyle=cl;g.lineWidth=2.4;g.beginPath();for(let d=10;d<=500;d+=5){const x=X(d),y=Y(fs(d,f));d===10?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();const v=fs(d0,f);g.fillStyle=cl;g.beginPath();g.arc(X(d0),Y(v),5,0,7);g.fill();txt(g,nm,R-2,Y(fs(500,f))-8,{a:'right',sz:13,b:1,c:cl});});txt(g,'At '+d0+' m: 3.5 GHz '+fs(d0,3.5).toFixed(0)+' dB · 28 GHz '+fs(d0,28).toFixed(0)+' dB · 60 GHz '+fs(d0,60).toFixed(0)+' dB',L,T-6,{sz:13,c:ink,mw:R-L});
 g.strokeStyle=ink;g.setLineDash([4,4]);g.beginPath();g.moveTo(X(d0),T);g.lineTo(X(d0),B);g.stroke();g.setLineDash([]);
 txt(g,'Path loss rises with frequency: 28 GHz is '+(fs(d0,28)-fs(d0,3.5)).toFixed(0)+' dB worse than 3.5 GHz',12,22,{b:1,sz:W<460?13:15,c:css('--cob'),mw:W-24});txt(g,'distance →',R,B+32,{a:'right',sz:12,c:mute});}]);
+
+
+
+let imG=5;chipGroup('data-im',v=>imG=+v);
+DRAW.push(['secfw-1',()=>{const c=cvs[23],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),cob=css('--cob'),mute=css('--mute'),five=imG===5,y=H*.62,ux=W*.1,sx=W*.52,hx=W*.88,red='#e0303a';
+txt(g,five?'5G: the fake tower only sees gibberish':'4G: the fake tower reads your permanent ID',12,24,{b:1,c:five?cob:red,sz:15,mw:W-24});
+[[ux,'Phone','USIM'],[sx,'Serving net','AMF / SEAF'],[hx,'Home net','UDM decrypts']].forEach(([x,a,b])=>{rbox(g,x-52,y-24,104,48,css('--bg'),mute,1.2);txt(g,a,x,y-3,{a:'center',b:1,sz:13});txt(g,b,x,y+14,{a:'center',sz:12,c:mute});});
+g.strokeStyle=mute;g.lineWidth=1.2;g.beginPath();g.moveTo(ux+52,y);g.lineTo(sx-52,y);g.moveTo(sx+52,y);g.lineTo(hx-52,y);g.stroke();
+const cx=(ux+sx)/2,cy=H*.28;rbox(g,cx-70,cy-22,140,44,css('--bg'),red,2);txt(g,'IMSI catcher',cx,cy-3,{a:'center',b:1,sz:13,c:red});txt(g,five?'sees: x9#Qz!…':'sees: 404 45 1234567',cx,cy+14,{a:'center',sz:12,c:five?mute:red});
+g.setLineDash([4,4]);g.strokeStyle=red;g.beginPath();g.moveTo(cx,cy+22);g.lineTo(cx,y-6);g.stroke();g.setLineDash([]);
+const f=(t*.35)%1,x=ux+(hx-ux)*f;const lab=five?(x>hx-60?'SUPI ✓':'SUCI'):'IMSI';rbox(g,x-30,y-48,60,20,five?cob:red,five?cob:red,1);txt(g,lab,x,y-34,{a:'center',b:1,sz:12,c:'#fff'});
+txt(g,five?'Only the home network can turn SUCI back into SUPI':'Permanent ID sent in clear at first attach',12,H-10,{sz:13,c:mute,mw:W-24});}]);
+const AS=[['UE → serving','Registration request with SUCI (concealed ID).',0,1],['Serving → home','SEAF/AMF forwards to AUSF; UDM decrypts SUCI → SUPI and makes a vector: RAND, AUTN, expected response, key.',1,2],['Home → UE','RAND and AUTN are sent down to the UE.',2,0],['UE checks','USIM verifies AUTN, so the UE authenticates the network. Fake towers fail here.',0,0],['UE → home','UE computes RES* and sends it; SEAF then AUSF compare it, so the network authenticates the UE.',0,2],['Both sides','Both derive K_SEAF, then the ciphering and integrity keys (NEA/NIA).',1,1]];
+document.getElementById('authsteps').innerHTML=AS.map(a=>`<li><b>${a[0]}:</b> ${a[1]}</li>`).join('');
+let aS=0,aAuto=true,aT=0;const aSet=i=>{aS=(i+AS.length)%AS.length;aT=t;document.getElementById('adesc').innerHTML=`<b>Step ${aS+1} of 6 · ${AS[aS][0]}:</b> ${AS[aS][1]}`;};aSet(0);
+document.getElementById('anext').onclick=()=>{aAuto=false;document.getElementById('aauto').setAttribute('aria-pressed',false);aSet(aS+1);};document.getElementById('aprev').onclick=()=>{aAuto=false;document.getElementById('aauto').setAttribute('aria-pressed',false);aSet(aS-1);};document.getElementById('aauto').onclick=e=>{aAuto=!aAuto;e.currentTarget.setAttribute('aria-pressed',aAuto);};
+DRAW.push(['auth-1',()=>{if(aAuto&&t-aT>3)aSet(aS+1);const c=cvs[24],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const cob=css('--cob'),mute=css('--mute'),col=U(),X=[W*.14,W*.5,W*.86],top=56,bot=H-16,nm=[['UE','USIM, key K'],['Serving','AMF / SEAF'],['Home','AUSF / UDM']];
+nm.forEach((n,i)=>{rbox(g,X[i]-56,8,112,40,css('--zone'),cob,1.5);txt(g,n[0],X[i],25,{a:'center',b:1,c:cob,sz:13});txt(g,n[1],X[i],41,{a:'center',sz:12,c:mute});g.strokeStyle=css('--line');g.setLineDash([4,4]);g.beginPath();g.moveTo(X[i],48);g.lineTo(X[i],bot);g.stroke();g.setLineDash([]);});
+const rowH=(bot-top)/AS.length;AS.forEach((a,i)=>{const y=top+rowH*(i+.5),on=i===aS,cl=on?cob:css('--line'),x1=X[a[2]],x2=X[a[3]];g.strokeStyle=cl;g.lineWidth=on?2.6:1.2;g.beginPath();if(x1===x2){g.moveTo(x1,y-8);g.lineTo(x1+34,y-8);g.lineTo(x1+34,y+8);g.lineTo(x1+4,y+8);}else{g.moveTo(x1,y);g.lineTo(x2,y);}g.stroke();const dir=x2>=x1?1:-1;if(x1!==x2){g.fillStyle=cl;g.beginPath();g.moveTo(x2,y);g.lineTo(x2-dir*9,y-5);g.lineTo(x2-dir*9,y+5);g.fill();}
+txt(g,(i+1)+'. '+a[0],(x1===x2?x1+40:(x1+x2)/2),y-6,{a:x1===x2?'left':'center',sz:12,b:on,c:on?cob:mute});
+if(on&&x1!==x2){const f=Math.min(1,(t-aT)/1.2);g.fillStyle=col[1];g.beginPath();g.arc(x1+(x2-x1)*f,y,6,0,7);g.fill();}});}]);
+const SC=[['Authentication','fake device or fake tower joins','5G-AKA / EAP-TLS mutual authentication'],['Identity privacy','patient tracked by an IMSI catcher','SUCI concealment, changing 5G-GUTI'],['Confidentiality','health records intercepted','NEA encryption over the air, E2EE in apps'],['Integrity','surgery commands altered','NIA integrity on control and user planes'],['Availability','DoS stops the surgery link','dedicated URLLC slice, SDN DoS detection'],['Isolation','hospital data mixed with public traffic','private network slice'],['Device security','monitor hacked via old firmware','signed, encrypted OTA; secure boot']];
+const sct=document.getElementById('sctab');sct.innerHTML=SC.map((r,i)=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td><button data-sc="${i}">Tap to reveal</button></td></tr>`).join('');
+sct.addEventListener('click',e=>{const b=e.target.closest('button[data-sc]');if(!b)return;const on=!b.classList.contains('shown');b.classList.toggle('shown',on);b.textContent=on?SC[+b.dataset.sc][2]:'Tap to reveal';});
+document.getElementById('scall').onclick=()=>sct.querySelectorAll('button').forEach(b=>{b.classList.add('shown');b.textContent=SC[+b.dataset.sc][2];});document.getElementById('schide').onclick=()=>sct.querySelectorAll('button').forEach(b=>{b.classList.remove('shown');b.textContent='Tap to reveal';});
+let ot='g';chipGroup('data-ot',v=>ot=v);
+DRAW.push(['ota-1',()=>chain(25,[{t:'Vendor signs',s:'private key'},{t:'TLS delivery',s:'encrypted'},{t:'Device verifies',s:'signature + hash',hi:1},{t:'Install to B',s:'A stays safe'},{t:'Boot',s:'rollback if fails'}],{title:ot==='g'?'Genuine update: verified and installed':'Tampered update: rejected at verification',titleC:ot==='g'?css('--cob'):'#e0303a',fail:ot==='t',failAt:2,failMsg:'signature invalid',dots:3,speed:.3})]);
+DRAW.push(['iot-1',()=>chain(26,[{t:'Sensors',s:'meters, wearables'},{t:'IoT gateway',s:'collects'},{t:'5G gNB',s:'mMTC / NB-IoT',hi:1},{t:'Cloud / edge',s:'store, analyse'},{t:'Application',s:'city, factory, health'}],{title:'5G-IoT: five steps from sensor to app',dots:12,speed:.18,dotc:U()[3],foot:'Up to 1 million devices per km², batteries up to 10 years'})]);
+const HT=[['Remote monitoring','health','mMTC'],['Connected ambulance','health','eMBB'],['HD telemedicine','health','eMBB'],['Remote surgery','health','URLLC'],['AR/VR training','health','eMBB'],['MRI transfer','health','eMBB'],['Asset tracking','health','mMTC'],['Smart traffic','city','URLLC'],['HD CCTV','city','eMBB'],['Smart grid and meters','city','mMTC'],['Air and flood sensors','city','mMTC'],['Autonomous shuttles','city','URLLC'],['Public 5G hotspots','city','eMBB']];
+let hf='all';const htR=()=>{document.getElementById('htiles').innerHTML=['health','city'].map(gp=>`<p class="hth">${gp==='health'?'Healthcare':'Smart cities'}</p><div class="htg">${HT.filter(x=>x[1]===gp).map(x=>`<div class="ht ${hf==='all'||hf===x[2]?'':'dim'}"><b>${x[0]}</b><span class="tg tg-${x[2]}">${x[2]}</span></div>`).join('')}</div>`).join('');};htR();chipGroup('data-hf',v=>{hf=v;htR();});
+let vx='V2V';chipGroup('data-vx',v=>vx=v);
+DRAW.push(['v2x-1',()=>{const c=cvs[27],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),cob=css('--cob'),mute=css('--mute'),ry=H*.66;
+g.fillStyle=css('--zone');g.fillRect(0,ry-26,W,52);g.strokeStyle=mute;g.setLineDash([14,10]);g.beginPath();g.moveTo(0,ry);g.lineTo(W,ry);g.stroke();g.setLineDash([]);
+const cyc=6,ph=(t%cyc)/cyc,brake=vx==='V2V'&&ph>.45&&ph<.85,c1=W*.62+(brake?0:Math.sin(t)*4),c2=W*.28+(brake?(ph-.45)*30:Math.sin(t+1)*4);
+const car=(x,cl,lab)=>{g.fillStyle=cl;g.beginPath();g.roundRect(x-30,ry-16,60,22,6);g.fill();g.beginPath();g.roundRect(x-18,ry-28,36,14,5);g.fill();g.fillStyle=css('--ink');[x-18,x+18].forEach(w=>{g.beginPath();g.arc(w,ry+7,5,0,7);g.fill();});txt(g,lab,x,ry+28,{a:'center',sz:12,c:mute});};
+car(c2,col[0],'car B');car(c1,col[0],'car A');if(brake){g.fillStyle='#e0303a';g.fillRect(c1-32,ry-12,5,8);}
+const lx=W*.86;g.fillStyle=css('--ink');g.fillRect(lx-3,ry-90,6,64);rbox(g,lx-12,ry-128,24,44,css('--ink'),css('--ink'),1);[0,1,2].forEach(i=>{g.fillStyle=i===2?'#22a06b':'#555';g.beginPath();g.arc(lx,ry-120+i*14,5,0,7);g.fill();});txt(g,'light',lx,ry-136,{a:'center',sz:12,c:mute});
+const px=W*.08;g.fillStyle=col[3];g.beginPath();g.arc(px,ry-74,7,0,7);g.fill();g.fillRect(px-3,ry-66,6,24);txt(g,'person',px,ry-90,{a:'center',sz:12,c:mute});
+const tx=W*.46,ty=H*.14;g.strokeStyle=css('--ink');g.lineWidth=2;g.beginPath();g.moveTo(tx-12,ty+56);g.lineTo(tx,ty);g.lineTo(tx+12,ty+56);g.stroke();txt(g,'5G tower → cloud',tx+18,ty+12,{sz:12,c:mute});
+const from=[c1,ry-28],to={V2V:[c2,ry-28],V2I:[lx,ry-100],V2P:[px,ry-80],V2N:[tx,ty]}[vx];const f=(t*1.1)%1;g.strokeStyle=cob;g.lineWidth=2;g.setLineDash([5,5]);g.beginPath();g.moveTo(from[0],from[1]);g.quadraticCurveTo((from[0]+to[0])/2,Math.min(from[1],to[1])-50,to[0],to[1]);g.stroke();g.setLineDash([]);
+const q=(a,b,cx,cy,u)=>(1-u)**2*a+2*(1-u)*u*cx+u*u*b;const mx=(from[0]+to[0])/2,my=Math.min(from[1],to[1])-50;g.fillStyle=col[1];g.beginPath();g.arc(q(from[0],to[0],mx,mx,f),q(from[1],to[1],my,my,f),6,0,7);g.fill();
+const msg={V2V:brake?'Car A brakes → warns car B instantly (sidelink, ~1 ms)':'V2V: cars share speed, position and braking',V2I:'V2I: car ↔ traffic light, signs, tolls',V2P:'V2P: warning to a pedestrian’s phone',V2N:'V2N: HD maps and traffic from the cloud'}[vx];txt(g,msg,12,24,{b:1,sz:W<460?13:15,c:brake?'#e0303a':cob,mw:W-24});}]);
+const CM2=[['Latency','lower is better','30–50 ms',100,'~1 ms',3],['Bandwidth','','~100 Mbps',5,'up to 20 Gbps',100],['Headset weight','lower is better','heavy, renders locally',100,'light, edge renders',35],['Users in a stadium','','few',15,'thousands (massive MIMO)',100]];
+document.getElementById('cmp2').innerHTML=`<div class="legend" style="margin:0"><span><i class="dot" style="background:var(--mute)"></i>4G / Wi-Fi</span><span><i class="dot" style="background:var(--cob)"></i>5G</span></div>`+CM2.map(r=>`<div class="row"><div class="lab">${r[0]}<small>${r[1]}</small></div><div class="bar g4"><span>4G</span><div class="tr" style="position:relative">${r[0]==='Latency'?'<em class="lim" style="left:40%"></em>':''}<div class="fl" style="width:${r[3]}%"></div></div><span class="v">${r[2]}</span></div><div class="bar g5"><span>5G</span><div class="tr" style="position:relative">${r[0]==='Latency'?'<em class="lim" style="left:40%"></em>':''}<div class="fl" style="width:${r[5]}%"></div></div><span class="v">${r[4]}</span></div></div>`).join('');
 
 
 let last=performance.now();
