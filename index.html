@@ -37,8 +37,18 @@ button:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
   <span class="brand">5G visual revision</span>
   <span class="q" id="qlabel">Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks</span>
   <label for="qpick" style="position:absolute;left:-9999px">Question</label>
-  <select id="qpick"><option value="q1">Q1 · FDMA, TDMA, CDMA</option><option value="q2">Q2 · Advantages of TDMA</option><option value="q4">Q4 · Working principle of FDMA</option><option value="q5">Q5 · Key features of 5G</option><option value="q6">Q6 · 4G vs 5G</option><option value="m1">8M · Use cases of 5G</option><option value="qpsk">8M · QPSK</option><option value="chal">8M · Challenges and opportunities</option><option value="ofdm">8M · OFDM</option><option value="qam">8M · QAM</option><option value="cdma">12M · CDMA with example</option><option value="edge">U2 · Q3 · Edge computing</option><option value="all">★ Final test · all quizzes</option></select>
+  <select id="qpick"><option value="q1">Q1 · FDMA, TDMA, CDMA</option><option value="q2">Q2 · Advantages of TDMA</option><option value="q4">Q4 · Working principle of FDMA</option><option value="q5">Q5 · Key features of 5G</option><option value="q6">Q6 · 4G vs 5G</option><option value="m1">8M · Use cases of 5G</option><option value="qpsk">8M · QPSK</option><option value="chal">8M · Challenges and opportunities</option><option value="ofdm">8M · OFDM</option><option value="qam">8M · QAM</option><option value="cdma">12M · CDMA with example</option><option value="edge">Q3 · Edge computing</option><option value="slice">Q7 + 8M · Network slicing</option><option value="sdn">12M + 8M · SDN and NFV</option></select>
 </header>
+<style>
+.ubar{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px);background:var(--zone);border-bottom:1px solid var(--line);scrollbar-width:none}
+.ubar::-webkit-scrollbar{display:none}
+.ubar button{flex:none;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px}
+.ubar button small{font-weight:400;color:var(--mute);margin-left:6px;font-size:13px}
+.ubar button[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.ubar button[aria-pressed=true] small{color:#ffffffcc}
+@media (orientation:landscape) and (max-height:520px){.ubar{padding:6px 16px}.ubar button{min-height:34px;padding:4px 12px}}
+</style>
+<nav class="ubar" id="ubar" aria-label="Units"></nav>
 
 <style>
 .deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -781,6 +791,80 @@ bits → S/P ┤             ├─► (+) ─► QAM out
   </div>
 </section>
 
+<section class="slide" id="slice-1" data-q="slice" aria-label="Network slicing slide 1">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 2 · Network slicing (covers Q7 and the 8 mark architecture)</span>
+    <h2>One road, many lanes: slicing splits one network into many</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Definition:</b> many isolated, end-to-end virtual networks (slices) on one shared physical network, each tuned for one service, created on demand.</p>
+    <div class="scroll"><table><thead><tr><th>Slice</th><th>Needs</th><th>Example</th></tr></thead><tbody>
+      <tr><td><b>eMBB</b></td><td>high bandwidth</td><td>video streaming</td></tr>
+      <tr><td><b>URLLC</b></td><td>under 1 ms, very reliable</td><td>self-driving car, remote surgery</td></tr>
+      <tr><td><b>mMTC</b></td><td>massive connections</td><td>smart meters</td></tr></tbody></table></div>
+    <p style="margin:10px 0 4px;font-weight:600">Why it matters (Q7, 4–6 marks)</p>
+    <ol class="pts">
+      <li>One network, many services, each in its own slice.</li>
+      <li>Guaranteed QoS: heavy video cannot slow the emergency slice.</li>
+      <li>Isolation: a fault or attack in one slice does not affect the others.</li>
+      <li>Saves money: one shared network, lower CAPEX/OPEX.</li>
+      <li>Flexible: created, scaled and removed by software (SDN/NFV).</li>
+      <li>New business: Network Slice as a Service for hospitals, factories.</li>
+    </ol>
+    <p style="margin:10px 0 4px;font-weight:600">Architecture (8 marks): 3 layers + management</p>
+    <div class="flow">Services:      [eMBB]  [URLLC]  [mMTC]       ┐
+Network funcs: each slice's own VNFs         ├ SDN controller
+Infrastructure: shared towers, fiber, servers ┘ + NFV MANO</div>
+    <p class="note"><b>RAN slicing:</b> gNB scheduler shares radio resources, static (guaranteed) or dynamic (on demand); a RAT per slice (NB-IoT for IoT, NR for broadband). <b>Core slicing:</b> control plane central, user plane near users for low delay. <b>Trick:</b> one road, many lanes.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c15"></canvas></div>
+    <div class="chips"><button class="chip" id="atk" aria-pressed="false">Attack the eMBB slice</button></div>
+    <p class="figcap">Three slices share the same towers and fiber. Attack one: it stops, but URLLC and mMTC keep running. That is isolation.</p>
+  </div>
+</section>
+<section class="slide wide" id="slice-quiz" data-q="slice" aria-label="Network slicing quiz">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: network slicing</h2>
+    <p class="score" id="score-slice" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-slice"></div><button class="chip" id="qreset-slice" style="margin-top:14px">Reset quiz</button></div>
+</section>
+
+<section class="slide" id="sdn-1" data-q="sdn" aria-label="SDN slide 1">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 2 · SDN (12 marks) + SDN in slicing + NFV (8 marks)</span>
+    <h2>SDN is the brain, NFV is the software boxes</h2></div>
+  <div class="bd">
+    <p class="lead"><b>SDN</b> separates the <b>control plane</b> (decides the path) from the <b>data plane</b> (forwards packets). One central <b>controller</b> programs every switch. Defined by <b>ONF</b>.</p>
+    <div class="flow">Application layer   routing, firewall, load balancer, slice manager
+      ↕  Northbound API (REST)
+Control layer       SDN controller = the brain
+      ↕  Southbound API (OpenFlow)
+Infrastructure      switches, routers, gNB (forward only)</div>
+    <p style="margin:10px 0 4px;font-weight:600">SDN in 5G and in slicing</p>
+    <ol class="pts">
+      <li><b>Slicing:</b> creates isolated slices with their own paths and QoS.</li>
+      <li><b>CUPS:</b> control plane central, user plane moved to the edge.</li>
+      <li><b>With NFV:</b> chains VNFs (firewall → gateway) and steers traffic.</li>
+      <li><b>C-RAN:</b> programmable fronthaul and backhaul.</li>
+      <li><b>Traffic:</b> fast reroute in handovers, load balancing.</li>
+      <li><b>Edge (MEC):</b> sends flows to the nearest edge server.</li>
+      <li><b>Security:</b> central view helps detect DoS.</li>
+    </ol>
+    <p class="note"><b>NFV:</b> network functions (firewall, gateway, AMF, UPF) run as software <b>VNFs</b> on ordinary servers instead of hardware boxes; defined by <b>ETSI</b>, managed by <b>MANO</b>. <b>Together:</b> NFV builds a slice's functions, SDN connects them and steers traffic. SDN concepts: virtualization, orchestration, recursion.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c16"></canvas></div>
+    <div class="chips"><button class="chip" id="reroute">Controller: change the route</button></div>
+    <p class="figcap">Packets follow the controller's rules. Press the button: new rules go down the southbound API and the packets switch paths.</p>
+  </div>
+</section>
+<section class="slide wide" id="sdn-quiz" data-q="sdn" aria-label="SDN quiz">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: SDN and NFV</h2>
+    <p class="score" id="score-sdn" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-sdn"></div><button class="chip" id="qreset-sdn" style="margin-top:14px">Reset quiz</button></div>
+</section>
+
 <section class="slide wide" id="all-quiz" data-q="all" aria-label="Final test: all quizzes">
   <div class="hd"><span class="tag">Final test · every quiz question</span>
     <h2>Test yourself on everything</h2>
@@ -860,12 +944,20 @@ const bits=[-1,1,0,1];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,t=0,mode0='fdma',sel=-1;
 
-const QM={q1:'Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks',q2:'Unit 1 · Q2 · Advantages of TDMA · 4–6 marks',q4:'Unit 1 · Q4 · Working principle of FDMA · 4–6 marks',q5:'Unit 1 · Q5 · Key features of 5G · 4–6 marks',q6:'Unit 1 · Q6 · Difference between 4G and 5G · 4–6 marks',m1:'Unit 1 · 8 marks · Use cases of 5G',qpsk:'Unit 1 · 8 marks · QPSK',chal:'Unit 1 · 8 marks · Challenges and opportunities in 5G',ofdm:'Unit 1 · 8 marks · OFDM',qam:'Unit 1 · 8 marks · QAM',cdma:'Unit 1 · 12 marks · CDMA principle with example',all:'Final test · every quiz question in one place',edge:'Unit 2 · Q3 · Edge computing · 4–6 marks'};
+const QM={q1:'Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks',q2:'Unit 1 · Q2 · Advantages of TDMA · 4–6 marks',q4:'Unit 1 · Q4 · Working principle of FDMA · 4–6 marks',q5:'Unit 1 · Q5 · Key features of 5G · 4–6 marks',q6:'Unit 1 · Q6 · Difference between 4G and 5G · 4–6 marks',m1:'Unit 1 · 8 marks · Use cases of 5G',qpsk:'Unit 1 · 8 marks · QPSK',chal:'Unit 1 · 8 marks · Challenges and opportunities in 5G',ofdm:'Unit 1 · 8 marks · OFDM',qam:'Unit 1 · 8 marks · QAM',cdma:'Unit 1 · 12 marks · CDMA principle with example',all:'Final test · every quiz question in one place',edge:'Unit 2 · Q3 · Edge computing · 4–6 marks',slice:'Unit 2 · Q7 (4–6) + 8 marks · Network slicing',sdn:'Unit 2 · 12 marks + 8 marks · SDN architecture, role in slicing, NFV'};
 const pick=document.getElementById('qpick');let curQ='',onSlide=null;
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'});};
-const mark=()=>{cur=Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));const q=slides[cur]?.dataset.q||'q1';if(q!==curQ){curQ=q;dots.innerHTML=slides.map((s,i)=>s.dataset.q===q?`<button aria-label="Go to slide ${i+1}" data-i="${i}"><i></i></button>`:'').join('');document.getElementById('qlabel').textContent=QM[q];pick.value=q;}
+const mark=()=>{cur=Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));const q=slides[cur]?.dataset.q||'q1';if(q!==curQ){curQ=q;dots.innerHTML=slides.map((s,i)=>s.dataset.q===q?`<button aria-label="Go to slide ${i+1}" data-i="${i}"><i></i></button>`:'').join('');document.getElementById('qlabel').textContent=QM[q];if(typeof setUnit==='function')setUnit(q);}
 [...dots.children].forEach(b=>b.setAttribute('aria-current',+b.dataset.i===cur));{const qsl=slides.filter(x=>x.dataset.q===curQ);document.getElementById('count').textContent=(qsl.indexOf(slides[cur])+1)+' / '+qsl.length;}document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===slides.length-1;if(onSlide)onSlide(cur);};
 pick.addEventListener('change',()=>go(slides.findIndex(s=>s.dataset.q===pick.value)));
+const QL={};[...pick.options].forEach(o=>QL[o.value]=o.textContent);
+const UNIT=q=>({edge:2,slice:2,sdn:2,all:'T'})[q]||1;
+const QORD=[...new Set(slides.map(x=>x.dataset.q))];
+const UNITS=[...new Set(QORD.map(UNIT))];
+const ubar=document.getElementById('ubar');let curU=null;
+ubar.innerHTML=UNITS.map(u=>{const n=QORD.filter(q=>UNIT(q)===u).length;return u==='T'?`<button data-un="T" aria-pressed="false">★ Final test</button>`:`<button data-un="${u}" aria-pressed="false">Unit ${u}<small>${n} topics</small></button>`;}).join('');
+ubar.addEventListener('click',e=>{const b=e.target.closest('button[data-un]');if(!b)return;const u=b.dataset.un;go(slides.findIndex(x=>String(UNIT(x.dataset.q))===u));});
+const setUnit=q=>{const u=String(UNIT(q));if(u!==curU){curU=u;[...ubar.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.un===u));const qs=QORD.filter(x=>String(UNIT(x))===u);pick.innerHTML=qs.map(x=>`<option value="${x}">${QL[x]||QM[x]}</option>`).join('');pick.style.display=u==='T'?'none':'';const ab=ubar.querySelector('[aria-pressed=true]');if(ab)ab.scrollIntoView({block:'nearest',inline:'nearest'});}pick.value=q;};
 deck.addEventListener('scroll',()=>requestAnimationFrame(mark));
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i);});
 document.getElementById('prev').onclick=()=>go(cur-1);
@@ -882,7 +974,7 @@ const decode=u=>{const d=sum.reduce((s,v,k)=>s+v*codes[u][k],0);return d;};
 const setMath=()=>{const el=document.getElementById('cmath');if(sel<0){el.innerHTML=`<b>Channel adds them:</b> <code>${fmt(sum)}</code>. Pick a user to decode.`;return;}const d=decode(sel);el.innerHTML=`<b>Decode user ${sel+1}:</b> <code>${fmt(sum)}</code> · <code>${fmt(codes[sel])}</code> = ${d}, ÷ 4 = ${d/4} → ${d>0?'bit 1':d<0?'bit 0':'silent'}.`;};
 setMath();
 
-const cvs=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(i=>document.getElementById('c'+i));
+const cvs=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(i=>document.getElementById('c'+i));
 const fit=()=>cvs.forEach(c=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);c.getContext('2d').setTransform(d,0,0,d,0,0);});
 const ro=new ResizeObserver(()=>{fit();mark();});ro.observe(deck);fit();mark();
 
@@ -911,8 +1003,8 @@ const QZ1=[
 ['Channel sum is [+1 −3 −1 −1]. Decode with User 4 code [+1 −1 −1 +1]. Result?',['Bit 0','Bit 1','Silent'],1,'1 + 3 + 1 − 1 = 4, then 4 ÷ 4 = +1, so bit 1.'],
 ['What small gap sits between TDMA slots?',['Guard band','Guard time','Cyclic prefix'],1,'Guard time stops one user\'s slot overlapping the next.'],
 ['Which one wastes spectrum when a user is silent, because the channel is fixed?',['FDMA','TDMA','CDMA'],0,'In FDMA the channel stays reserved even when the user is not talking.']];
-const QREG=[];const mkQuiz=(qsId,scoreId,resetId,QZ)=>{QREG.push([qsId,QZ]);const qs=document.getElementById(qsId),got=new Array(QZ.length).fill(null);
-const renderQ=()=>{qs.innerHTML=QZ.map((q,i)=>`<div class="qc"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${got[i]===null?'':(j===q[2]?'ok':(j===got[i]?'no':''))}" ${got[i]!==null?'aria-disabled="true"':''}>${o}</button>`).join('')}</div><p class="fb">${got[i]===null?'':(got[i]===q[2]?'Correct. ':'Not quite. ')+q[3]}</p></div>`).join('');const n=got.filter(v=>v!==null).length,c=got.filter((v,i)=>v===QZ[i][2]).length,need=Math.ceil(QZ.length*.8);document.getElementById(scoreId).textContent=`Score ${c} / ${QZ.length} · answered ${n}`+(n===QZ.length?(c>=need?' · Excellent, move to the next question':c>=QZ.length/2?' · Good, revise the misses':' · Read the slides again and retry'):'');};
+const QREG=[];const mkQuiz=(qsId,scoreId,resetId,QZ)=>{QREG.push([qsId,QZ]);const qs=document.getElementById(qsId),got=new Array(QZ.length).fill(null);const PM=QZ.map(q=>{const a=q[1].map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;});
+const renderQ=()=>{qs.innerHTML=QZ.map((q,i)=>`<div class="qc"><p>${i+1}. ${q[0]}</p><div class="opts">${PM[i].map(j=>`<button data-q="${i}" data-o="${j}" class="${got[i]===null?'':(j===q[2]?'ok':(j===got[i]?'no':''))}" ${got[i]!==null?'aria-disabled="true"':''}>${q[1][j]}</button>`).join('')}</div><p class="fb">${got[i]===null?'':(got[i]===q[2]?'Correct. ':'Not quite. ')+q[3]}</p></div>`).join('');const n=got.filter(v=>v!==null).length,c=got.filter((v,i)=>v===QZ[i][2]).length,need=Math.ceil(QZ.length*.8);document.getElementById(scoreId).textContent=`Score ${c} / ${QZ.length} · answered ${n}`+(n===QZ.length?(c>=need?' · Excellent, move to the next question':c>=QZ.length/2?' · Good, revise the misses':' · Read the slides again and retry'):'');};
 qs.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q;if(got[i]!==null)return;got[i]=+b.dataset.o;renderQ();});
 document.getElementById(resetId).onclick=()=>{got.fill(null);renderQ();};renderQ();};
 const QZ2=[
@@ -1100,6 +1192,21 @@ QQ.edge=[
 ['Where does MEC sit?',['At the 5G base station','Inside the SIM card','On a satellite'],0,'One hop from the user.'],
 ['What is the main benefit of edge computing?',['Low latency','Higher price','More cables'],0,'Also less bandwidth use and better privacy.'],
 ['What does the central cloud still do?',['Long-term storage and heavy analytics','Emergency braking','Nothing at all'],0,'It gets only filtered, useful data.']];
+QQ.slice=[
+['What is network slicing?',['Many virtual networks on one physical network','Many separate physical networks','Cutting fiber into pieces'],0,'Each slice is end-to-end and isolated.'],
+['Which slice suits remote surgery?',['URLLC','eMBB','mMTC'],0,'It needs under 1 ms and high reliability.'],
+['What does slice isolation mean?',['A fault or attack in one slice does not affect others','All slices fail together','Slices share one password'],0,'Each slice behaves like its own network.'],
+['In core slicing, the user plane is placed…',['Near the users','On a satellite','Inside the SIM'],0,'This lowers delay; the control plane stays central.'],
+['How does the gNB scheduler share radio resources between slices?',['Statically or dynamically','Only at random','It never shares'],0,'Static = guaranteed, dynamic = on demand.'],
+['Selling a slice to a hospital is called…',['Network Slice as a Service','Phone as a Service','Fiber rental'],0,'NSaaS, a new 5G business model.']];
+QQ.sdn=[
+['What does SDN separate?',['Control plane from data plane','Uplink from downlink','Voice from data'],0,'The controller decides, switches forward.'],
+['Which API connects the controller to the switches?',['Southbound API (OpenFlow)','Northbound API (REST)','CPRI'],0,'Northbound faces the applications.'],
+['How do applications talk to the SDN controller?',['Northbound API (REST)','Southbound API','Fronthaul'],0,'Apps ask, the controller programs the network.'],
+['What does NFV do?',['Runs network functions as software on ordinary servers','Adds more hardware boxes','Moves functions into phones'],0,'These are called VNFs.'],
+['Which body defined NFV?',['ETSI','ONF','ITU'],0,'ETSI; MANO manages the VNFs.'],
+['Which body defined the SDN architecture?',['ONF','ETSI','3GPP'],0,'Open Networking Foundation.'],
+['How do SDN and NFV work together in slicing?',['NFV builds the functions, SDN connects them and steers traffic','SDN builds hardware, NFV removes it','They cannot work together'],0,'Brain plus software boxes.']];
 Object.keys(QQ).forEach(k=>mkQuiz('qs-'+k,'score-'+k,'qreset-'+k,QQ[k]));
 
 let qb=-1;document.querySelectorAll('[data-qb]').forEach(b=>b.onclick=()=>{qb=+b.dataset.qb;document.querySelectorAll('[data-qb]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
@@ -1146,7 +1253,7 @@ document.getElementById('cdout').innerHTML=`<b>Decode User ${dcU+1}:</b> <code>$
 document.getElementById('cdg').addEventListener('click',e=>{const b=e.target.closest('button[data-cb]');if(!b)return;const i=+b.dataset.cb;cdB[i]=cdB[i]===1?-1:cdB[i]===-1?0:1;cdR();});
 document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{dcU=+b.dataset.dc;document.querySelectorAll('[data-dc]').forEach(x=>x.setAttribute('aria-pressed',x===b));cdR();});cdR();
 
-const QNAME={qs:'Q1 · FDMA, TDMA, CDMA',qs2:'Q2 · Advantages of TDMA',qs4:'Q4 · FDMA principle',qs5:'Q5 · Key features of 5G',qs6:'Q6 · 4G vs 5G',qsm1:'Use cases of 5G','qs-qpsk':'QPSK','qs-chal':'Challenges and opportunities','qs-ofdm':'OFDM','qs-qam':'QAM','qs-cdma':'CDMA with example','qs-edge':'U2 · Edge computing'};
+const QNAME={qs:'Q1 · FDMA, TDMA, CDMA',qs2:'Q2 · Advantages of TDMA',qs4:'Q4 · FDMA principle',qs5:'Q5 · Key features of 5G',qs6:'Q6 · 4G vs 5G',qsm1:'Use cases of 5G','qs-qpsk':'QPSK','qs-chal':'Challenges and opportunities','qs-ofdm':'OFDM','qs-qam':'QAM','qs-cdma':'CDMA with example','qs-edge':'U2 · Edge computing','qs-slice':'U2 · Network slicing','qs-sdn':'U2 · SDN and NFV'};
 const ALLQ=QREG.flatMap(([id,arr])=>arr.map(q=>({t:QNAME[id]||id,q})));
 const topics=[...new Set(ALLQ.map(x=>x.t))];
 const ftSel=document.getElementById('fttopic');ftSel.innerHTML=`<option value="">All topics (${ALLQ.length} questions)</option>`+topics.map(t=>`<option value="${t}">${t} (${ALLQ.filter(x=>x.t===t).length})</option>`).join('');
@@ -1178,8 +1285,31 @@ else{g.fillStyle=col[2];g.font='600 16px Inter,sans-serif';g.textAlign='left';g.
 g.fillStyle=edge?cob:col[1];g.font='600 '+(W<460?'14px':'16px')+' Inter,sans-serif';g.textAlign='left';g.fillText(edge?'Edge: about 5 ms round trip, brakes in time':'Distant cloud: about 100 ms, the car has moved metres',12,24,W-24);
 g.fillStyle=mute;g.font='13px Inter,sans-serif';g.fillText('orange = camera data out, red = brake command back',12,H-12,W-24);};
 
+let atk=false,atkT=0;document.getElementById('atk').onclick=e=>{atk=!atk;atkT=t;e.currentTarget.setAttribute('aria-pressed',atk);e.currentTarget.textContent=atk?'Stop the attack':'Attack the eMBB slice';};
+const sliceD=()=>{const c=cvs[15],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),ink=css('--ink'),mute=css('--mute'),L=16,R=W-16,names=['eMBB','URLLC','mMTC'],cc=[col[0],col[1],col[3]],top=40,lh=(H*.62-top)/3;
+g.fillStyle=ink;g.font='600 '+(W<460?'14px':'15px')+' Inter,sans-serif';g.textAlign='left';g.fillText('3 slices, 1 shared network',L,24);
+for(let i=0;i<3;i++){const y=top+i*lh,yc=y+lh/2-4,dead=atk&&i===0;g.globalAlpha=dead?.12:.14;g.fillStyle=dead?'#e0303a':cc[i];g.fillRect(L,y,R-L,lh-8);g.globalAlpha=1;g.strokeStyle=dead?'#e0303a':cc[i];g.lineWidth=dead?2:1;g.strokeRect(L,y,R-L,lh-8);
+const n=i===2?16:i===0?4:3,sp=i===1?.9:i===0?.25:.12,sz=i===0?10:i===1?5:3;for(let k=0;k<n;k++){let f=((dead?atkT:t)*sp+k/n)%1;const x=L+70+(R-L-80)*f;g.fillStyle=dead?mute:cc[i];if(i===0){g.fillRect(x-14,yc-sz/2,28,sz);}else{g.beginPath();g.arc(x,yc+(i===2?((k%3)-1)*6:0),sz,0,7);g.fill();}}
+g.fillStyle=css('--bg');g.fillRect(L+1,y+1,62,lh-10);g.fillStyle=dead?'#e0303a':cc[i];g.font='600 14px Inter,sans-serif';g.fillText(names[i],L+8,yc+5);if(dead){g.textAlign='right';g.fillText('attacked: stopped',R-8,yc+5);g.textAlign='left';}}
+const by=H*.68,bh=H*.2;g.fillStyle=css('--zone');g.fillRect(L,by,R-L,bh);g.strokeStyle=mute;g.strokeRect(L,by,R-L,bh);g.fillStyle=ink;g.font='600 14px Inter,sans-serif';g.textAlign='center';g.fillText('Shared physical network',W/2,by+bh/2-2);g.fillStyle=mute;g.font='13px Inter,sans-serif';g.fillText('towers · fiber · servers',W/2,by+bh/2+16);
+g.textAlign='left';g.fillStyle=atk?'#0a8f86':mute;g.font='13px Inter,sans-serif';g.fillText(atk?'URLLC and mMTC still running: isolation works':'Each slice gets its own share and rules',L,H-8);};
+let route=0,rT=-9;document.getElementById('reroute').onclick=()=>{route=1-route;rT=t;};
+const sdnD=()=>{const c=cvs[16],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),ink=css('--ink'),mute=css('--mute'),cob=css('--cob'),L=16,R=W-16;
+const box=(y,h,lab,sub,acc)=>{g.fillStyle=acc?css('--zone'):css('--bg');g.strokeStyle=acc?cob:mute;g.lineWidth=acc?2:1;g.beginPath();g.roundRect(L,y,R-L,h,8);g.fill();g.stroke();g.fillStyle=acc?cob:ink;g.font='600 14px Inter,sans-serif';g.textAlign='left';g.fillText(lab,L+10,y+20);g.fillStyle=mute;g.font='13px Inter,sans-serif';g.fillText(sub,L+10,y+37);};
+const y1=8,h1=46,y2=y1+h1+34,h2=46,y3=y2+h2+34,h3=H-y3-8;
+box(y1,h1,'Applications','routing · firewall · slice manager',false);box(y2,h2,'SDN controller (the brain)','global view, writes the rules',true);box(y3,h3,'Switches (data plane)','forward packets only',false);
+g.fillStyle=mute;g.font='13px Inter,sans-serif';g.textAlign='left';g.fillText('Northbound API (REST)',W/2+10,y1+h1+22);g.fillText('Southbound API (OpenFlow)',W/2+10,y2+h2+22);
+g.strokeStyle=mute;g.lineWidth=1.2;[[y1+h1,y2],[y2+h2,y3]].forEach(([a,b])=>{g.beginPath();g.moveTo(W/2,a);g.lineTo(W/2,b);g.stroke();});
+const sy=y3+h3*.62,xs=[L+40,L+(R-L)*.32,L+(R-L)*.55,L+(R-L)*.78,R-40],up=sy-h3*.22,dn=sy+h3*.18;const N=[[xs[0],sy],[xs[1],up],[xs[1],dn],[xs[2],up],[xs[2],dn],[xs[3],up],[xs[3],dn],[xs[4],sy]];
+const pa=[0,1,3,5,7],pb=[0,2,4,6,7],path=route?pb:pa,old=route?pa:pb;
+g.strokeStyle=css('--line');g.lineWidth=1.5;[[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,7],[1,2],[3,4],[5,6]].forEach(([a,b])=>{g.beginPath();g.moveTo(N[a][0],N[a][1]);g.lineTo(N[b][0],N[b][1]);g.stroke();});
+g.strokeStyle=cob;g.lineWidth=3;g.beginPath();path.forEach((k,i)=>i?g.lineTo(N[k][0],N[k][1]):g.moveTo(N[k][0],N[k][1]));g.stroke();
+N.forEach((p,i)=>{g.fillStyle=path.includes(i)?cob:css('--bg');g.strokeStyle=cob;g.lineWidth=1.5;g.beginPath();g.roundRect(p[0]-9,p[1]-7,18,14,3);g.fill();g.stroke();});
+const since=t-rT;if(since<1.2){const f=since/1.2;g.fillStyle=col[3];for(let k=0;k<3;k++){const yy=y2+h2+(y3-y2-h2+h3*.3)*Math.min(1,f+k*.12);g.beginPath();g.arc(W/2-20+k*20,yy,5,0,7);g.fill();}g.fillStyle=col[3];g.font='600 13px Inter,sans-serif';g.textAlign='right';g.fillText('new rules →',W/2-36,y2+h2+22);}
+else{for(let k=0;k<3;k++){const f=((t*.35)+k/3)%1,seg=(path.length-1)*f,i=Math.floor(seg),u=seg-i,a=N[path[i]],b=N[path[Math.min(path.length-1,i+1)]];g.fillStyle=col[1];g.beginPath();g.arc(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,5,0,7);g.fill();}}};
+
 let last=performance.now();
-const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(!reduce)t+=dt;[0,1,2,3].forEach(i=>{if(Math.abs(i-cur)<=1)big(i);});if(Math.abs(sIdx('s-exam')-cur)<=1)trio();if(Math.abs(sIdx('s2-adv')-cur)<=1)adv();if(Math.abs(sIdx('s4-how')-cur)<=1)fdmaRx();if(Math.abs(sIdx('s6-cmp')-cur)<=1)net();if(Math.abs(sIdx('m1-tri')-cur)<=1)tri();if(Math.abs(sIdx('qpsk-1')-cur)<=1)qpskD();if(Math.abs(sIdx('ofdm-1')-cur)<=1)ofdmD();if(Math.abs(sIdx('edge-1')-cur)<=1)edgeD();requestAnimationFrame(loop);};
+const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(!reduce)t+=dt;[0,1,2,3].forEach(i=>{if(Math.abs(i-cur)<=1)big(i);});if(Math.abs(sIdx('s-exam')-cur)<=1)trio();if(Math.abs(sIdx('s2-adv')-cur)<=1)adv();if(Math.abs(sIdx('s4-how')-cur)<=1)fdmaRx();if(Math.abs(sIdx('s6-cmp')-cur)<=1)net();if(Math.abs(sIdx('m1-tri')-cur)<=1)tri();if(Math.abs(sIdx('qpsk-1')-cur)<=1)qpskD();if(Math.abs(sIdx('ofdm-1')-cur)<=1)ofdmD();if(Math.abs(sIdx('edge-1')-cur)<=1)edgeD();if(Math.abs(sIdx('slice-1')-cur)<=1)sliceD();if(Math.abs(sIdx('sdn-1')-cur)<=1)sdnD();requestAnimationFrame(loop);};
 requestAnimationFrame(loop);
 }
 </script>
