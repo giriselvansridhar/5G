@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
   <span class="brand">5G visual revision</span>
   <span class="q" id="qlabel">Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks</span>
   <label for="qpick" style="position:absolute;left:-9999px">Question</label>
-  <select id="qpick"><option value="q1">Q1 · FDMA, TDMA, CDMA</option><option value="q2">Q2 · Advantages of TDMA</option><option value="q4">Q4 · Working principle of FDMA</option><option value="q5">Q5 · Key features of 5G</option><option value="q6">Q6 · 4G vs 5G</option><option value="m1">8M · Use cases of 5G</option><option value="qpsk">8M · QPSK</option><option value="chal">8M · Challenges and opportunities</option><option value="ofdm">8M · OFDM</option><option value="qam">8M · QAM</option><option value="cdma">12M · CDMA with example</option><option value="all">★ Final test · all quizzes</option></select>
+  <select id="qpick"><option value="q1">Q1 · FDMA, TDMA, CDMA</option><option value="q2">Q2 · Advantages of TDMA</option><option value="q4">Q4 · Working principle of FDMA</option><option value="q5">Q5 · Key features of 5G</option><option value="q6">Q6 · 4G vs 5G</option><option value="m1">8M · Use cases of 5G</option><option value="qpsk">8M · QPSK</option><option value="chal">8M · Challenges and opportunities</option><option value="ofdm">8M · OFDM</option><option value="qam">8M · QAM</option><option value="cdma">12M · CDMA with example</option><option value="edge">U2 · Q3 · Edge computing</option><option value="all">★ Final test · all quizzes</option></select>
 </header>
 
 <style>
@@ -744,6 +744,43 @@ bits → S/P ┤             ├─► (+) ─► QAM out
 .ft .big{font-family:"Space Grotesk",sans-serif;font-size:48px;line-height:1;color:var(--cob);margin:4px 0 8px}
 .ft select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
 </style>
+<section class="slide" id="edge-1" data-q="edge" aria-label="Edge computing slide 1">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 2 · Edge computing (4–6 marks)</span>
+    <h2>Edge computing processes data next to you, not far away</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Definition:</b> process data near where it is created (on the device or a nearby edge server) instead of sending everything to a distant cloud.</p>
+    <div class="flow">Devices → 5G base station + MEC → gateway → backhaul → Cloud
+(sensors,  (network edge, 1 hop)    (on-site)          (storage,
+ cars)                                                  analytics)</div>
+    <ol class="pts">
+      <li><b>Edge devices:</b> first-level processing on the spot (robots, cars, watches).</li>
+      <li><b>Network edge (MEC at the 5G tower):</b> apps run one hop away, so latency is a few ms.</li>
+      <li><b>On-premises gateway/servers:</b> filter data before it leaves the site.</li>
+      <li><b>Cloud:</b> long-term storage and heavy analytics; gets only useful data, so no congestion.</li>
+    </ol>
+    <p class="note"><b>Example:</b> a self-driving car processes camera data at the edge and brakes instantly. <b>Benefits:</b> low latency, less bandwidth, works if the cloud link is slow, better privacy. <b>MEC</b> = Multi-access Edge Computing, an ETSI concept.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c14"></canvas></div>
+    <div class="chips" role="group" aria-label="Where is the data processed">
+      <button class="chip" data-ed="e" aria-pressed="true">Process at the edge</button>
+      <button class="chip" data-ed="c" aria-pressed="false">Send to distant cloud</button>
+    </div>
+    <p class="figcap">A car sees an obstacle and sends the camera frame for processing. Compare how fast the brake command comes back.</p>
+  </div>
+</section>
+
+<section class="slide wide" id="edge-quiz" data-q="edge" aria-label="Edge computing quiz">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: edge computing</h2>
+    <p class="score" id="score-edge" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs-edge"></div>
+    <button class="chip" id="qreset-edge" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
 <section class="slide wide" id="all-quiz" data-q="all" aria-label="Final test: all quizzes">
   <div class="hd"><span class="tag">Final test · every quiz question</span>
     <h2>Test yourself on everything</h2>
@@ -823,7 +860,7 @@ const bits=[-1,1,0,1];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,t=0,mode0='fdma',sel=-1;
 
-const QM={q1:'Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks',q2:'Unit 1 · Q2 · Advantages of TDMA · 4–6 marks',q4:'Unit 1 · Q4 · Working principle of FDMA · 4–6 marks',q5:'Unit 1 · Q5 · Key features of 5G · 4–6 marks',q6:'Unit 1 · Q6 · Difference between 4G and 5G · 4–6 marks',m1:'Unit 1 · 8 marks · Use cases of 5G',qpsk:'Unit 1 · 8 marks · QPSK',chal:'Unit 1 · 8 marks · Challenges and opportunities in 5G',ofdm:'Unit 1 · 8 marks · OFDM',qam:'Unit 1 · 8 marks · QAM',cdma:'Unit 1 · 12 marks · CDMA principle with example',all:'Final test · every quiz question in one place'};
+const QM={q1:'Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks',q2:'Unit 1 · Q2 · Advantages of TDMA · 4–6 marks',q4:'Unit 1 · Q4 · Working principle of FDMA · 4–6 marks',q5:'Unit 1 · Q5 · Key features of 5G · 4–6 marks',q6:'Unit 1 · Q6 · Difference between 4G and 5G · 4–6 marks',m1:'Unit 1 · 8 marks · Use cases of 5G',qpsk:'Unit 1 · 8 marks · QPSK',chal:'Unit 1 · 8 marks · Challenges and opportunities in 5G',ofdm:'Unit 1 · 8 marks · OFDM',qam:'Unit 1 · 8 marks · QAM',cdma:'Unit 1 · 12 marks · CDMA principle with example',all:'Final test · every quiz question in one place',edge:'Unit 2 · Q3 · Edge computing · 4–6 marks'};
 const pick=document.getElementById('qpick');let curQ='',onSlide=null;
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'});};
 const mark=()=>{cur=Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));const q=slides[cur]?.dataset.q||'q1';if(q!==curQ){curQ=q;dots.innerHTML=slides.map((s,i)=>s.dataset.q===q?`<button aria-label="Go to slide ${i+1}" data-i="${i}"><i></i></button>`:'').join('');document.getElementById('qlabel').textContent=QM[q];pick.value=q;}
@@ -845,7 +882,7 @@ const decode=u=>{const d=sum.reduce((s,v,k)=>s+v*codes[u][k],0);return d;};
 const setMath=()=>{const el=document.getElementById('cmath');if(sel<0){el.innerHTML=`<b>Channel adds them:</b> <code>${fmt(sum)}</code>. Pick a user to decode.`;return;}const d=decode(sel);el.innerHTML=`<b>Decode user ${sel+1}:</b> <code>${fmt(sum)}</code> · <code>${fmt(codes[sel])}</code> = ${d}, ÷ 4 = ${d/4} → ${d>0?'bit 1':d<0?'bit 0':'silent'}.`;};
 setMath();
 
-const cvs=[0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i=>document.getElementById('c'+i));
+const cvs=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(i=>document.getElementById('c'+i));
 const fit=()=>cvs.forEach(c=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);c.getContext('2d').setTransform(d,0,0,d,0,0);});
 const ro=new ResizeObserver(()=>{fit();mark();});ro.observe(deck);fit();mark();
 
@@ -1056,6 +1093,13 @@ cdma:[
 ['Sum · C1 = −4. With N = 4, the bit is…',['Bit 0','Bit 1','Silent'],0,'−4 ÷ 4 = −1 → bit 0.'],
 ['What fixes the near-far problem?',['Power control','Guard bands','Time slots'],0,'Phones near the tower must lower their power.'],
 ['What is the CDMA frequency reuse factor?',['1','3','7'],0,'Every cell can reuse the same frequency.']]};
+QQ.edge=[
+['Edge computing processes data…',['Near where it is created','Only in a distant cloud','Only on paper'],0,'Close to the device, at the network edge.'],
+['What does MEC stand for?',['Multi-access Edge Computing','Mobile Encryption Code','Main Edge Cloud'],0,'Cloud computing power placed at the base station.'],
+['Which body proposed MEC?',['ETSI','IEEE','ITU-R'],0,'ETSI, the European Telecommunications Standards Institute.'],
+['Where does MEC sit?',['At the 5G base station','Inside the SIM card','On a satellite'],0,'One hop from the user.'],
+['What is the main benefit of edge computing?',['Low latency','Higher price','More cables'],0,'Also less bandwidth use and better privacy.'],
+['What does the central cloud still do?',['Long-term storage and heavy analytics','Emergency braking','Nothing at all'],0,'It gets only filtered, useful data.']];
 Object.keys(QQ).forEach(k=>mkQuiz('qs-'+k,'score-'+k,'qreset-'+k,QQ[k]));
 
 let qb=-1;document.querySelectorAll('[data-qb]').forEach(b=>b.onclick=()=>{qb=+b.dataset.qb;document.querySelectorAll('[data-qb]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
@@ -1102,7 +1146,7 @@ document.getElementById('cdout').innerHTML=`<b>Decode User ${dcU+1}:</b> <code>$
 document.getElementById('cdg').addEventListener('click',e=>{const b=e.target.closest('button[data-cb]');if(!b)return;const i=+b.dataset.cb;cdB[i]=cdB[i]===1?-1:cdB[i]===-1?0:1;cdR();});
 document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{dcU=+b.dataset.dc;document.querySelectorAll('[data-dc]').forEach(x=>x.setAttribute('aria-pressed',x===b));cdR();});cdR();
 
-const QNAME={qs:'Q1 · FDMA, TDMA, CDMA',qs2:'Q2 · Advantages of TDMA',qs4:'Q4 · FDMA principle',qs5:'Q5 · Key features of 5G',qs6:'Q6 · 4G vs 5G',qsm1:'Use cases of 5G','qs-qpsk':'QPSK','qs-chal':'Challenges and opportunities','qs-ofdm':'OFDM','qs-qam':'QAM','qs-cdma':'CDMA with example'};
+const QNAME={qs:'Q1 · FDMA, TDMA, CDMA',qs2:'Q2 · Advantages of TDMA',qs4:'Q4 · FDMA principle',qs5:'Q5 · Key features of 5G',qs6:'Q6 · 4G vs 5G',qsm1:'Use cases of 5G','qs-qpsk':'QPSK','qs-chal':'Challenges and opportunities','qs-ofdm':'OFDM','qs-qam':'QAM','qs-cdma':'CDMA with example','qs-edge':'U2 · Edge computing'};
 const ALLQ=QREG.flatMap(([id,arr])=>arr.map(q=>({t:QNAME[id]||id,q})));
 const topics=[...new Set(ALLQ.map(x=>x.t))];
 const ftSel=document.getElementById('fttopic');ftSel.innerHTML=`<option value="">All topics (${ALLQ.length} questions)</option>`+topics.map(t=>`<option value="${t}">${t} (${ALLQ.filter(x=>x.t===t).length})</option>`).join('');
@@ -1118,8 +1162,24 @@ const ftPool=()=>ftSel.value?ALLQ.filter(x=>x.t===ftSel.value):ALLQ;
 ftSel.addEventListener('change',()=>ftStart(ftPool()));document.getElementById('ftstart').onclick=()=>ftStart(ftPool());
 ftStart(ALLQ);
 
+let edm='e',edT0=0;document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{edm=b.dataset.ed;edT0=t;document.querySelectorAll('[data-ed]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+const edgeD=()=>{const c=cvs[14],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const ink=css('--ink'),mute=css('--mute'),cob=css('--cob'),col=U(),ground=H*.72,edge=edm==='e';
+const carX=W*.1,towX=W*.42,cloudX=W*.84,cloudY=H*.24;
+g.strokeStyle=css('--line');g.beginPath();g.moveTo(10,ground);g.lineTo(W-10,ground);g.stroke();
+g.fillStyle=col[0];g.beginPath();g.roundRect(carX-26,ground-24,52,18,5);g.fill();g.beginPath();g.roundRect(carX-16,ground-36,32,14,5);g.fill();g.fillStyle=ink;[carX-15,carX+15].forEach(x=>{g.beginPath();g.arc(x,ground-5,5,0,7);g.fill();});
+g.fillStyle=mute;g.font='13px Inter,sans-serif';g.textAlign='center';g.fillText('car camera',carX,ground+18);
+g.strokeStyle=ink;g.lineWidth=2;g.beginPath();g.moveTo(towX-14,ground);g.lineTo(towX,ground-90);g.lineTo(towX+14,ground);g.stroke();g.fillStyle=edge?cob:css('--zone');g.strokeStyle=cob;g.lineWidth=edge?2:1;g.beginPath();g.roundRect(towX+18,ground-58,62,40,6);g.fill();g.stroke();g.fillStyle=edge?'#fff':ink;g.font='600 13px Inter,sans-serif';g.fillText('MEC',towX+49,ground-33);g.fillStyle=mute;g.font='13px Inter,sans-serif';g.fillText('5G tower + edge server',towX+20,ground+18);
+g.fillStyle=edge?css('--zone'):css('--zone');g.strokeStyle=edge?mute:cob;g.lineWidth=edge?1:2;g.beginPath();g.ellipse(cloudX,cloudY,Math.min(70,W*.12),30,0,0,7);g.fill();g.stroke();g.fillStyle=ink;g.font='600 13px Inter,sans-serif';g.fillText('Cloud',cloudX,cloudY-2);g.fillStyle=mute;g.font='13px Inter,sans-serif';g.fillText('far away',cloudX,cloudY+14);
+g.setLineDash([5,4]);g.strokeStyle=mute;g.lineWidth=1;g.beginPath();g.moveTo(towX,ground-90);g.lineTo(cloudX-50,cloudY+18);g.stroke();g.setLineDash([]);
+const path=edge?[[carX,ground-40],[towX+49,ground-58],[carX,ground-40]]:[[carX,ground-40],[towX,ground-90],[cloudX,cloudY+30],[towX,ground-90],[carX,ground-40]];
+const dur=edge?1.0:3.6,cyc=dur+1.2,f=((t-edT0)%cyc)/dur;const segs=path.length-1;
+if(f<=1){const p=f*segs,i=Math.min(segs-1,Math.floor(p)),u=p-i,a=path[i],b=path[i+1];const x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;g.fillStyle=p<segs/2?col[3]:col[2];g.beginPath();g.arc(x,y,6,0,7);g.fill();}
+else{g.fillStyle=col[2];g.font='600 16px Inter,sans-serif';g.textAlign='left';g.fillText('BRAKE!',carX+34,ground-26);}
+g.fillStyle=edge?cob:col[1];g.font='600 '+(W<460?'14px':'16px')+' Inter,sans-serif';g.textAlign='left';g.fillText(edge?'Edge: about 5 ms round trip, brakes in time':'Distant cloud: about 100 ms, the car has moved metres',12,24,W-24);
+g.fillStyle=mute;g.font='13px Inter,sans-serif';g.fillText('orange = camera data out, red = brake command back',12,H-12,W-24);};
+
 let last=performance.now();
-const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(!reduce)t+=dt;[0,1,2,3].forEach(i=>{if(Math.abs(i-cur)<=1)big(i);});if(Math.abs(sIdx('s-exam')-cur)<=1)trio();if(Math.abs(sIdx('s2-adv')-cur)<=1)adv();if(Math.abs(sIdx('s4-how')-cur)<=1)fdmaRx();if(Math.abs(sIdx('s6-cmp')-cur)<=1)net();if(Math.abs(sIdx('m1-tri')-cur)<=1)tri();if(Math.abs(sIdx('qpsk-1')-cur)<=1)qpskD();if(Math.abs(sIdx('ofdm-1')-cur)<=1)ofdmD();requestAnimationFrame(loop);};
+const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(!reduce)t+=dt;[0,1,2,3].forEach(i=>{if(Math.abs(i-cur)<=1)big(i);});if(Math.abs(sIdx('s-exam')-cur)<=1)trio();if(Math.abs(sIdx('s2-adv')-cur)<=1)adv();if(Math.abs(sIdx('s4-how')-cur)<=1)fdmaRx();if(Math.abs(sIdx('s6-cmp')-cur)<=1)net();if(Math.abs(sIdx('m1-tri')-cur)<=1)tri();if(Math.abs(sIdx('qpsk-1')-cur)<=1)qpskD();if(Math.abs(sIdx('ofdm-1')-cur)<=1)ofdmD();if(Math.abs(sIdx('edge-1')-cur)<=1)edgeD();requestAnimationFrame(loop);};
 requestAnimationFrame(loop);
 }
 </script>
