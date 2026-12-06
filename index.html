@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
   <span class="brand">5G visual revision</span>
   <span class="q" id="qlabel">Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks</span>
   <label for="qpick" style="position:absolute;left:-9999px">Question</label>
-  <select id="qpick"><option value="q1">Q1 · FDMA, TDMA, CDMA</option><option value="q2">Q2 · Advantages of TDMA</option><option value="q4">Q4 · Working principle of FDMA</option><option value="q5">Q5 · Key features of 5G</option><option value="q6">Q6 · 4G vs 5G</option><option value="m1">8M · Use cases of 5G</option><option value="qpsk">8M · QPSK</option><option value="chal">8M · Challenges and opportunities</option><option value="ofdm">8M · OFDM</option><option value="qam">8M · QAM</option><option value="cdma">12M · CDMA with example</option><option value="edge">Q3 · Edge computing</option><option value="slice">Q7 + 8M · Network slicing</option><option value="sdn">12M + 8M · SDN and NFV</option></select>
+  <select id="qpick"><option value="q1">Q1 · FDMA, TDMA, CDMA</option><option value="q2">Q2 · Advantages of TDMA</option><option value="q4">Q4 · Working principle of FDMA</option><option value="q5">Q5 · Key features of 5G</option><option value="q6">Q6 · 4G vs 5G</option><option value="m1">8M · Use cases of 5G</option><option value="qpsk">8M · QPSK</option><option value="chal">8M · Challenges and opportunities</option><option value="ofdm">8M · OFDM</option><option value="qam">8M · QAM</option><option value="cdma">12M · CDMA with example</option><option value="edge">Q3 · Edge computing</option><option value="slice">Q7 + 8M · Network slicing</option><option value="sdn">12M + 8M · SDN and NFV</option><option value="ran">8M · RAN</option><option value="cran">12M · C-RAN</option><option value="nr">Q1 · NR and numerology</option><option value="mimo">8M · Massive MIMO + HetNets</option><option value="beam">12M · Beamforming</option><option value="cells">8M · Small cells</option><option value="mmw">8M · mmWave propagation</option></select>
 </header>
 <style>
 .ubar{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px);background:var(--zone);border-bottom:1px solid var(--line);scrollbar-width:none}
@@ -865,6 +865,224 @@ Infrastructure      switches, routers, gNB (forward only)</div>
   <div class="bd"><div class="qs" id="qs-sdn"></div><button class="chip" id="qreset-sdn" style="margin-top:14px">Reset quiz</button></div>
 </section>
 
+<style>
+.nrbox{border:1px solid var(--line);border-radius:14px;padding:16px}
+.nrk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nrk div{background:var(--zone);border-radius:10px;padding:10px}
+.nrk b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,3vw,28px);color:var(--cob);white-space:nowrap}
+.nrk small{color:var(--mute);font-size:13px}
+.nrl{margin:12px 0 4px;font-size:14px;color:var(--mute)}
+.nrs{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
+.nrs i{background:var(--cob);color:#fff;font-style:normal;font-size:12px;display:grid;place-items:center;transition:width .3s}
+.nrt{display:flex;justify-content:space-between;height:28px;align-items:flex-end}
+.nrt i{width:2px;height:100%;background:var(--u3)}
+</style>
+<section class="slide" id="ran-1" data-q="ran" aria-label="The RAN links your phone to the core by radio">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 2 · RAN (8 marks)</span>
+    <h2>The RAN links your phone to the core by radio</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Definition:</b> the Radio Access Network is the wireless part of a mobile network that connects user devices to the core network using radio signals.</p>
+    <ol class="pts">
+      <li><b>Antennas:</b> convert electrical signals to radio waves and back; 3 sectors give 360°.</li>
+      <li><b>Radios (RRU):</b> convert digital to RF in the right band and power.</li>
+      <li><b>Baseband unit (BBU):</b> signal processing, error correction, scheduling, security.</li>
+      <li><b>Evolution:</b> 1G–3G circuit-based → 4G LTE all-IP (eNB) → 5G NR (gNB).</li>
+      <li><b>5G RAN types:</b> traditional D-RAN, C-RAN (central BBU pool), Cloud/vRAN, Open RAN.</li>
+      <li><b>Services:</b> xMBB (OFDM), mMTC and uMTC (FBMC, UF-OFDM for better filtering).</li>
+      <li><b>DyRAN:</b> adapts to traffic and location: ultra-dense cells, moving relays, beams, devices as nodes, D2D.</li>
+    </ol>
+    <p class="note"><b>Applications:</b> mobile broadband, cloud gaming and AR/VR, V2X, fixed wireless access, IoT (NB-IoT slice), private industrial networks.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c17"></canvas></div>
+    <p class="figcap">Data travels from the phone through antenna, radio and baseband, then on to the core.</p>
+  </div>
+</section>
+<section class="slide wide" id="ran-quiz" data-q="ran" aria-label="Quiz ran">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: RAN</h2>
+    <p class="score" id="score-ran" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-ran"></div><button class="chip" id="qreset-ran" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="cran-1" data-q="cran" aria-label="C-RAN pools all baseband units in one place">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 2 · C-RAN (12 marks)</span>
+    <h2>C-RAN pools all baseband units in one place</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Definition:</b> Centralized / Cloud RAN moves BBUs from every cell site into one shared <b>BBU pool</b>; sites keep only RRUs and antennas. Any RRU can use any BBU.</p>
+    <p class="note" style="margin:0 0 10px"><b>4 Cs:</b> Centralized processing, Clean (green), Collaborative radio, Cloud RAN.</p>
+    <div class="flow">RRUs + antennas → fronthaul (CPRI, fiber) → BBU pool → backhaul → 5G core</div>
+    <ol class="pts">
+      <li><b>RRUs:</b> on towers, poles, subways; RF only.</li>
+      <li><b>Fronthaul:</b> mostly optical fiber; <b>CPRI</b> 614.4 Mbps–24.3 Gbps, up to about 40 km.</li>
+      <li><b>BBU pool:</b> central baseband processing; can be virtual BBUs via NFV.</li>
+      <li><b>Backhaul:</b> pool to the 5G core.</li>
+    </ol>
+    <p style="margin:8px 0 4px;font-weight:600">Benefits</p>
+    <ol class="pts">
+      <li>Energy saving: idle BBUs off at night, less site cooling.</li>
+      <li>Lower CAPEX/OPEX: fewer equipment rooms, maintenance in one place.</li>
+      <li>Better spectrum use: joint processing, <b>CoMP</b> cuts inter-cell interference.</li>
+      <li>Load balancing: capacity moves to offices by day, homes by night.</li>
+      <li>Scalable, easy upgrades, new business models (BS pool rental, sharing).</li>
+    </ol>
+    <p class="note"><b>Challenge:</b> fronthaul needs high-capacity, low-latency fiber and tight sync.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c18"></canvas></div>
+    <div class="chips" role="group" aria-label="Time of day"><button class="chip" data-dn="d" aria-pressed="true">Daytime traffic</button><button class="chip" data-dn="n" aria-pressed="false">Night traffic</button></div>
+    <p class="figcap">At night most users sleep: the pool switches idle BBUs off. A traditional RAN would keep a BBU running at every site.</p>
+  </div>
+</section>
+<section class="slide wide" id="cran-quiz" data-q="cran" aria-label="Quiz cran">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: C-RAN</h2>
+    <p class="score" id="score-cran" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-cran"></div><button class="chip" id="qreset-cran" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="nr-1" data-q="nr" aria-label="5G New Radio scales its subcarrier spacing to fit the job">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 3 · NR + numerology (4–6 marks)</span>
+    <h2>5G New Radio scales its subcarrier spacing to fit the job</h2></div>
+  <div class="bd">
+    <p class="lead"><b>NR</b> is the 5G air interface from 3GPP (Rel-15 onward), meeting ITU IMT-2020 targets.</p>
+    <ol class="pts">
+      <li><b>Wide spectrum:</b> below 1 GHz to 52.6 GHz; FR1 (sub-6) and FR2 (mmWave).</li>
+      <li><b>Ultra-lean:</b> no always-on signals → less interference, less energy.</li>
+      <li><b>Beam-centric:</b> beamforming for data, control and access; massive MIMO.</li>
+      <li><b>Mini-slots</b> (2, 4, 7 symbols) for URLLC; latency-optimised frames.</li>
+      <li>Flexible TDD/FDD, forward compatible; NSA (4G core) and SA (5G core).</li>
+      <li>CP-OFDM / DFT-s-OFDM, up to 256-QAM, <b>LDPC</b> (data) and <b>polar</b> (control) codes.</li>
+    </ol>
+    <p class="note"><b>Numerology:</b> LTE fixes 15 kHz. NR uses <b>Δf = 15 × 2^µ kHz</b>; 14 symbols per slot; 2^µ slots per 1 ms. Wider spacing → shorter slots → lower latency, better at mmWave.</p>
+  </div>
+  <div class="figwrap">
+    <div class="nrbox" id="nrbox"></div>
+    <div class="range"><label for="mu">µ</label><input type="range" id="mu" min="0" max="4" step="1" value="1"><span id="muv">1</span></div>
+    <p class="figcap">Move µ: spacing doubles, the 1 ms subframe holds twice as many slots, each half as long.</p>
+  </div>
+</section>
+<section class="slide wide" id="nr-quiz" data-q="nr" aria-label="Quiz nr">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: NR + numerology</h2>
+    <p class="score" id="score-nr" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-nr"></div><button class="chip" id="qreset-nr" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="mimo-1" data-q="mimo" aria-label="Massive MIMO serves many users at once with narrow beams">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 3 · Massive MIMO + HetNets (8 marks)</span>
+    <h2>Massive MIMO serves many users at once with narrow beams</h2></div>
+  <div class="bd">
+    <p style="margin:0 0 4px;font-weight:600">Massive MIMO</p>
+    <ol class="pts">
+      <li>Base station with a very large array (64, 128+ antennas) serving many users at once on the <b>same time-frequency resource</b> (MU-MIMO). Massive = number of antennas.</li>
+      <li>Uses <b>beamforming</b> and <b>spatial multiplexing</b>.</li>
+      <li>Antenna size ≈ λ/4, spacing ≈ λ/2; higher frequency → more antennas per panel.</li>
+      <li><b>Benefits:</b> capacity, coverage and cell edge, 3D beams for high floors, less interference, energy efficiency.</li>
+      <li><b>Challenges:</b> channel estimation (pilot contamination), cost, heavy processing.</li>
+    </ol>
+    <p style="margin:8px 0 4px;font-weight:600">Heterogeneous networks (HetNets)</p>
+    <ol class="pts">
+      <li>Macro cells for coverage + micro, pico, femto cells and Wi-Fi for capacity, working as one network.</li>
+      <li>Small cells placed at hotspots and indoors to densify.</li>
+      <li><b>Benefits:</b> capacity, indoor coverage, lower power, offload macro.</li>
+      <li><b>Issues:</b> inter-layer interference, frequent handovers, backhaul. Fixes: eICIC, CoMP, SON, C-RAN.</li>
+    </ol>
+    <p class="note"><b>Link:</b> massive MIMO boosts each site; HetNets add more sites.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c19"></canvas></div>
+    <div class="chips" role="group" aria-label="Antennas"><button class="chip" data-mm="8" aria-pressed="false">4G MIMO · 8 antennas</button><button class="chip" data-mm="64" aria-pressed="true">Massive MIMO · 64 antennas</button></div>
+    <p class="figcap">More antennas make narrower beams, so more users can share the same frequency at the same time.</p>
+  </div>
+</section>
+<section class="slide wide" id="mimo-quiz" data-q="mimo" aria-label="Quiz mimo">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: Massive MIMO + HetNets</h2>
+    <p class="score" id="score-mimo" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-mimo"></div><button class="chip" id="qreset-mimo" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="beam-1" data-q="beam" aria-label="Beamforming points the signal at you like a laser, not a torch">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 3 · Beamforming (12 marks)</span>
+    <h2>Beamforming points the signal at you like a laser, not a torch</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Principle:</b> each element of a phased array gets the same signal with adjusted <b>phase and amplitude</b>. Waves add up (constructive) in the wanted direction = <b>main lobe</b>; cancel (destructive) elsewhere = <b>nulls</b>. Changing the phases steers the beam; feedback lets it follow a moving user; with massive MIMO it becomes 3D.</p>
+    <div class="scroll"><table><thead><tr><th>Type</th><th>RF chains</th><th>Beams</th><th>Cost/power</th></tr></thead><tbody>
+      <tr><td><b>Analog</b></td><td>1 + phase shifters</td><td>1</td><td>lowest</td></tr>
+      <tr><td><b>Digital</b></td><td>1 per antenna</td><td>many</td><td>highest</td></tr>
+      <tr><td><b>Hybrid</b></td><td>few + analog shifters</td><td>several</td><td>medium, used at mmWave</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:10px"><b>Hybrid</b> variants: fully connected and partially (sub-) connected. <b>Other techniques:</b> switched-beam, adaptive, NR beam management (sweep, measure, recover). <b>Benefits:</b> higher SINR and rate, MU-MIMO capacity, cell-edge coverage, less interference, makes mmWave usable.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c20"></canvas></div>
+    <div class="range"><label for="steer">Steer</label><input type="range" id="steer" min="-60" max="60" step="1" value="20"><span id="steerv">20°</span></div>
+    <div class="chips" role="group" aria-label="Elements"><button class="chip" data-ne="4" aria-pressed="false">4 elements</button><button class="chip" data-ne="8" aria-pressed="true">8 elements</button><button class="chip" data-ne="16" aria-pressed="false">16 elements</button></div>
+    <p class="figcap">The radiation pattern of a real phased array (λ/2 spacing). More elements give a narrower main lobe.</p>
+  </div>
+</section>
+<section class="slide wide" id="beam-quiz" data-q="beam" aria-label="Quiz beam">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: Beamforming</h2>
+    <p class="score" id="score-beam" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-beam"></div><button class="chip" id="qreset-beam" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="cells-1" data-q="cells" aria-label="Small cells bring the tower close to the crowd">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 3 · Small cells (8 marks)</span>
+    <h2>Small cells bring the tower close to the crowd</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Definition:</b> low-power radio access points covering 10 m to 2.5 km, placed near users indoors and outdoors, in licensed, shared or unlicensed spectrum.</p>
+    <ul class="pts">
+      <li><b>Why:</b> mmWave has short range and poor penetration; dense crowds need capacity.</li>
+      <li><b>How:</b> on streetlights, poles, walls; backhaul by fiber, wire or microwave, or <b>IAB</b> (wireless mmWave backhaul) where fiber is costly.</li>
+    </ul>
+    <div class="scroll"><table><thead><tr><th>Type</th><th>Range</th><th>Power</th><th>Users</th><th>Use</th></tr></thead><tbody>
+      <tr><td><b>Femto</b></td><td>10–50 m</td><td>100 mW</td><td>8–16</td><td>homes, small offices</td></tr>
+      <tr><td><b>Pico</b></td><td>100–250 m</td><td>250 mW</td><td>32–64</td><td>offices, hospitals, malls</td></tr>
+      <tr><td><b>Micro</b></td><td>0.5–2.5 km</td><td>2–5 W</td><td>~200</td><td>malls, hotels, transport hubs</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:10px"><b>Advantages:</b> capacity, indoor coverage, offload macro, low cost and power, fast deployment. <b>Challenges:</b> huge numbers, site permissions, backhaul, interference, handovers.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c21"></canvas></div>
+    <p class="figcap">Coverage radius on a log scale. Each step down covers a much smaller area with far less power.</p>
+  </div>
+</section>
+<section class="slide wide" id="cells-quiz" data-q="cells" aria-label="Quiz cells">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: Small cells</h2>
+    <p class="score" id="score-cells" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-cells"></div><button class="chip" id="qreset-cells" style="margin-top:14px">Reset quiz</button></div>
+</section>
+<section class="slide" id="mmw-1" data-q="mmw" aria-label="mmWave carries huge speed but fades fast">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Unit 3 · mmWave propagation (8 marks)</span>
+    <h2>mmWave carries huge speed but fades fast</h2></div>
+  <div class="bd">
+    <p class="lead"><b>mmWave:</b> 30–300 GHz, wavelength 1–10 mm; 5G uses 24–52 GHz (FR2: 26, 28, 39 GHz). Huge bandwidth → multi-Gbps.</p>
+    <ol class="pts">
+      <li><b>High free-space path loss:</b> FSPL = (4πd/λ)²; FSPL(dB) = 20 log d(km) + 20 log f(GHz) + 92.45. 10× smaller λ → 100× (20 dB) more loss.</li>
+      <li><b>Atmospheric absorption:</b> oxygen (peak near 60 GHz), water vapour, rain fade.</li>
+      <li><b>Diffuse reflection:</b> surfaces look rough, energy scatters.</li>
+      <li><b>Poor penetration:</b> 1–6 dB/cm in building materials; foliage and the body block it.</li>
+      <li>Result: short range (100–200 m), mostly line-of-sight.</li>
+    </ol>
+    <p class="note"><b>Fixes:</b> massive MIMO + beamforming, dense small cells, IAB, fallback to sub-6 GHz. <b>Deployments:</b> dense urban hotspots, stadiums and airports, fixed wireless access, indoor enterprise and factories, wireless backhaul/IAB, short high-speed links (AR/VR).</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c22"></canvas></div>
+    <div class="range"><label for="dist">Distance</label><input type="range" id="dist" min="10" max="500" step="10" value="100"><span id="distv">100 m</span></div>
+    <p class="figcap">Free-space path loss from the formula. At the same distance, 28 GHz loses about 18 dB more than 3.5 GHz.</p>
+  </div>
+</section>
+<section class="slide wide" id="mmw-quiz" data-q="mmw" aria-label="Quiz mmw">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: mmWave propagation</h2>
+    <p class="score" id="score-mmw" aria-live="polite"></p>
+  </div>
+  <div class="bd"><div class="qs" id="qs-mmw"></div><button class="chip" id="qreset-mmw" style="margin-top:14px">Reset quiz</button></div>
+</section>
+
 <section class="slide wide" id="all-quiz" data-q="all" aria-label="Final test: all quizzes">
   <div class="hd"><span class="tag">Final test · every quiz question</span>
     <h2>Test yourself on everything</h2>
@@ -944,14 +1162,14 @@ const bits=[-1,1,0,1];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,t=0,mode0='fdma',sel=-1;
 
-const QM={q1:'Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks',q2:'Unit 1 · Q2 · Advantages of TDMA · 4–6 marks',q4:'Unit 1 · Q4 · Working principle of FDMA · 4–6 marks',q5:'Unit 1 · Q5 · Key features of 5G · 4–6 marks',q6:'Unit 1 · Q6 · Difference between 4G and 5G · 4–6 marks',m1:'Unit 1 · 8 marks · Use cases of 5G',qpsk:'Unit 1 · 8 marks · QPSK',chal:'Unit 1 · 8 marks · Challenges and opportunities in 5G',ofdm:'Unit 1 · 8 marks · OFDM',qam:'Unit 1 · 8 marks · QAM',cdma:'Unit 1 · 12 marks · CDMA principle with example',all:'Final test · every quiz question in one place',edge:'Unit 2 · Q3 · Edge computing · 4–6 marks',slice:'Unit 2 · Q7 (4–6) + 8 marks · Network slicing',sdn:'Unit 2 · 12 marks + 8 marks · SDN architecture, role in slicing, NFV'};
+const QM={ran:'Unit 2 · 8 marks · Radio Access Network and applications',cran:'Unit 2 · 12 marks · C-RAN architecture and benefits',nr:'Unit 3 · 4–6 marks · NR interface and numerology',mimo:'Unit 3 · 8 marks · Massive MIMO and HetNets',beam:'Unit 3 · 12 marks · Beamforming architecture and techniques',cells:'Unit 3 · 8 marks · Small cells',mmw:'Unit 3 · 8 marks · mmWave propagation and deployment',q1:'Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks',q2:'Unit 1 · Q2 · Advantages of TDMA · 4–6 marks',q4:'Unit 1 · Q4 · Working principle of FDMA · 4–6 marks',q5:'Unit 1 · Q5 · Key features of 5G · 4–6 marks',q6:'Unit 1 · Q6 · Difference between 4G and 5G · 4–6 marks',m1:'Unit 1 · 8 marks · Use cases of 5G',qpsk:'Unit 1 · 8 marks · QPSK',chal:'Unit 1 · 8 marks · Challenges and opportunities in 5G',ofdm:'Unit 1 · 8 marks · OFDM',qam:'Unit 1 · 8 marks · QAM',cdma:'Unit 1 · 12 marks · CDMA principle with example',all:'Final test · every quiz question in one place',edge:'Unit 2 · Q3 · Edge computing · 4–6 marks',slice:'Unit 2 · Q7 (4–6) + 8 marks · Network slicing',sdn:'Unit 2 · 12 marks + 8 marks · SDN architecture, role in slicing, NFV'};
 const pick=document.getElementById('qpick');let curQ='',onSlide=null;
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'});};
 const mark=()=>{cur=Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));const q=slides[cur]?.dataset.q||'q1';if(q!==curQ){curQ=q;dots.innerHTML=slides.map((s,i)=>s.dataset.q===q?`<button aria-label="Go to slide ${i+1}" data-i="${i}"><i></i></button>`:'').join('');document.getElementById('qlabel').textContent=QM[q];if(typeof setUnit==='function')setUnit(q);}
 [...dots.children].forEach(b=>b.setAttribute('aria-current',+b.dataset.i===cur));{const qsl=slides.filter(x=>x.dataset.q===curQ);document.getElementById('count').textContent=(qsl.indexOf(slides[cur])+1)+' / '+qsl.length;}document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===slides.length-1;if(onSlide)onSlide(cur);};
 pick.addEventListener('change',()=>go(slides.findIndex(s=>s.dataset.q===pick.value)));
 const QL={};[...pick.options].forEach(o=>QL[o.value]=o.textContent);
-const UNIT=q=>({edge:2,slice:2,sdn:2,all:'T'})[q]||1;
+const UNIT=q=>({edge:2,slice:2,sdn:2,ran:2,cran:2,nr:3,mimo:3,beam:3,cells:3,mmw:3,all:'T'})[q]||1;
 const QORD=[...new Set(slides.map(x=>x.dataset.q))];
 const UNITS=[...new Set(QORD.map(UNIT))];
 const ubar=document.getElementById('ubar');let curU=null;
@@ -974,8 +1192,8 @@ const decode=u=>{const d=sum.reduce((s,v,k)=>s+v*codes[u][k],0);return d;};
 const setMath=()=>{const el=document.getElementById('cmath');if(sel<0){el.innerHTML=`<b>Channel adds them:</b> <code>${fmt(sum)}</code>. Pick a user to decode.`;return;}const d=decode(sel);el.innerHTML=`<b>Decode user ${sel+1}:</b> <code>${fmt(sum)}</code> · <code>${fmt(codes[sel])}</code> = ${d}, ÷ 4 = ${d/4} → ${d>0?'bit 1':d<0?'bit 0':'silent'}.`;};
 setMath();
 
-const cvs=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(i=>document.getElementById('c'+i));
-const fit=()=>cvs.forEach(c=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);c.getContext('2d').setTransform(d,0,0,d,0,0);});
+const cvs=[...Array(60).keys()].map(i=>document.getElementById('c'+i));
+const fit=()=>cvs.forEach(c=>{if(!c)return;const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);c.getContext('2d').setTransform(d,0,0,d,0,0);});
 const ro=new ResizeObserver(()=>{fit();mark();});ro.observe(deck);fit();mark();
 
 const wave=(g,x0,x1,yc,amp,f,col,lw,a)=>{g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=lw;g.beginPath();for(let x=x0;x<=x1;x+=2){const y=yc+amp*Math.sin((x+t*70)*f);x===x0?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();g.globalAlpha=1;};
@@ -1207,6 +1425,56 @@ QQ.sdn=[
 ['Which body defined NFV?',['ETSI','ONF','ITU'],0,'ETSI; MANO manages the VNFs.'],
 ['Which body defined the SDN architecture?',['ONF','ETSI','3GPP'],0,'Open Networking Foundation.'],
 ['How do SDN and NFV work together in slicing?',['NFV builds the functions, SDN connects them and steers traffic','SDN builds hardware, NFV removes it','They cannot work together'],0,'Brain plus software boxes.']];
+QQ.ran=[
+['What does the RAN connect?',['User devices to the core, by radio','Two core networks','Satellites only'],0,'It is the wireless part of the mobile network.'],
+['Which part converts digital signals to RF?',['Radio unit (RRU)','Baseband unit','Core network'],0,'The BBU does processing; the radio does RF.'],
+['Which part does signal processing, error correction and security?',['Baseband unit (BBU)','Antenna','SIM card'],0,'The BBU is the brain of the site.'],
+['How many antenna sectors give 360° coverage at a site?',['3','1','12'],0,'Three sectors of about 120° each.'],
+['What does DyRAN mean?',['A RAN that adapts to traffic and location','A fixed RAN','A RAN without antennas'],0,'Ultra-dense cells, moving relays, beams, D2D.'],
+['Besides OFDM, which waveforms suit URLLC and mMTC?',['FBMC and UF-OFDM','AM and FM','QPSK only'],0,'Better filtering and fast synchronisation.']];
+QQ.cran=[
+['What are the 4 Cs of C-RAN?',['Centralized, Clean, Collaborative, Cloud','Code, Cell, Core, Carrier','Cheap, Cool, Compact, Cable'],0,'Centralized processing, green, collaborative radio, cloud.'],
+['Where do the BBUs go in C-RAN?',['A central BBU pool','Into each phone','Onto satellites'],0,'Sites keep only RRUs and antennas.'],
+['Which interface links RRUs to the BBU pool?',['CPRI','OpenFlow','REST'],0,'614.4 Mbps to 24.3 Gbps.'],
+['About how far can CPRI fronthaul reach?',['About 40 km','About 4 m','About 4000 km'],0,'It is delay-sensitive beyond that.'],
+['How does C-RAN save energy?',['Idle BBUs are switched off at night','Bigger batteries','Fewer users'],0,'Shared pool plus less site cooling.'],
+['What does CoMP give in C-RAN?',['Less inter-cell interference','More cables','Higher latency'],0,'Joint processing across cells.']];
+QQ.nr=[
+['NR spectrum goes up to about…',['52.6 GHz','6 GHz','1 THz'],0,'FR1 sub-6 plus FR2 mmWave.'],
+['What is the NR subcarrier spacing formula?',['15 × 2^µ kHz','15 + µ kHz','30 × µ kHz'],0,'LTE is fixed at 15 kHz.'],
+['With µ = 1, the spacing is…',['30 kHz','15 kHz','60 kHz'],0,'15 × 2 = 30 kHz, typical at 3.5 GHz.'],
+['How many OFDM symbols are in one NR slot?',['14','7','12'],0,'A 1 ms subframe holds 2^µ slots.'],
+['What do mini-slots help with?',['URLLC low latency','Battery size','Coverage area'],0,'2, 4 or 7 symbols instead of 14.'],
+['What does NSA mean?',['NR radio with the 4G core','NR with the 5G core','No radio at all'],0,'SA uses the 5G core.'],
+['Which code protects NR data channels?',['LDPC','Polar','No coding'],0,'Polar codes protect control channels.']];
+QQ.mimo=[
+['What does "massive" mean in massive MIMO?',['Many antennas (64+)','A physically huge tower','Heavy data packets'],0,'It is about the antenna count.'],
+['Massive MIMO serves many users on…',['The same time-frequency resource','Different days','Different SIM cards'],0,'MU-MIMO with spatial multiplexing.'],
+['What is typical antenna element spacing?',['λ/2','2λ','10λ'],0,'Element length is about λ/4.'],
+['What is a HetNet?',['Macro + small cells + Wi-Fi working as one network','Only macro cells','Only Wi-Fi'],0,'Coverage from macro, capacity from small cells.'],
+['What is a HetNet issue?',['Interference between layers','Too few cells','No handovers'],0,'Also frequent handovers and backhaul.'],
+['Pilot contamination is a challenge in…',['Channel estimation for massive MIMO','Battery charging','Fiber splicing'],0,'Reused pilots confuse the base station.']];
+QQ.beam=[
+['What does beamforming adjust per antenna element?',['Phase and amplitude','Frequency only','SIM identity'],0,'This steers the main lobe.'],
+['How many beams can analog beamforming make at once?',['One','Many','Zero'],0,'One RF chain, one beam.'],
+['Which type has an RF chain per antenna?',['Digital','Analog','Hybrid'],0,'Most flexible, most power-hungry.'],
+['Which type is the practical choice at mmWave?',['Hybrid','Analog only','None'],0,'Near-digital performance at lower cost.'],
+['Constructive interference forms the…',['Main lobe','Null','Guard band'],0,'Destructive interference forms nulls.'],
+['What does 3D beamforming help with?',['Reaching high floors of buildings','Shorter codes','Removing the cyclic prefix'],0,'Beams steer vertically too.']];
+QQ.cells=[
+['What is the range of a femtocell?',['10–50 m','100–250 m','0.5–2.5 km'],0,'Homes and small offices.'],
+['Where are picocells typically used?',['Offices, hospitals, malls','Only homes','Highways'],0,'100–250 m, 32–64 users.'],
+['What power does a microcell use?',['2–5 W','100 mW','250 mW'],0,'About 200 users.'],
+['Why does 5G need small cells?',['mmWave short range plus capacity demand','Cheaper phones','Slower speeds'],0,'Dense crowds need more sites.'],
+['What is IAB?',['Wireless mmWave backhaul instead of fiber','A battery type','An antenna shape'],0,'Integrated Access and Backhaul.'],
+['Which is a small-cell challenge?',['Site permissions and backhaul','Too few users','Low capacity'],0,'Also interference and handovers.']];
+QQ.mmw=[
+['What frequency range is mmWave?',['30–300 GHz','3–30 MHz','300 GHz–3 THz'],0,'5G uses 24–52 GHz.'],
+['What is the mmWave wavelength?',['1–10 mm','1–10 m','1–10 km'],0,'Hence "millimetre wave".'],
+['If wavelength is 10× smaller, FSPL becomes…',['100× (20 dB) more','10× less','The same'],0,'FSPL = (4πd/λ)².'],
+['Oxygen absorption peaks near…',['60 GHz','6 GHz','600 GHz'],0,'Rain and water vapour also absorb.'],
+['mmWave links are mostly…',['Line-of-sight','Through walls easily','Global coverage'],0,'Poor penetration and blockage.'],
+['Which is a typical mmWave deployment?',['Stadiums and fixed wireless access','Wide rural coverage only','Submarines'],0,'Also dense urban hotspots and backhaul.']];
 Object.keys(QQ).forEach(k=>mkQuiz('qs-'+k,'score-'+k,'qreset-'+k,QQ[k]));
 
 let qb=-1;document.querySelectorAll('[data-qb]').forEach(b=>b.onclick=()=>{qb=+b.dataset.qb;document.querySelectorAll('[data-qb]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
@@ -1253,7 +1521,7 @@ document.getElementById('cdout').innerHTML=`<b>Decode User ${dcU+1}:</b> <code>$
 document.getElementById('cdg').addEventListener('click',e=>{const b=e.target.closest('button[data-cb]');if(!b)return;const i=+b.dataset.cb;cdB[i]=cdB[i]===1?-1:cdB[i]===-1?0:1;cdR();});
 document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{dcU=+b.dataset.dc;document.querySelectorAll('[data-dc]').forEach(x=>x.setAttribute('aria-pressed',x===b));cdR();});cdR();
 
-const QNAME={qs:'Q1 · FDMA, TDMA, CDMA',qs2:'Q2 · Advantages of TDMA',qs4:'Q4 · FDMA principle',qs5:'Q5 · Key features of 5G',qs6:'Q6 · 4G vs 5G',qsm1:'Use cases of 5G','qs-qpsk':'QPSK','qs-chal':'Challenges and opportunities','qs-ofdm':'OFDM','qs-qam':'QAM','qs-cdma':'CDMA with example','qs-edge':'U2 · Edge computing','qs-slice':'U2 · Network slicing','qs-sdn':'U2 · SDN and NFV'};
+const QNAME={'qs-ran':'U2 · RAN','qs-cran':'U2 · C-RAN','qs-nr':'U3 · NR and numerology','qs-mimo':'U3 · Massive MIMO + HetNets','qs-beam':'U3 · Beamforming','qs-cells':'U3 · Small cells','qs-mmw':'U3 · mmWave',qs:'Q1 · FDMA, TDMA, CDMA',qs2:'Q2 · Advantages of TDMA',qs4:'Q4 · FDMA principle',qs5:'Q5 · Key features of 5G',qs6:'Q6 · 4G vs 5G',qsm1:'Use cases of 5G','qs-qpsk':'QPSK','qs-chal':'Challenges and opportunities','qs-ofdm':'OFDM','qs-qam':'QAM','qs-cdma':'CDMA with example','qs-edge':'U2 · Edge computing','qs-slice':'U2 · Network slicing','qs-sdn':'U2 · SDN and NFV'};
 const ALLQ=QREG.flatMap(([id,arr])=>arr.map(q=>({t:QNAME[id]||id,q})));
 const topics=[...new Set(ALLQ.map(x=>x.t))];
 const ftSel=document.getElementById('fttopic');ftSel.innerHTML=`<option value="">All topics (${ALLQ.length} questions)</option>`+topics.map(t=>`<option value="${t}">${t} (${ALLQ.filter(x=>x.t===t).length})</option>`).join('');
@@ -1308,8 +1576,63 @@ N.forEach((p,i)=>{g.fillStyle=path.includes(i)?cob:css('--bg');g.strokeStyle=cob
 const since=t-rT;if(since<1.2){const f=since/1.2;g.fillStyle=col[3];for(let k=0;k<3;k++){const yy=y2+h2+(y3-y2-h2+h3*.3)*Math.min(1,f+k*.12);g.beginPath();g.arc(W/2-20+k*20,yy,5,0,7);g.fill();}g.fillStyle=col[3];g.font='600 13px Inter,sans-serif';g.textAlign='right';g.fillText('new rules →',W/2-36,y2+h2+22);}
 else{for(let k=0;k<3;k++){const f=((t*.35)+k/3)%1,seg=(path.length-1)*f,i=Math.floor(seg),u=seg-i,a=N[path[i]],b=N[path[Math.min(path.length-1,i+1)]];g.fillStyle=col[1];g.beginPath();g.arc(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,5,0,7);g.fill();}}};
 
+
+const DRAW=[];
+const txt=(g,s,x,y,o={})=>{g.font=(o.b?'600 ':'')+(o.sz||14)+'px Inter,sans-serif';g.fillStyle=o.c||css('--ink');g.textAlign=o.a||'left';g.fillText(s,x,y,o.mw||9999);};
+const rbox=(g,x,y,w,h,fill,stroke,lw)=>{g.fillStyle=fill;g.strokeStyle=stroke;g.lineWidth=lw||1.5;g.beginPath();g.roundRect(x,y,w,h,8);g.fill();g.stroke();};
+const chain=(ci,nodes,o={})=>{const c=cvs[ci],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const n=nodes.length,horiz=W>=560,cob=css('--cob'),mute=css('--mute'),col=U(),top=o.title?40:12,bot=o.foot?28:12;let P=[];
+ if(horiz){const gap=18,bw=Math.min(140,(W-24-(n-1)*gap)/n),bh=64,y=top+(H-top-bot-bh)/2,x0=12+((W-24)-(n*bw+(n-1)*gap))/2;for(let i=0;i<n;i++)P.push([x0+i*(bw+gap),y,bw,bh]);}
+ else{const gap=10,bh=Math.min(52,(H-top-bot-(n-1)*gap)/n),bw=W-56;for(let i=0;i<n;i++)P.push([40,top+i*(bh+gap),bw,bh]);}
+ g.strokeStyle=mute;g.lineWidth=1.2;for(let i=0;i<n-1;i++){const a=P[i],b=P[i+1];g.beginPath();if(horiz){g.moveTo(a[0]+a[2],a[1]+a[3]/2);g.lineTo(b[0],b[1]+b[3]/2);}else{g.moveTo(a[0]+a[2]/2,a[1]+a[3]);g.lineTo(b[0]+b[2]/2,b[1]);}g.stroke();}
+ nodes.forEach((nd,i)=>{const p=P[i],bad=o.fail&&o.failAt===i;rbox(g,p[0],p[1],p[2],p[3],nd.hi?css('--zone'):css('--bg'),bad?'#e0303a':nd.hi?cob:mute,nd.hi||bad?2:1.2);txt(g,nd.t,p[0]+p[2]/2,p[1]+(nd.s?p[3]/2-3:p[3]/2+5),{a:'center',b:1,sz:13,c:bad?'#e0303a':nd.hi?cob:css('--ink'),mw:p[2]-8});if(nd.s)txt(g,bad&&o.failMsg?o.failMsg:nd.s,p[0]+p[2]/2,p[1]+p[3]/2+14,{a:'center',sz:12,c:bad?'#e0303a':mute,mw:p[2]-8});});
+ const stop=o.fail?o.failAt:n-1,cnt=o.dots||3;for(let k=0;k<cnt;k++){const f=((t*(o.speed||.3))+k/cnt)%1,seg=f*stop,i=Math.min(stop-1,Math.floor(seg)),u=seg-i,a=P[i],b=P[i+1];const ca=[a[0]+a[2]/2,a[1]+a[3]/2],cb=[b[0]+b[2]/2,b[1]+b[3]/2];g.fillStyle=o.dotc||col[1];g.beginPath();if(horiz)g.arc(ca[0]+(cb[0]-ca[0])*u,a[1]-10,5,0,7);else g.arc(22,ca[1]+(cb[1]-ca[1])*u,5,0,7);g.fill();}
+ if(o.title)txt(g,o.title,12,24,{b:1,sz:W<460?14:15,c:o.titleC||cob,mw:W-24});if(o.foot)txt(g,o.foot,12,H-10,{sz:13,c:o.footC||mute,mw:W-24});};
+const chipGroup=(attr,fn)=>document.querySelectorAll('['+attr+']').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('['+attr+']').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.getAttribute(attr));}));
+
+
+DRAW.push(['ran-1',()=>chain(17,[{t:'Phone (UE)',s:'user device'},{t:'Antenna',s:'signal ↔ radio waves'},{t:'Radio (RRU)',s:'digital ↔ RF'},{t:'Baseband (BBU)',s:'process, secure',hi:1},{t:'5G core',s:'to the internet'}],{title:'Radio Access Network: phone to core',dots:4,speed:.32})]);
+let dn='d';chipGroup('data-dn',v=>dn=v);
+DRAW.push(['cran-1',()=>{const c=cvs[18],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),cob=css('--cob'),mute=css('--mute'),day=dn==='d',L=12,rw=Math.min(120,W*.2),px=W*.36,pw=Math.min(170,W*.3),cx=W-Math.min(110,W*.2)-12,cw=Math.min(110,W*.2);
+txt(g,day?'Day: all BBUs busy':'Night: 3 BBUs off, saving energy',12,24,{b:1,c:day?cob:col[2],sz:15,mw:W-24});
+const ry=[60,60+(H-110)/2,H-50-0];const rys=[56,(H)/2-20,H-96];rys.forEach((y,i)=>{rbox(g,L,y,rw,40,css('--bg'),mute,1.2);txt(g,'RRU '+(i+1),L+rw/2,y+25,{a:'center',b:1,sz:13});});
+const py=50,ph=H-90;rbox(g,px,py,pw,ph,css('--zone'),cob,2);txt(g,'BBU pool',px+pw/2,py+20,{a:'center',b:1,c:cob,sz:14});
+const bh=(ph-40)/4-6;for(let i=0;i<4;i++){const on=day||i===0,y=py+32+i*(bh+6);rbox(g,px+12,y,pw-24,bh,on?cob:css('--bg'),on?cob:mute,1.2);txt(g,on?'BBU '+(i+1)+' active':'BBU '+(i+1)+' off',px+pw/2,y+bh/2+5,{a:'center',sz:12,b:on,c:on?'#fff':mute});}
+rbox(g,cx,H/2-26,cw,52,css('--bg'),mute,1.2);txt(g,'5G core',cx+cw/2,H/2+5,{a:'center',b:1,sz:13});
+g.strokeStyle=mute;g.lineWidth=1.2;rys.forEach(y=>{g.beginPath();g.moveTo(L+rw,y+20);g.lineTo(px,y+20);g.stroke();});g.beginPath();g.moveTo(px+pw,H/2);g.lineTo(cx,H/2);g.stroke();
+txt(g,'CPRI fronthaul',(L+rw+px)/2,py+ph+22,{a:'center',sz:12,c:mute});txt(g,'backhaul',(px+pw+cx)/2,H/2-8,{a:'center',sz:12,c:mute});
+const n=day?6:2;for(let k=0;k<n;k++){const f=(t*.4+k/n)%1,r=rys[k%3];g.fillStyle=col[1];g.beginPath();g.arc(L+rw+(px-L-rw)*f,r+20,4.5,0,7);g.fill();}}]);
+const nrR=()=>{const mu=+document.getElementById('mu').value,sp=15*2**mu,sl=2**mu,len=1000/sl,uses=['low band, wide coverage','mid band (3.5 GHz)','mid/high band, URLLC','mmWave','mmWave sync signals'][mu];document.getElementById('muv').textContent=mu;
+document.getElementById('nrbox').innerHTML=`<div class="nrk"><div><b>${sp} kHz</b><small>subcarrier spacing</small></div><div><b>${sl}</b><small>slots per 1 ms</small></div><div><b>${len>=1?len+' µs':len} </b><small>slot length</small></div></div><p class="nrl">1 ms subframe</p><div class="nrs">${Array.from({length:sl},(_,i)=>`<i style="width:${100/sl}%">${sl<=4?'slot '+(i+1):''}</i>`).join('')}</div><p class="nrl">Subcarrier spacing (each tick = one subcarrier in the same 240 kHz)</p><div class="nrt">${Array.from({length:240/sp+1},()=>'<i></i>').join('')}</div><p class="nrl" style="margin-top:10px"><b>Typical use:</b> ${uses}</p>`;};
+document.getElementById('mu').addEventListener('input',nrR);nrR();
+let mmN=64;chipGroup('data-mm',v=>mmN=+v);
+DRAW.push(['mimo-1',()=>{const c=cvs[19],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),cob=css('--cob'),mute=css('--mute'),big=mmN===64,bx=60,by=H/2,cols=big?8:2,rows=big?8:4,cell=big?9:14;
+txt(g,big?'64 antennas: 6 users, narrow beams, same frequency':'8 antennas: wide beams overlap, fewer users',12,24,{b:1,c:big?cob:col[1],sz:15,mw:W-24});
+for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){g.fillStyle=cob;g.fillRect(bx-cols*cell/2+i*cell,by-rows*cell/2+j*cell,cell-3,cell-3);}
+const us=big?6:2,ang=big?.07:.32;for(let k=0;k<us;k++){const a=-0.62+k*(1.24/Math.max(1,us-1))+(big?0:0.3),d=W-bx-60,ux=bx+Math.cos(a)*d,uy=by+Math.sin(a)*d*0.9;g.globalAlpha=.18+.06*Math.sin(t*3+k);g.fillStyle=col[k%4];g.beginPath();g.moveTo(bx+cols*cell/2,by);g.lineTo(bx+Math.cos(a-ang)*d,by+Math.sin(a-ang)*d*.9);g.lineTo(bx+Math.cos(a+ang)*d,by+Math.sin(a+ang)*d*.9);g.closePath();g.fill();g.globalAlpha=1;g.fillStyle=css('--bg');g.strokeStyle=col[k%4];g.lineWidth=2;g.beginPath();g.roundRect(ux-7,uy-12,14,24,3);g.fill();g.stroke();}
+txt(g,(big?64:8)+'-element array',10,by+rows*cell/2+22,{sz:12,c:mute});}]);
+let ne=8;chipGroup('data-ne',v=>ne=+v);document.getElementById('steer').addEventListener('input',e=>document.getElementById('steerv').textContent=e.target.value+'°');
+DRAW.push(['beam-1',()=>{const c=cvs[20],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const cob=css('--cob'),mute=css('--mute'),col=U(),th0=+document.getElementById('steer').value*Math.PI/180,cx=W/2,cy=H-46,R=Math.min(W/2-20,H-80);
+g.strokeStyle=css('--line');g.lineWidth=1;[.5,1].forEach(f=>{g.beginPath();g.arc(cx,cy,R*f,Math.PI,2*Math.PI);g.stroke();});[-60,-30,0,30,60].forEach(d=>{const a=d*Math.PI/180;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(a)*R,cy-Math.cos(a)*R);g.stroke();txt(g,d+'°',cx+Math.sin(a)*(R+12),cy-Math.cos(a)*(R+12)+4,{a:'center',sz:12,c:mute});});
+const af=th=>{const psi=Math.PI*(Math.sin(th)-Math.sin(th0));const den=ne*Math.sin(psi/2);return Math.abs(den)<1e-6?1:Math.abs(Math.sin(ne*psi/2)/den);};
+g.beginPath();for(let d=-90;d<=90;d+=.5){const a=d*Math.PI/180,r=af(a)*R,x=cx+Math.sin(a)*r,y=cy-Math.cos(a)*r;d===-90?g.moveTo(x,y):g.lineTo(x,y);}g.closePath();g.globalAlpha=.22;g.fillStyle=cob;g.fill();g.globalAlpha=1;g.strokeStyle=cob;g.lineWidth=2.4;g.stroke();
+const ew=Math.min(18,(W-80)/ne);for(let i=0;i<ne;i++){const x=cx-(ne*ew)/2+i*ew;g.fillStyle=cob;g.fillRect(x+2,cy+6,ew-4,10);}
+const pulse=(t*1.2)%1;g.strokeStyle=col[1];g.globalAlpha=1-pulse;g.lineWidth=2;g.beginPath();g.arc(cx,cy,R*pulse,-Math.PI/2+th0-.12,-Math.PI/2+th0+.12);g.stroke();g.globalAlpha=1;
+txt(g,'Main lobe at '+Math.round(th0*180/Math.PI)+'° · '+ne+' elements',12,22,{b:1,c:cob,sz:15,mw:W-24});txt(g,'phased array',cx,cy+34,{a:'center',sz:12,c:mute});}]);
+DRAW.push(['cells-1',()=>{const c=cvs[21],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),mute=css('--mute'),cx=W*.3,cy=H/2+10,Rmax=Math.min(W*.27,H/2-14),L=[['Macro','up to ~30 km','20–40 W',30000,col[0]],['Micro','0.5–2.5 km','2–5 W',2500,col[1]],['Pico','100–250 m','250 mW',250,col[2]],['Femto','10–50 m','100 mW',50,col[3]]],lg=r=>Math.log10(r/10)/Math.log10(30000/10)*Rmax;
+L.forEach((x,i)=>{const r=Math.max(10,lg(x[3])*(1+.02*Math.sin(t*2+i)));g.globalAlpha=.14;g.fillStyle=x[4];g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.globalAlpha=1;g.strokeStyle=x[4];g.lineWidth=2;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
+const ly=34+i*((H-60)/4);txt(g,x[0],W*.62,ly,{b:1,c:x[4],sz:15});txt(g,x[1]+' · '+x[2],W*.62,ly+18,{sz:13,c:mute,mw:W*.37});g.strokeStyle=x[4];g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(cx+r*.72,cy-r*.72);g.lineTo(W*.6,ly-5);g.stroke();g.setLineDash([]);});
+g.fillStyle=css('--ink');g.beginPath();g.arc(cx,cy,3,0,7);g.fill();txt(g,'log scale',12,H-10,{sz:12,c:mute});}]);
+document.getElementById('dist').addEventListener('input',e=>document.getElementById('distv').textContent=e.target.value+' m');
+DRAW.push(['mmw-1',()=>{const c=cvs[22],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),mute=css('--mute'),ink=css('--ink'),L=48,R=W-16,T=62,B=H-40,fs=(d,f)=>20*Math.log10(d/1000)+20*Math.log10(f)+92.45,lo=50,hi=130,X=d=>L+(d-10)/(490)*(R-L),Y=v=>B-(v-lo)/(hi-lo)*(B-T),d0=+document.getElementById('dist').value;
+g.strokeStyle=css('--line');g.lineWidth=1;for(let v=60;v<=120;v+=20){g.beginPath();g.moveTo(L,Y(v));g.lineTo(R,Y(v));g.stroke();txt(g,v+' dB',L-6,Y(v)+4,{a:'right',sz:12,c:mute});}
+[100,200,300,400,500].forEach(d=>txt(g,d+' m',X(d),B+16,{a:'center',sz:12,c:mute}));
+[[3.5,col[1],'3.5 GHz'],[28,col[0],'28 GHz'],[60,col[2],'60 GHz']].forEach(([f,cl,nm])=>{g.strokeStyle=cl;g.lineWidth=2.4;g.beginPath();for(let d=10;d<=500;d+=5){const x=X(d),y=Y(fs(d,f));d===10?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();const v=fs(d0,f);g.fillStyle=cl;g.beginPath();g.arc(X(d0),Y(v),5,0,7);g.fill();txt(g,nm,R-2,Y(fs(500,f))-8,{a:'right',sz:13,b:1,c:cl});});txt(g,'At '+d0+' m: 3.5 GHz '+fs(d0,3.5).toFixed(0)+' dB · 28 GHz '+fs(d0,28).toFixed(0)+' dB · 60 GHz '+fs(d0,60).toFixed(0)+' dB',L,T-6,{sz:13,c:ink,mw:R-L});
+g.strokeStyle=ink;g.setLineDash([4,4]);g.beginPath();g.moveTo(X(d0),T);g.lineTo(X(d0),B);g.stroke();g.setLineDash([]);
+txt(g,'Path loss rises with frequency: 28 GHz is '+(fs(d0,28)-fs(d0,3.5)).toFixed(0)+' dB worse than 3.5 GHz',12,22,{b:1,sz:W<460?13:15,c:css('--cob'),mw:W-24});txt(g,'distance →',R,B+32,{a:'right',sz:12,c:mute});}]);
+
+
 let last=performance.now();
-const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(!reduce)t+=dt;[0,1,2,3].forEach(i=>{if(Math.abs(i-cur)<=1)big(i);});if(Math.abs(sIdx('s-exam')-cur)<=1)trio();if(Math.abs(sIdx('s2-adv')-cur)<=1)adv();if(Math.abs(sIdx('s4-how')-cur)<=1)fdmaRx();if(Math.abs(sIdx('s6-cmp')-cur)<=1)net();if(Math.abs(sIdx('m1-tri')-cur)<=1)tri();if(Math.abs(sIdx('qpsk-1')-cur)<=1)qpskD();if(Math.abs(sIdx('ofdm-1')-cur)<=1)ofdmD();if(Math.abs(sIdx('edge-1')-cur)<=1)edgeD();if(Math.abs(sIdx('slice-1')-cur)<=1)sliceD();if(Math.abs(sIdx('sdn-1')-cur)<=1)sdnD();requestAnimationFrame(loop);};
+const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(!reduce)t+=dt;[0,1,2,3].forEach(i=>{if(Math.abs(i-cur)<=1)big(i);});if(Math.abs(sIdx('s-exam')-cur)<=1)trio();if(Math.abs(sIdx('s2-adv')-cur)<=1)adv();if(Math.abs(sIdx('s4-how')-cur)<=1)fdmaRx();if(Math.abs(sIdx('s6-cmp')-cur)<=1)net();if(Math.abs(sIdx('m1-tri')-cur)<=1)tri();if(Math.abs(sIdx('qpsk-1')-cur)<=1)qpskD();if(Math.abs(sIdx('ofdm-1')-cur)<=1)ofdmD();if(Math.abs(sIdx('edge-1')-cur)<=1)edgeD();if(Math.abs(sIdx('slice-1')-cur)<=1)sliceD();DRAW.forEach(([id,fn])=>{if(Math.abs(sIdx(id)-cur)<=1)fn();});if(Math.abs(sIdx('sdn-1')-cur)<=1)sdnD();requestAnimationFrame(loop);};
 requestAnimationFrame(loop);
 }
 </script>
