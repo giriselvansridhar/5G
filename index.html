@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5G Visual Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: clear, calm, exam-focused
+   IDEA an engineering datasheet you flip through, one question per stack of slides
+   PICTURE a live spectrum chart (time across, frequency up) showing users sharing one channel
+   COLOUR white sheet, cobalt title strip, pale blue zones; four user colours that mean the same thing on every slide
+   TYPE Space Grotesk 600 headings + Inter text
+   LAYOUT laptop: text left, live diagram right; phone: title, diagram, then points */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0e1222,#e8ebf7);--mute:light-dark(#4a5170,#a4abc8);--line:light-dark(#d5dbef,#262c44);--zone:light-dark(#eef2ff,#121831);--cob:light-dark(#1240e0,#6d8cff);--u1:light-dark(#1240e0,#7b97ff);--u2:light-dark(#d6246e,#ff6fa5);--u3:light-dark(#0a8f86,#3fd6c8);--u4:light-dark(#c27a00,#ffc04d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--cob);color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.top .brand{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:18px}
+.top .q{flex:1;font-size:15px;opacity:.92;min-width:220px}
+.top select{font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid #ffffff66;background:#ffffff1a;color:#fff;min-height:44px}
+.top select option{color:#0e1222}
+</style>
+<header class="top">
+  <span class="brand">5G visual revision</span>
+  <span class="q" id="qlabel">Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks</span>
+  <label for="qpick" style="position:absolute;left:-9999px">Question</label>
+  <select id="qpick"><option value="q1">Q1 · FDMA, TDMA, CDMA</option><option value="q2">Q2 · Advantages of TDMA</option><option value="q4">Q4 · Working principle of FDMA</option><option value="q5">Q5 · Key features of 5G</option><option value="q6">Q6 · 4G vs 5G</option><option value="m1">8M · Use cases of 5G</option><option value="qpsk">8M · QPSK</option><option value="chal">8M · Challenges and opportunities</option><option value="ofdm">8M · OFDM</option><option value="qam">8M · QAM</option><option value="cdma">12M · CDMA with example</option><option value="all">★ Final test · all quizzes</option></select>
+</header>
+
+<style>
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:clamp(20px,3vw,40px) max(4vw,16px) 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:'hd fig' 'bd fig';grid-template-rows:auto 1fr;column-gap:clamp(18px,3vw,40px);row-gap:4px;align-content:start}
+.hd{grid-area:hd}.bd{grid-area:bd}.figwrap{grid-area:fig}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--cob);margin-bottom:8px}
+.slide h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
+.lead{font-size:17px;color:var(--ink);margin:0 0 14px;max-width:60ch}
+.pts{margin:0 0 12px;padding-left:20px}
+.pts li{margin:4px 0}
+.note{background:var(--zone);border-radius:10px;padding:12px 14px;font-size:15px;margin:10px 0 0}
+.note b{color:var(--cob)}
+.fig{position:relative;min-height:340px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:14px}
+.figcap{font-size:14px;color:var(--mute);margin:8px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--zone);border-color:var(--cob);color:var(--cob);font-weight:600}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+.scroll{overflow-x:auto}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;white-space:nowrap}
+@media(max-width:860px){.slide{grid-template-columns:minmax(0,1fr);grid-template-areas:'hd' 'fig' 'bd';grid-template-rows:auto;row-gap:14px}}
+@media(max-width:600px){.fig{min-height:280px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<main class="deck" id="deck">
+
+<section class="slide" id="s-intro" data-q="q1" aria-label="Slide 1: the question">
+  <div class="hd"><span class="tag">Slide 1 of 6 · The question</span>
+    <h2>Four users, one channel. Three ways to share it.</h2></div>
+    <div class="bd">
+    <p class="lead">A cell has limited radio spectrum, but many phones want to talk at once. Multiple access is the rule that decides who uses what.</p>
+    <ul class="pts">
+      <li><b>FDMA</b>: split by <b>frequency</b></li>
+      <li><b>TDMA</b>: split by <b>time</b></li>
+      <li><b>CDMA</b>: split by <b>code</b></li>
+    </ul>
+    <p class="note"><b>Memory trick:</b> F-T-C. Frequency, Time, Code. Press a button to see each one.</p>
+  </div>
+  <div class="figwrap">
+    <div class="legend" id="lg0"></div>
+    <div class="fig"><canvas id="c0"></canvas></div>
+    <div class="chips" role="group" aria-label="Choose a method">
+      <button class="chip" data-m="fdma" aria-pressed="true">FDMA</button>
+      <button class="chip" data-m="tdma" aria-pressed="false">TDMA</button>
+      <button class="chip" data-m="cdma" aria-pressed="false">CDMA</button>
+    </div>
+    <p class="figcap">Time runs across, frequency runs up. Each colour is one user.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-fdma" data-q="q1" aria-label="Slide 2: FDMA">
+  <div class="hd"><span class="tag">Slide 2 of 6 · FDMA</span>
+    <h2>FDMA gives each user their own frequency lane</h2></div>
+    <div class="bd">
+    <p class="lead">Like a highway with fixed lanes. Every car stays in its own lane the whole trip.</p>
+    <ul class="pts">
+      <li>The band is cut into non-overlapping channels, one per user.</li>
+      <li><b>Guard bands</b> sit between channels so they don't leak into each other.</li>
+      <li>All users talk <b>at the same time</b>, on different frequencies.</li>
+      <li>Receiver uses a band-pass filter to pick its channel.</li>
+      <li>Used in <b>1G</b> (AMPS, analog).</li>
+    </ul>
+    <p class="note"><b>Weak point:</b> guard bands waste spectrum, and a channel sits idle when its user is silent.</p>
+  </div>
+  <div class="figwrap">
+    <div class="legend" id="lg1"></div>
+    <div class="fig"><canvas id="c1"></canvas></div>
+    <p class="figcap">Four horizontal lanes, each always busy. Grey gaps are the guard bands.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-tdma" data-q="q1" aria-label="Slide 3: TDMA">
+  <div class="hd"><span class="tag">Slide 3 of 6 · TDMA</span>
+    <h2>TDMA shares one frequency by taking turns</h2></div>
+    <div class="bd">
+    <p class="lead">Like one microphone passed around a table. Each person speaks only in their turn.</p>
+    <ul class="pts">
+      <li>One frequency channel for everyone.</li>
+      <li>Time is cut into <b>slots</b>; each user gets a repeating slot.</li>
+      <li>A short <b>guard time</b> between slots stops overlap.</li>
+      <li>Needs tight timing sync between users.</li>
+      <li>Used in <b>2G GSM</b> (8 slots per carrier).</li>
+    </ul>
+    <p class="note"><b>Plus points:</b> no guard bands, better battery life (radio rests between slots), slots can be combined for higher speed.</p>
+  </div>
+  <div class="figwrap">
+    <div class="legend" id="lg2"></div>
+    <div class="fig"><canvas id="c2"></canvas></div>
+    <p class="figcap">One full-height band. Colours take turns: U1, U2, U3, U4, then repeat.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-cdma" data-q="q1" aria-label="Slide 4: CDMA">
+  <div class="hd"><span class="tag">Slide 4 of 6 · CDMA</span>
+    <h2>CDMA lets everyone talk at once, using codes</h2></div>
+    <div class="bd">
+    <p class="lead">Like a room where pairs speak different languages. You only understand the one you know.</p>
+    <ul class="pts">
+      <li>Same time, same full band, for all users.</li>
+      <li>Each user has a unique <b>orthogonal code</b> that spreads its signal.</li>
+      <li>Receiver multiplies by one user's code; the others cancel to 0.</li>
+      <li>Used in <b>3G</b> (IS-95, WCDMA).</li>
+    </ul>
+    <div class="scroll"><table>
+      <thead><tr><th>User</th><th>Code</th><th>Bit</th><th>Sends</th></tr></thead>
+      <tbody id="ctab"></tbody>
+    </table></div>
+    <p class="note" id="cmath"></p>
+  </div>
+  <div class="figwrap">
+    <div class="legend" id="lg3"></div>
+    <div class="fig"><canvas id="c3"></canvas></div>
+    <div class="chips" role="group" aria-label="Decode with the code of">
+      <button class="chip" data-u="-1" aria-pressed="true">All mixed</button>
+      <button class="chip" data-u="0" aria-pressed="false"><span class="dot" style="background:var(--u1)"></span>User 1</button>
+      <button class="chip" data-u="1" aria-pressed="false"><span class="dot" style="background:var(--u2)"></span>User 2</button>
+      <button class="chip" data-u="2" aria-pressed="false"><span class="dot" style="background:var(--u3)"></span>User 3</button>
+      <button class="chip" data-u="3" aria-pressed="false"><span class="dot" style="background:var(--u4)"></span>User 4</button>
+    </div>
+    <p class="figcap">Pick a user: the receiver applies that code and only that signal stays.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-exam" data-q="q1" aria-label="Slide 5: exam answer">
+  <div class="hd"><span class="tag">Slide 5 of 6 · Write this in the exam</span>
+    <h2>The 4–6 mark answer</h2></div>
+    <div class="bd">
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>FDMA</th><th>TDMA</th><th>CDMA</th></tr></thead>
+      <tbody>
+        <tr><th>Splits by</th><td>Frequency</td><td>Time slot</td><td>Code</td></tr>
+        <tr><th>Talk at same time?</th><td>Yes</td><td>No, in turns</td><td>Yes</td></tr>
+        <tr><th>Same frequency?</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th>Separator</th><td>Guard bands</td><td>Guard time</td><td>Orthogonal codes</td></tr>
+        <tr><th>Used in</th><td>1G AMPS</td><td>2G GSM</td><td>3G IS-95, WCDMA</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><b>Draw:</b> three small boxes, time across and frequency up. FDMA = horizontal lanes, TDMA = vertical slots, CDMA = one full block labelled C1, C2, C3.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig" style="min-height:300px"><canvas id="c4"></canvas></div>
+    <p class="figcap">The three exam sketches, side by side.</p>
+    <h3 style="font-size:20px;margin:18px 0 6px">Quick check</h3>
+    <p style="margin:0 0 4px">In which one do all users send at the same time on the same frequency?</p>
+    <div class="chips" role="group" aria-label="Quick check answers">
+      <button class="chip" data-a="FDMA">FDMA</button>
+      <button class="chip" data-a="TDMA">TDMA</button>
+      <button class="chip" data-a="CDMA">CDMA</button>
+    </div>
+    <p id="ans" style="min-height:26px;margin:10px 0 0;font-weight:500" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="slide wide" id="s-quiz" data-q="q1" aria-label="Slide 6: quiz">
+  <div class="hd"><span class="tag">Slide 6 of 6 · Test yourself</span>
+    <h2>Quiz: FDMA, TDMA, CDMA</h2>
+    <p class="score" id="score" aria-live="polite">Score 0 / 8 · answered 0</p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs"></div>
+    <button class="chip" id="qreset" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<section class="slide" id="s2-adv" data-q="q2" aria-label="Q2 slide 1: advantages">
+  <div class="hd"><span class="tag">Slide 1 of 3 · Advantages of TDMA</span>
+    <h2>Why TDMA works well: 7 advantages</h2></div>
+  <div class="bd">
+    <p class="lead">Everyone shares one frequency and takes turns. That one idea gives all of these.</p>
+    <ol class="pts">
+      <li><b>Saves spectrum:</b> many users share one carrier.</li>
+      <li><b>No guard bands:</b> users are split by time, so only a tiny guard time is needed.</li>
+      <li><b>Better battery life:</b> the phone transmits only in its own slot; the radio rests the rest of the time.</li>
+      <li><b>Flexible speed:</b> one user can get several slots for a higher data rate.</li>
+      <li><b>Easier handoff:</b> in free slots the phone measures the signal strength of nearby towers (mobile-assisted handoff).</li>
+      <li><b>Less interference:</b> users never transmit at the same moment.</li>
+      <li><b>Works well with FDMA and digital data</b>, as in 2G GSM.</li>
+    </ol>
+    <p class="note"><b>Memory trick:</b> S-N-B-F-H-I. Spectrum, No guard band, Battery, Flexible, Handoff, Interference.</p>
+  </div>
+  <div class="figwrap">
+    <div class="legend"><span><i class="dot" style="background:var(--u1)"></i>User 1 sends</span><span><i class="dot" style="background:var(--line)"></i>Radio rests</span><span><i class="dot" style="background:var(--u4)"></i>Measures other tower</span></div>
+    <div class="fig"><canvas id="c5"></canvas></div>
+    <p class="figcap">Follow User 1's phone: it sends only in its own slot, rests in the others, and uses a free slot to measure Tower B.</p>
+  </div>
+</section>
+
+<section class="slide" id="s2-exam" data-q="q2" aria-label="Q2 slide 2: exam answer">
+  <div class="hd"><span class="tag">Slide 2 of 3 · Write this in the exam</span>
+    <h2>The 4–6 mark answer</h2></div>
+  <div class="bd">
+    <p class="lead"><b>TDMA</b> lets many users share one frequency channel by giving each user a repeating time slot. Its advantages:</p>
+    <ol class="pts">
+      <li>Efficient use of spectrum: many users per carrier.</li>
+      <li>No guard bands needed, only short guard times.</li>
+      <li>Better battery life: the phone transmits only in its slot.</li>
+      <li>Slots can be combined for a higher data rate.</li>
+      <li>Free slots are used to measure other cells, which makes handoff easier.</li>
+      <li>Less interference, since users never transmit together.</li>
+      <li>Works well with FDMA (as in GSM) and with digital voice and data.</li>
+    </ol>
+  </div>
+  <div class="figwrap">
+    <div class="fig" style="min-height:240px"><canvas id="c6"></canvas></div>
+    <p class="figcap">Draw this: one strip of repeating slots with small guard-time gaps.</p>
+    <p class="note"><b>Tip:</b> start with the one-line definition, draw the strip, then list the points. For 6 marks, 6 to 7 points is enough.</p>
+  </div>
+</section>
+
+<section class="slide wide" id="s2-quiz" data-q="q2" aria-label="Q2 slide 3: quiz">
+  <div class="hd"><span class="tag">Slide 3 of 3 · Test yourself</span>
+    <h2>Quiz: advantages of TDMA</h2>
+    <p class="score" id="score2" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs2"></div>
+    <button class="chip" id="qreset2" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<section class="slide" id="s4-how" data-q="q4" aria-label="Q4 slide 1: how FDMA works">
+  <div class="hd"><span class="tag">Slide 1 of 3 · Working principle of FDMA</span>
+    <h2>How FDMA works, step by step</h2></div>
+  <div class="bd">
+    <ol class="pts">
+      <li><b>Divide:</b> the spectrum is cut into narrow, non-overlapping channels.</li>
+      <li><b>Assign:</b> each user gets one channel for the whole call.</li>
+      <li><b>Modulate:</b> each user's signal goes onto its own carrier frequency.</li>
+      <li><b>Combine and send:</b> all signals travel through the air at the same time.</li>
+      <li><b>Guard bands:</b> small gaps stop neighbouring channels leaking into each other.</li>
+      <li><b>Receive:</b> a <b>band-pass filter</b> lets only one channel through, then it is demodulated.</li>
+      <li>Usually paired with <b>FDD</b>: separate channels for uplink and downlink.</li>
+    </ol>
+    <p class="note"><b>Memory trick:</b> D-A-M-C-G-R. Divide, Assign, Modulate, Combine, Guard, Receive.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c7"></canvas></div>
+    <div class="chips" role="group" aria-label="Tune the receiver to">
+      <button class="chip" data-rx="0" aria-pressed="true"><span class="dot" style="background:var(--u1)"></span>Ch 1</button>
+      <button class="chip" data-rx="1" aria-pressed="false"><span class="dot" style="background:var(--u2)"></span>Ch 2</button>
+      <button class="chip" data-rx="2" aria-pressed="false"><span class="dot" style="background:var(--u3)"></span>Ch 3</button>
+      <button class="chip" data-rx="3" aria-pressed="false"><span class="dot" style="background:var(--u4)"></span>Ch 4</button>
+      <button class="chip" id="gbtn" aria-pressed="true">Guard bands on</button>
+    </div>
+    <p class="figcap">Tune the band-pass filter to a channel. Turn guard bands off to see channels overlap and leak.</p>
+  </div>
+</section>
+
+<section class="slide" id="s4-exam" data-q="q4" aria-label="Q4 slide 2: exam answer">
+  <div class="hd"><span class="tag">Slide 2 of 3 · Write this in the exam</span>
+    <h2>The 4–6 mark answer</h2></div>
+  <div class="bd">
+    <p class="lead"><b>FDMA</b> divides the available spectrum into non-overlapping frequency channels and gives each user one channel.</p>
+    <ol class="pts">
+      <li>Spectrum is split into many narrow channels.</li>
+      <li>Each user is assigned a dedicated channel for the whole call.</li>
+      <li>Each signal is modulated onto its own carrier; all are sent at the same time.</li>
+      <li>Guard bands between channels prevent adjacent-channel interference.</li>
+      <li>The receiver's band-pass filter selects its channel, then demodulates it.</li>
+      <li>Usually paired with FDD for uplink and downlink.</li>
+    </ol>
+    <p class="note"><b>Features:</b> simple, continuous, no time sync. <b>Drawbacks:</b> guard bands waste spectrum; channel idle when the user is silent. Used in 1G; OFDMA is the modern form in 4G and 5G.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig" style="min-height:260px"><canvas id="c8"></canvas></div>
+    <p class="figcap">Draw this: channels along the frequency line, guard bands between, a band-pass filter picking one.</p>
+  </div>
+</section>
+
+<section class="slide wide" id="s4-quiz" data-q="q4" aria-label="Q4 slide 3: quiz">
+  <div class="hd"><span class="tag">Slide 3 of 3 · Test yourself</span>
+    <h2>Quiz: working principle of FDMA</h2>
+    <p class="score" id="score4" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs4"></div>
+    <button class="chip" id="qreset4" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<style>
+.cmp{display:grid;gap:14px;border:1px solid var(--line);border-radius:14px;padding:16px}
+.cmp .row{display:grid;gap:4px}
+.cmp .lab{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.cmp .lab small{font-weight:400;color:var(--mute);font-size:13px}
+.bar{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:14px}
+.bar .tr{height:16px;background:var(--zone);border-radius:8px;overflow:hidden}
+.bar .fl{height:100%;width:0;border-radius:8px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar .v{white-space:nowrap;font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+.g4 .fl{background:var(--mute)}.g5 .fl{background:var(--cob)}
+.g5 .v{color:var(--cob);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.tile b{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;line-height:1;color:var(--cob)}
+.tile span{display:block;font-weight:600;margin-top:4px}
+.tile small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="slide" id="s5-feat" data-q="q5" aria-label="Q5 slide 1: features">
+  <div class="hd"><span class="tag">Slide 1 of 3 · Key features of 5G</span>
+    <h2>5G is faster, quicker, bigger and smarter than 4G</h2></div>
+  <div class="bd">
+    <ol class="pts">
+      <li><b>High data rate:</b> up to 10–20 Gbps, 10–100× 4G.</li>
+      <li><b>Ultra-low latency:</b> about 1 ms for URLLC.</li>
+      <li><b>Massive connectivity:</b> 1 million devices per km².</li>
+      <li><b>High reliability:</b> 99.999% availability.</li>
+      <li><b>Energy efficient:</b> about 90% less power; IoT battery up to 10 years.</li>
+      <li><b>New spectrum:</b> low, mid and high band (mmWave).</li>
+      <li><b>New technologies:</b> massive MIMO, beamforming, small cells, NR.</li>
+      <li><b>Smart network:</b> slicing, SDN/NFV, edge computing.</li>
+      <li><b>Stronger security:</b> SUCI hides the user ID, mutual authentication.</li>
+    </ol>
+  </div>
+  <div class="figwrap">
+    <div class="legend"><span><i class="dot" style="background:var(--mute)"></i>4G</span><span><i class="dot" style="background:var(--cob)"></i>5G</span></div>
+    <div class="cmp" id="cmp"></div>
+    <div class="chips"><button class="chip" id="replay">Replay comparison</button></div>
+    <p class="figcap">Approximate peak figures. For latency, downtime and energy, a shorter bar is better.</p>
+  </div>
+</section>
+
+<section class="slide" id="s5-exam" data-q="q5" aria-label="Q5 slide 2: exam answer">
+  <div class="hd"><span class="tag">Slide 2 of 3 · Write this in the exam</span>
+    <h2>The 4–6 mark answer</h2></div>
+  <div class="bd">
+    <p class="lead">5G is the fifth generation of mobile networks, built for eMBB, mMTC and URLLC. Its key features:</p>
+    <ol class="pts">
+      <li>Peak data rate up to 10–20 Gbps.</li>
+      <li>Latency of about 1 ms.</li>
+      <li>Up to 1 million devices per km².</li>
+      <li>99.999% availability and high reliability.</li>
+      <li>About 90% lower energy use; 10-year IoT battery life.</li>
+      <li>Uses low, mid and mmWave spectrum.</li>
+      <li>Massive MIMO, beamforming, small cells and NR.</li>
+      <li>Network slicing, SDN/NFV and edge computing.</li>
+      <li>Stronger security: SUCI, mutual authentication.</li>
+    </ol>
+  </div>
+  <div class="figwrap">
+    <p style="margin:0 0 8px;font-weight:600">Memory trick: SLiM-REST-S</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<section class="slide wide" id="s5-quiz" data-q="q5" aria-label="Q5 slide 3: quiz">
+  <div class="hd"><span class="tag">Slide 3 of 3 · Test yourself</span>
+    <h2>Quiz: key features of 5G</h2>
+    <p class="score" id="score5" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs5"></div>
+    <button class="chip" id="qreset5" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<style>
+.rc td button{min-height:40px;width:100%;text-align:left;padding:6px 10px;border-radius:8px;border:1px dashed var(--cob);background:var(--zone);color:var(--cob);font-size:14px}
+.rc td button.shown{border-style:solid;border-color:transparent;background:transparent;color:var(--ink);font-weight:600;padding-left:0}
+</style>
+<section class="slide" id="s6-cmp" data-q="q6" aria-label="Q6 slide 1: 4G vs 5G">
+  <div class="hd"><span class="tag">Slide 1 of 3 · 4G vs 5G</span>
+    <h2>5G is 4G with more of everything</h2></div>
+  <div class="bd">
+    <div class="scroll"><table>
+      <thead><tr><th>Feature</th><th>4G</th><th>5G</th></tr></thead>
+      <tbody id="t6"></tbody>
+    </table></div>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c9"></canvas></div>
+    <div class="chips" role="group" aria-label="Show network">
+      <button class="chip" data-g="4" aria-pressed="false">4G network</button>
+      <button class="chip" data-g="5" aria-pressed="true">5G network</button>
+    </div>
+    <p class="figcap">Switch between them: 5G adds small cells, beams, many IoT devices and a cloud core split into slices.</p>
+  </div>
+</section>
+
+<section class="slide" id="s6-recall" data-q="q6" aria-label="Q6 slide 2: practise the table">
+  <div class="hd"><span class="tag">Slide 2 of 3 · Practise the exam table</span>
+    <h2>Say the 5G side, then tap to check</h2></div>
+  <div class="bd">
+    <p class="lead">In the exam, draw a 2-column table with 8 to 10 rows. Cover the 5G side here and recall it.</p>
+    <div class="chips"><button class="chip" id="rall">Reveal all</button><button class="chip" id="hall">Hide all</button></div>
+    <p class="note"><b>Easy way:</b> 5G = 4G × more. More speed, less delay, more devices, more spectrum, more antennas, more software.</p>
+  </div>
+  <div class="figwrap">
+    <div class="scroll"><table class="rc">
+      <thead><tr><th>Feature</th><th>4G</th><th>5G</th></tr></thead>
+      <tbody id="r6"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="slide wide" id="s6-quiz" data-q="q6" aria-label="Q6 slide 3: quiz">
+  <div class="hd"><span class="tag">Slide 3 of 3 · Test yourself</span>
+    <h2>Quiz: 4G vs 5G</h2>
+    <p class="score" id="score6" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs6"></div>
+    <button class="chip" id="qreset6" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<style>
+.uc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;min-height:118px}
+.uc h3{font-size:18px;margin:0 0 4px}
+.uc p{margin:0 0 4px;font-size:15px}
+.sort{display:grid;gap:8px}
+.sort .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sort .it span{font-weight:500}
+.sort .bs{display:flex;gap:6px;flex-wrap:wrap}
+.sort .bs button{min-height:40px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font-size:14px}
+.sort .bs button.ok{background:color-mix(in srgb,var(--u3) 22%,var(--bg));border-color:var(--u3);font-weight:600}
+.sort .bs button.no{background:color-mix(in srgb,var(--u2) 18%,var(--bg));border-color:var(--u2)}
+@media(max-width:600px){.sort .it{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" id="m1-tri" data-q="m1" aria-label="Use cases slide 1: the triangle">
+  <div class="hd"><span class="tag">Slide 1 of 3 · Use cases of 5G (8 marks)</span>
+    <h2>Three use cases, one 5G network</h2></div>
+  <div class="bd">
+    <p class="lead">The ITU (IMT-2020) defines three use cases. Each one pushes a different limit.</p>
+    <ol class="pts">
+      <li><b>eMBB</b>, enhanced Mobile Broadband: <b>speed</b>. 20 Gbps down, 10 Gbps up, ~4 ms.</li>
+      <li><b>mMTC</b>, massive Machine Type Communication: <b>count</b>. 1 million devices/km², 10-year battery.</li>
+      <li><b>URLLC</b>, Ultra-Reliable Low Latency Communication: <b>delay</b>. Under 1 ms, 99.99% reliable.</li>
+    </ol>
+    <p class="note"><b>Memory trick:</b> eMBB = entertainment, mMTC = many machines, URLLC = urgent.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c10"></canvas></div>
+    <div class="chips" role="group" aria-label="Pick a use case">
+      <button class="chip" data-uc="0" aria-pressed="true">eMBB</button>
+      <button class="chip" data-uc="1" aria-pressed="false">mMTC</button>
+      <button class="chip" data-uc="2" aria-pressed="false">URLLC</button>
+    </div>
+    <div class="uc" id="ucbox" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="slide" id="m1-exam" data-q="m1" aria-label="Use cases slide 2: exam answer and sorting game">
+  <div class="hd"><span class="tag">Slide 2 of 3 · Write this in the exam</span>
+    <h2>The 8 mark answer</h2></div>
+  <div class="bd">
+    <p class="lead">Draw the triangle (eMBB top, mMTC and URLLC at the base), then write:</p>
+    <ol class="pts">
+      <li><b>eMBB:</b> extends 4G broadband; up to 20/10 Gbps, ~4 ms, high mobility. Apps: 4K/8K and 3D video, cloud gaming, AR/VR, holograms, remote classrooms.</li>
+      <li><b>mMTC:</b> huge numbers of low-cost, low-power devices sending small data; 1 million/km², 10-year battery. Apps: smart home, smart city, meters, agriculture, logistics (RFID, GPS).</li>
+      <li><b>URLLC:</b> under 1 ms, 99.99% reliable, low data rate. Apps: self-driving cars, factory automation, remote surgery, drones, traffic safety.</li>
+      <li><b>Slicing example:</b> a car on a URLLC slice, a smart meter on mMTC, a phone streaming on eMBB, all on one network.</li>
+      <li><b>Other applications:</b> fixed wireless access, smart farming, fleet management, surveillance, satellite internet.</li>
+    </ol>
+  </div>
+  <div class="figwrap">
+    <p style="margin:0 0 8px;font-weight:600">Sort it: which use case fits?</p>
+    <div class="sort" id="sort"></div>
+    <p class="score" id="sortscore" style="margin-top:10px"></p>
+  </div>
+</section>
+
+<section class="slide wide" id="m1-quiz" data-q="m1" aria-label="Use cases slide 3: quiz">
+  <div class="hd"><span class="tag">Slide 3 of 3 · Test yourself</span>
+    <h2>Quiz: use cases of 5G</h2>
+    <p class="score" id="scorem1" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qsm1"></div>
+    <button class="chip" id="qresetm1" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<style>
+.flow{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--zone);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:pre;margin:8px 0}
+.ctile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ctile button{min-height:56px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 10px;font-size:14px}
+.ctile button b{font-family:"Space Grotesk",sans-serif;font-size:20px;color:var(--cob);margin-right:6px}
+.ctile button.hid span{color:transparent;background:var(--zone);border-radius:4px}
+.cdg{display:grid;gap:6px}
+.cdg .r{display:grid;grid-template-columns:70px minmax(0,1fr) 112px;gap:8px;align-items:center;font-size:14px}
+.cdg button{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font-size:14px}
+.cdg code{font-size:14px}
+.range{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px}
+.range input{flex:1;accent-color:var(--cob);min-height:44px}
+</style>
+
+<section class="slide" id="qpsk-1" data-q="qpsk" aria-label="QPSK slide 1">
+  <div class="hd"><span class="tag">Slide 1 of 2 · QPSK (8 marks)</span>
+    <h2>QPSK sends 2 bits by picking 1 of 4 phases</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Principle:</b> four carrier phases, 90° apart (360° ÷ 4). Each phase stands for 2 bits.</p>
+    <div class="scroll"><table><thead><tr><th>Bits</th><th>00</th><th>01</th><th>11</th><th>10</th></tr></thead><tbody><tr><th>Phase</th><td>45°</td><td>135°</td><td>225°</td><td>315°</td></tr></tbody></table></div>
+    <div class="flow">           ┌─► × cos ωt (I) ─┐
+bits → S/P ┤                 ├─► (+) ─► QPSK out
+           └─► × sin ωt (Q) ─┘</div>
+    <ol class="pts">
+      <li>Serial-to-parallel splits bits into I (odd) and Q (even) streams.</li>
+      <li>I multiplies <b>cos ωt</b>; Q multiplies <b>sin ωt</b> (90° shifted). Add them: two BPSK signals in quadrature.</li>
+      <li>Demodulator: × cos and × sin → integrator / LPF → decision → parallel-to-serial.</li>
+    </ol>
+    <p class="note"><b>Features:</b> 2 bits/symbol (twice BPSK), constant amplitude, good noise immunity, needs coherent detection. Used in satellite TV, cable modems, CDMA, LTE and 5G control. <b>Trick:</b> I = cos, Q = sin.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c11"></canvas></div>
+    <div class="chips" role="group" aria-label="Pick bits">
+      <button class="chip" data-qb="-1" aria-pressed="true">Auto</button>
+      <button class="chip" data-qb="0" aria-pressed="false">00</button>
+      <button class="chip" data-qb="1" aria-pressed="false">01</button>
+      <button class="chip" data-qb="2" aria-pressed="false">11</button>
+      <button class="chip" data-qb="3" aria-pressed="false">10</button>
+    </div>
+    <p class="figcap">Left: the 4-point constellation. Right: the carrier with that phase, against a dashed 0° reference.</p>
+  </div>
+</section>
+
+<section class="slide wide" id="qpsk-quiz" data-q="qpsk" aria-label="QPSK quiz">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: QPSK</h2>
+    <p class="score" id="score-qpsk" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs-qpsk"></div>
+    <button class="chip" id="qreset-qpsk" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<section class="slide" id="chal-1" data-q="chal" aria-label="Challenges slide 1">
+  <div class="hd"><span class="tag">Slide 1 of 2 · Challenges and opportunities (8 marks)</span>
+    <h2>Challenges slow 5G down; opportunities pay it back</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Challenges</b> mostly hit performance and scalability:</p>
+    <ol class="pts">
+      <li><b>Cost:</b> new towers, small cells, fiber.</li>
+      <li><b>Spectrum:</b> limited, expensive licences.</li>
+      <li><b>Coverage:</b> mmWave has short range and poor wall penetration, so many cells are needed.</li>
+      <li><b>Blockage / interference:</b> buildings, trees, rain.</li>
+      <li><b>Backhaul and mobility:</b> huge traffic, fast handovers.</li>
+      <li><b>Standards:</b> vendors' equipment must work together.</li>
+      <li><b>Security and privacy:</b> more devices, more attack points.</li>
+      <li><b>Energy</b> and device availability.</li>
+    </ol>
+    <p class="lead"><b>Opportunities:</b> better user experience (4K, AR/VR), IoT growth, Industry 4.0 with edge and AI, mission-critical apps (remote surgery, self-driving), economic growth and jobs.</p>
+    <p class="note"><b>Close with:</b> small cells, massive MIMO, slicing and SDN turn challenges into opportunities.</p>
+  </div>
+  <div class="figwrap">
+    <p style="margin:0 0 6px;font-weight:600">Self-test: tap a tile to hide or show the word</p>
+    <p style="margin:0 0 6px;color:var(--mute);font-size:14px">Challenges · CS-CB-BS-SE</p>
+    <div class="ctile" id="ct1"></div>
+    <p style="margin:14px 0 6px;color:var(--mute);font-size:14px">Opportunities · U-I-I-M-E</p>
+    <div class="ctile" id="ct2"></div>
+    <div class="chips"><button class="chip" id="cthide">Hide all words</button><button class="chip" id="ctshow">Show all</button></div>
+  </div>
+</section>
+
+<section class="slide wide" id="chal-quiz" data-q="chal" aria-label="challenges and opportunities quiz">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: challenges and opportunities</h2>
+    <p class="score" id="score-chal" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs-chal"></div>
+    <button class="chip" id="qreset-chal" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<section class="slide" id="ofdm-1" data-q="ofdm" aria-label="OFDM slide 1">
+  <div class="hd"><span class="tag">Slide 1 of 2 · OFDM (8 marks)</span>
+    <h2>OFDM overlaps subcarriers without them fighting</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Principle:</b> one fast stream is split into many slow streams, sent at the same time on closely spaced <b>orthogonal subcarriers</b>.</p>
+    <ul class="pts">
+      <li>Each subcarrier's <b>peak sits on the nulls</b> of all the others, so they overlap with no interference.</li>
+      <li>No guard bands → <b>high spectral efficiency</b>.</li>
+      <li>Slow, narrow subcarriers → resists multipath; <b>cyclic prefix</b> stops inter-symbol interference.</li>
+    </ul>
+    <div class="flow">data → S/P → QPSK/QAM → IFFT → P/S → add CP → channel
+     → remove CP → S/P → FFT → demap → P/S → data</div>
+    <p class="note"><b>IFFT</b> creates the orthogonal subcarriers; <b>FFT</b> separates them. Used in 4G, 5G, Wi-Fi, DSL, digital TV; OFDMA shares subcarriers among users. Drawback: high PAPR, sensitive to frequency offset.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c12"></canvas></div>
+    <div class="chips" role="group" aria-label="Compare">
+      <button class="chip" data-om="o" aria-pressed="true">OFDM</button>
+      <button class="chip" data-om="f" aria-pressed="false">Plain FDM</button>
+    </div>
+    <p class="figcap">The highlighted subcarrier peaks where every other curve crosses zero. FDM needs gaps, so fewer carriers fit in the same band.</p>
+  </div>
+</section>
+
+<section class="slide wide" id="ofdm-quiz" data-q="ofdm" aria-label="OFDM quiz">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: OFDM</h2>
+    <p class="score" id="score-ofdm" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs-ofdm"></div>
+    <button class="chip" id="qreset-ofdm" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<section class="slide" id="qam-1" data-q="qam" aria-label="QAM slide 1">
+  <div class="hd"><span class="tag">Slide 1 of 2 · QAM (8 marks)</span>
+    <h2>QAM changes phase and amplitude to pack in more bits</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Principle:</b> two carriers of the same frequency, 90° apart (cos and sin), each amplitude-modulated by a message, then added.</p>
+    <div class="flow">s(t) = m₁(t)·cos ωt + m₂(t)·sin ωt
+
+           ┌─► × cos ωt ─┐
+bits → S/P ┤             ├─► (+) ─► QAM out
+           └─► × sin ωt ─┘   (90° shifter)</div>
+    <ul class="pts">
+      <li>Demodulator: × cos → LPF → m₁(t); × sin → LPF → m₂(t). LPF removes the 2ω terms; coherent detection.</li>
+      <li>Bits per symbol = log₂M: 4-QAM 2, 16-QAM 4, 64-QAM 6, 256-QAM 8.</li>
+      <li>More phase changes than amplitude levels, because amplitude is more hurt by noise.</li>
+    </ul>
+    <p class="note"><b>Pros:</b> high data rate, bandwidth-efficient. <b>Con:</b> higher orders are noise-sensitive. Used in 4G, 5G (to 256-QAM), Wi-Fi. <b>Trick:</b> QAM = QPSK + amplitude.</p>
+  </div>
+  <div class="figwrap">
+    <div class="fig"><canvas id="c13"></canvas></div>
+    <div class="chips" role="group" aria-label="QAM order">
+      <button class="chip" data-qm="4" aria-pressed="false">4-QAM</button>
+      <button class="chip" data-qm="16" aria-pressed="true">16-QAM</button>
+      <button class="chip" data-qm="64" aria-pressed="false">64-QAM</button>
+    </div>
+    <div class="range"><label for="noise">Noise</label><input type="range" id="noise" min="0" max="100" step="1" value="20"><span id="nval">20%</span></div>
+    <p class="figcap">Raise the noise: on 64-QAM the dots blur into their neighbours first. That is why higher orders need a clean signal.</p>
+  </div>
+</section>
+
+<section class="slide wide" id="qam-quiz" data-q="qam" aria-label="QAM quiz">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: QAM</h2>
+    <p class="score" id="score-qam" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs-qam"></div>
+    <button class="chip" id="qreset-qam" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<section class="slide" id="cdma-1" data-q="cdma" aria-label="CDMA 12 mark slide 1">
+  <div class="hd"><span class="tag">Slide 1 of 2 · CDMA with example (12 marks)</span>
+    <h2>Build your own CDMA example and decode it</h2></div>
+  <div class="bd">
+    <p class="lead"><b>Principle:</b> all users send at the same time on the same band; each signal is spread by a unique <b>orthogonal code</b>. Different codes give 0; a code with itself gives N.</p>
+    <ol class="pts">
+      <li>Give each user a code (Walsh, length 4).</li>
+      <li>Bits: 1 → +1, 0 → −1, silent → 0.</li>
+      <li>Each user sends data × code.</li>
+      <li>The channel adds all signals.</li>
+      <li>Receiver: multiply by the wanted code, add, divide by N = 4. Others cancel.</li>
+    </ol>
+    <p class="note"><b>Pros:</b> more capacity, soft handoff, resists interference and jamming, privacy, reuse factor 1. <b>Cons:</b> near-far problem (needs power control), complex receiver. Used in IS-95, CDMA2000, WCDMA.</p>
+  </div>
+  <div class="figwrap">
+    <p style="margin:0 0 6px;font-weight:600">Tap a user's data to change it</p>
+    <div class="cdg" id="cdg"></div>
+    <div class="chips" role="group" aria-label="Decode user">
+      <button class="chip" data-dc="0" aria-pressed="false">Decode U1</button>
+      <button class="chip" data-dc="1" aria-pressed="true">Decode U2</button>
+      <button class="chip" data-dc="2" aria-pressed="false">Decode U3</button>
+      <button class="chip" data-dc="3" aria-pressed="false">Decode U4</button>
+    </div>
+    <p class="note" id="cdout" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="slide wide" id="cdma-quiz" data-q="cdma" aria-label="CDMA with example quiz">
+  <div class="hd"><span class="tag">Slide 2 of 2 · Test yourself</span>
+    <h2>Quiz: CDMA with example</h2>
+    <p class="score" id="score-cdma" aria-live="polite"></p>
+  </div>
+  <div class="bd">
+    <div class="qs" id="qs-cdma"></div>
+    <button class="chip" id="qreset-cdma" style="margin-top:14px">Reset quiz</button>
+  </div>
+</section>
+
+<style>
+.ft{max-width:760px}
+.ft .card{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px;background:var(--bg)}
+.ft .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:8px}
+.ft .meta b{color:var(--cob)}
+.ft .prog{height:8px;background:var(--zone);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.ft .prog i{display:block;height:100%;background:var(--cob);width:0;transition:width .3s}
+.ft .qq{font-size:19px;font-weight:600;margin:0 0 14px;line-height:1.35}
+.ft .op{display:grid;gap:8px}
+.ft .op button{min-height:48px;text-align:left;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font-size:16px}
+.ft .op button.ok{background:color-mix(in srgb,var(--u3) 22%,var(--bg));border-color:var(--u3);font-weight:600}
+.ft .op button.no{background:color-mix(in srgb,var(--u2) 18%,var(--bg));border-color:var(--u2)}
+.ft .fb{min-height:24px;margin:12px 0 0;font-size:15px}
+.ft .nx{margin-top:12px;min-height:44px;padding:8px 20px;border-radius:10px;border:0;background:var(--cob);color:#fff;font-weight:600}
+.ft .miss{margin:10px 0 0;padding-left:20px}
+.ft .miss li{margin:6px 0}
+.ft .big{font-family:"Space Grotesk",sans-serif;font-size:48px;line-height:1;color:var(--cob);margin:4px 0 8px}
+.ft select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+</style>
+<section class="slide wide" id="all-quiz" data-q="all" aria-label="Final test: all quizzes">
+  <div class="hd"><span class="tag">Final test · every quiz question</span>
+    <h2>Test yourself on everything</h2>
+    <p class="lead" style="margin:6px 0 0">One question at a time, shuffled. Missed questions are listed at the end so you can retry just those.</p>
+  </div>
+  <div class="bd ft">
+    <div class="chips" style="align-items:center">
+      <label for="fttopic" style="font-size:15px;color:var(--mute)">Topic</label>
+      <select id="fttopic"></select>
+      <button class="chip" id="ftstart">Start again (shuffle)</button>
+    </div>
+    <div class="card" id="ftcard" aria-live="polite"></div>
+  </div>
+</section>
+
+</main>
+
+<style>
+.nav{position:sticky;bottom:0;z-index:5;background:var(--bg);padding-bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(4vw,16px,env(safe-area-inset-left));border-top:1px solid var(--line)}
+.nav button.arrow{min-height:44px;min-width:110px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font-weight:500}
+.nav button.arrow:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dots button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dots button i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
+.dots button[aria-current=true] i{background:var(--cob);width:28px;border-radius:6px}
+.count{display:none;font-weight:600;color:var(--mute)}
+.nav button.arrow{white-space:nowrap}
+@media(max-width:600px){.dots{display:none}.count{display:block}.nav button.arrow{min-width:0;padding:8px 14px}}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.qc p{margin:0 0 10px;font-weight:500}
+.qc .opts{display:flex;flex-wrap:wrap;gap:8px}
+.qc .opts button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--zone);color:var(--ink);font-size:15px;text-align:left}
+.qc .opts button.ok{background:color-mix(in srgb,var(--u3) 22%,var(--bg));border-color:var(--u3);font-weight:600}
+.qc .opts button.no{background:color-mix(in srgb,var(--u2) 18%,var(--bg));border-color:var(--u2)}
+.qc .fb{margin:10px 0 0;font-size:14px;color:var(--mute);min-height:1px}
+.score{font-size:17px;font-weight:600;color:var(--cob);margin:4px 0 6px}
+.slide.wide{grid-template-columns:minmax(0,1fr);grid-template-areas:'hd' 'bd';grid-template-rows:auto}
+@media(max-width:860px){.qs{grid-template-columns:minmax(0,1fr)}}
+@media (orientation:landscape) and (max-height:520px){
+.top{padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
+.top .q{display:none}
+.top select{min-height:36px;padding:4px 8px}
+.slide{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:'hd fig' 'bd fig';grid-template-rows:auto 1fr;padding:10px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));column-gap:20px}
+.slide.wide{grid-template-columns:minmax(0,1fr);grid-template-areas:'hd' 'bd'}
+.slide h2{font-size:24px;margin-bottom:6px}
+.tag{margin-bottom:2px;font-size:13px}
+.lead{font-size:15px;margin-bottom:8px}
+.pts li{margin:2px 0;font-size:15px}
+.fig{min-height:210px}
+.figcap{display:none}
+.legend{margin-bottom:4px;font-size:13px}
+.chips{margin-top:6px}
+.chip{min-height:38px;padding:4px 12px;font-size:14px}
+.qs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nav{padding:4px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left))}
+.nav button.arrow{min-height:38px;min-width:90px}
+.dots button{width:36px;height:36px}
+}
+</style>
+<nav class="nav" aria-label="Slides">
+  <button class="arrow" id="prev">← Previous</button>
+  <div class="dots" id="dots"></div><span class="count" id="count"></span>
+  <button class="arrow" id="next">Next →</button>
+</nav>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const slides=[...deck.querySelectorAll('.slide')];
+const dots=document.getElementById('dots');
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const css=n=>{probe.style.color='var('+n+')';return getComputedStyle(probe).color;};
+const U=()=>['--u1','--u2','--u3','--u4'].map(css);
+const codes=[[1,1,1,1],[1,-1,1,-1],[1,1,-1,-1],[1,-1,-1,1]];
+const bits=[-1,1,0,1];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,t=0,mode0='fdma',sel=-1;
+
+const QM={q1:'Unit 1 · Q1 · Define FDMA, TDMA and CDMA · 4–6 marks',q2:'Unit 1 · Q2 · Advantages of TDMA · 4–6 marks',q4:'Unit 1 · Q4 · Working principle of FDMA · 4–6 marks',q5:'Unit 1 · Q5 · Key features of 5G · 4–6 marks',q6:'Unit 1 · Q6 · Difference between 4G and 5G · 4–6 marks',m1:'Unit 1 · 8 marks · Use cases of 5G',qpsk:'Unit 1 · 8 marks · QPSK',chal:'Unit 1 · 8 marks · Challenges and opportunities in 5G',ofdm:'Unit 1 · 8 marks · OFDM',qam:'Unit 1 · 8 marks · QAM',cdma:'Unit 1 · 12 marks · CDMA principle with example',all:'Final test · every quiz question in one place'};
+const pick=document.getElementById('qpick');let curQ='',onSlide=null;
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:reduce?'auto':'smooth'});};
+const mark=()=>{cur=Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));const q=slides[cur]?.dataset.q||'q1';if(q!==curQ){curQ=q;dots.innerHTML=slides.map((s,i)=>s.dataset.q===q?`<button aria-label="Go to slide ${i+1}" data-i="${i}"><i></i></button>`:'').join('');document.getElementById('qlabel').textContent=QM[q];pick.value=q;}
+[...dots.children].forEach(b=>b.setAttribute('aria-current',+b.dataset.i===cur));{const qsl=slides.filter(x=>x.dataset.q===curQ);document.getElementById('count').textContent=(qsl.indexOf(slides[cur])+1)+' / '+qsl.length;}document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===slides.length-1;if(onSlide)onSlide(cur);};
+pick.addEventListener('change',()=>go(slides.findIndex(s=>s.dataset.q===pick.value)));
+deck.addEventListener('scroll',()=>requestAnimationFrame(mark));
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i);});
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+
+const legend=`<span><i class="dot" style="background:var(--u1)"></i>User 1</span><span><i class="dot" style="background:var(--u2)"></i>User 2</span><span><i class="dot" style="background:var(--u3)"></i>User 3</span><span><i class="dot" style="background:var(--u4)"></i>User 4</span>`;
+['lg0','lg1','lg2','lg3'].forEach(id=>document.getElementById(id).innerHTML=legend);
+
+const fmt=a=>'['+a.map(v=>(v>0?'+':v<0?'−':'')+Math.abs(v)).join(' ')+']';
+const sum=[0,1,2,3].map(k=>codes.reduce((s,c,i)=>s+c[k]*bits[i],0));
+document.getElementById('ctab').innerHTML=codes.map((c,i)=>`<tr><td><span class="dot" style="background:var(--u${i+1});display:inline-block;margin-right:6px;vertical-align:-1px"></span>${i+1}</td><td><code>${fmt(c)}</code></td><td>${bits[i]===1?'1 → +1':bits[i]===-1?'0 → −1':'silent → 0'}</td><td><code>${fmt(c.map(v=>v*bits[i]))}</code></td></tr>`).join('');
+const decode=u=>{const d=sum.reduce((s,v,k)=>s+v*codes[u][k],0);return d;};
+const setMath=()=>{const el=document.getElementById('cmath');if(sel<0){el.innerHTML=`<b>Channel adds them:</b> <code>${fmt(sum)}</code>. Pick a user to decode.`;return;}const d=decode(sel);el.innerHTML=`<b>Decode user ${sel+1}:</b> <code>${fmt(sum)}</code> · <code>${fmt(codes[sel])}</code> = ${d}, ÷ 4 = ${d/4} → ${d>0?'bit 1':d<0?'bit 0':'silent'}.`;};
+setMath();
+
+const cvs=[0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i=>document.getElementById('c'+i));
+const fit=()=>cvs.forEach(c=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=Math.max(1,r.width*d);c.height=Math.max(1,r.height*d);c.getContext('2d').setTransform(d,0,0,d,0,0);});
+const ro=new ResizeObserver(()=>{fit();mark();});ro.observe(deck);fit();mark();
+
+const wave=(g,x0,x1,yc,amp,f,col,lw,a)=>{g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=lw;g.beginPath();for(let x=x0;x<=x1;x+=2){const y=yc+amp*Math.sin((x+t*70)*f);x===x0?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();g.globalAlpha=1;};
+const frame=(g,W,H,box)=>{const [L,T,R,B]=box;g.strokeStyle=css('--mute');g.lineWidth=1;g.beginPath();g.moveTo(L,T);g.lineTo(L,B);g.lineTo(R,B);g.stroke();};
+const axes=(g,W,H,L,T,R,B,small)=>{frame(g,W,H,[L,T,R,B]);g.fillStyle=css('--mute');g.font=(small?'13px':'14px')+' Inter,sans-serif';g.textAlign='center';g.fillText('Time →',(L+R)/2,B+22);g.save();g.translate(L-16,(T+B)/2);g.rotate(-Math.PI/2);g.fillText('Frequency →',0,0);g.restore();};
+
+const draw=(g,W,H,m,box,small)=>{const [x0,y0,x1,y1]=box;const h=y1-y0,col=U();g.font=(small?'13px':'14px')+' Inter,sans-serif';
+ if(m==='fdma'){const gp=small?6:12,bh=(h-3*gp)/4;for(let i=0;i<4;i++){const y=y0+i*(bh+gp);g.globalAlpha=.16;g.fillStyle=col[i];g.fillRect(x0+1,y,x1-x0-1,bh);g.globalAlpha=1;wave(g,x0+2,x1,y+bh/2,bh*.28,.06+i*.012,col[i],2,1);if(!small){g.textAlign='left';g.lineWidth=4;g.strokeStyle=css('--bg');g.strokeText('User '+(i+1),x0+10,y+18);g.fillStyle=col[i];g.fillText('User '+(i+1),x0+10,y+18);}if(i<3&&!small){g.fillStyle=css('--mute');g.textAlign='right';g.font='13px Inter,sans-serif';g.fillText('guard band',x1-8,y+bh+gp-1);g.font='14px Inter,sans-serif';}}}
+ if(m==='tdma'){const sw=small?36:96,gap=small?3:6,off=small?0:(t*48)%(sw*4);for(let k=-1;k<Math.ceil((x1-x0)/sw)+5;k++){const x=x0+k*sw-off,u=((k%4)+4)%4,a=Math.max(x,x0+1),b=Math.min(x+sw-gap,x1);if(b<=a)continue;g.globalAlpha=.2;g.fillStyle=col[u];g.fillRect(a,y0,b-a,h);g.globalAlpha=1;wave(g,a,b,y0+h/2,h*.3,.07,col[u],2,1);if(!small&&x+sw/2>x0+16&&x+sw/2<x1-16){g.fillStyle=col[u];g.textAlign='center';g.fillText('U'+(u+1),x+(sw-gap)/2,y0+20);}}}
+ if(m==='cdma'){g.globalAlpha=.1;g.fillStyle=css('--mute');g.fillRect(x0+1,y0,x1-x0-1,h);g.globalAlpha=1;for(let i=0;i<4;i++){const on=sel===-1||sel===i||small,big=!small&&sel===i;wave(g,x0+2,x1,y0+h/2+(i-1.5)*6,h*(big?.36:.26),.035+i*.022,on?col[i]:css('--mute'),big?3.2:1.8,on?(sel===-1||small?.85:1):.22);}if(small){g.fillStyle=css('--ink');g.textAlign='center';g.fillText('C1 C2 C3 C4',(x0+x1)/2,y0+16);}else{g.fillStyle=css('--ink');g.textAlign='left';g.fillText(sel===-1?'All 4 users on one channel':'Decoded: User '+(sel+1)+'. Others cancel to 0',x0+10,y0+20);}}};
+
+const big=i=>{const c=cvs[i],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const L=44,T=14,R=W-14,B=H-40;draw(g,W,H,i===0?mode0:['','fdma','tdma','cdma'][i],[L,T,R,B],false);axes(g,W,H,L,T,R,B,false);};
+const trio=()=>{const c=cvs[4],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const pad=12,cw=(W-pad*4)/3;['fdma','tdma','cdma'].forEach((m,k)=>{const L=pad+k*(cw+pad)+26,R=pad+k*(cw+pad)+cw,T=40,B=H-44;g.fillStyle=css('--ink');g.font='600 15px "Space Grotesk",sans-serif';g.textAlign='center';g.fillText(m.toUpperCase(),(L+R)/2,24);draw(g,W,H,m,[L,T,R,B],true);frame(g,W,H,[L,T,R,B]);g.fillStyle=css('--mute');g.font='13px Inter,sans-serif';g.fillText('time →',(L+R)/2,B+22);g.save();g.translate(L-12,(T+B)/2);g.rotate(-Math.PI/2);g.fillText('freq →',0,0);g.restore();});};
+
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode0=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{sel=+b.dataset.u;document.querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b));setMath();});
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const ok=b.dataset.a==='CDMA';const a=document.getElementById('ans');a.textContent=ok?'Correct. CDMA: same time, same frequency, separated by codes.':`Not ${b.dataset.a}. ${b.dataset.a==='FDMA'?'FDMA uses different frequencies.':'TDMA users take turns in time.'} Try again.`;a.style.color=ok?'var(--u3)':'var(--u2)';});
+
+const QZ1=[
+['Which method splits the band into separate channels with guard bands?',['FDMA','TDMA','CDMA'],0,'FDMA gives each user its own frequency channel, with guard bands between.'],
+['In TDMA, users share the same ___ but use different ___.',['time, frequencies','frequency, time slots','code, frequencies'],1,'One frequency, and each user transmits in its own repeating time slot.'],
+['2G GSM mainly uses which method?',['FDMA','TDMA','CDMA'],1,'GSM uses TDMA with 8 time slots per carrier (combined with FDMA carriers).'],
+['1G analog systems like AMPS used?',['FDMA','TDMA','CDMA'],0,'1G was analog, so each call got its own frequency channel.'],
+['What keeps CDMA users apart?',['Guard bands','Time slots','Unique orthogonal codes'],2,'Each user\'s signal is spread by its own code; other codes cancel to 0.'],
+['Channel sum is [+1 −3 −1 −1]. Decode with User 4 code [+1 −1 −1 +1]. Result?',['Bit 0','Bit 1','Silent'],1,'1 + 3 + 1 − 1 = 4, then 4 ÷ 4 = +1, so bit 1.'],
+['What small gap sits between TDMA slots?',['Guard band','Guard time','Cyclic prefix'],1,'Guard time stops one user\'s slot overlapping the next.'],
+['Which one wastes spectrum when a user is silent, because the channel is fixed?',['FDMA','TDMA','CDMA'],0,'In FDMA the channel stays reserved even when the user is not talking.']];
+const QREG=[];const mkQuiz=(qsId,scoreId,resetId,QZ)=>{QREG.push([qsId,QZ]);const qs=document.getElementById(qsId),got=new Array(QZ.length).fill(null);
+const renderQ=()=>{qs.innerHTML=QZ.map((q,i)=>`<div class="qc"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${got[i]===null?'':(j===q[2]?'ok':(j===got[i]?'no':''))}" ${got[i]!==null?'aria-disabled="true"':''}>${o}</button>`).join('')}</div><p class="fb">${got[i]===null?'':(got[i]===q[2]?'Correct. ':'Not quite. ')+q[3]}</p></div>`).join('');const n=got.filter(v=>v!==null).length,c=got.filter((v,i)=>v===QZ[i][2]).length,need=Math.ceil(QZ.length*.8);document.getElementById(scoreId).textContent=`Score ${c} / ${QZ.length} · answered ${n}`+(n===QZ.length?(c>=need?' · Excellent, move to the next question':c>=QZ.length/2?' · Good, revise the misses':' · Read the slides again and retry'):'');};
+qs.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q;if(got[i]!==null)return;got[i]=+b.dataset.o;renderQ();});
+document.getElementById(resetId).onclick=()=>{got.fill(null);renderQ();};renderQ();};
+const QZ2=[
+['Why does TDMA need no guard bands between users?',['Users are on different frequencies','Users are separated in time','Users use different codes'],1,'Users take turns in time, so only a short guard time is needed.'],
+['Why does a TDMA phone save battery?',['It transmits only in its own slot','It uses a lower frequency','It never transmits'],0,'The radio is on only in its own slot and rests the rest of the time.'],
+['What does the phone do in its free slots?',['Sends extra data','Measures signal strength of other towers','Switches off for good'],1,'This is mobile-assisted handoff: it checks nearby towers.'],
+['How can one user get a higher data rate in TDMA?',['Use a bigger guard time','Combine several time slots','Change its code'],1,'More slots per frame means more data per second.'],
+['Which system combines TDMA with FDMA?',['1G AMPS','2G GSM','3G WCDMA'],1,'GSM has many carriers (FDMA), each with 8 time slots (TDMA).'],
+['Why is interference low in TDMA?',['Users never transmit at the same moment','Each user has a different code','Each user has a separate band'],0,'Only one user is on air in each slot.']];
+const QZ4=[
+['How does the FDMA receiver pick out its own channel?',['Band-pass filter','Time-slot clock','Spreading code'],0,'The band-pass filter passes only that channel\'s frequencies.'],
+['Why are guard bands used in FDMA?',['To stop adjacent-channel interference','To save battery','To add more users'],0,'They are small gaps so neighbouring channels do not leak into each other.'],
+['In FDMA, a user keeps its channel for…',['one time slot','the whole call','one bit'],1,'The assignment is fixed for the full call.'],
+['Which duplex method is usually paired with FDMA?',['TDD','FDD','CDD'],1,'FDD uses separate frequency channels for uplink and downlink.'],
+['Which is a drawback of FDMA?',['Needs tight time sync','Channel sits idle when the user is silent','Needs unique codes'],1,'The channel stays reserved even with no speech, and guard bands waste spectrum.'],
+['Which generation used FDMA?',['1G analog','2G GSM only','3G WCDMA'],0,'1G analog systems like AMPS used FDMA.'],
+['What is the modern form of FDMA used in 4G and 5G?',['OFDMA','CDMA','TDMA'],0,'OFDMA gives users sets of orthogonal subcarriers.']];
+mkQuiz('qs4','score4','qreset4',QZ4);
+mkQuiz('qs','score','qreset',QZ1);mkQuiz('qs2','score2','qreset2',QZ2);
+
+const sIdx=id=>slides.findIndex(x=>x.id===id);
+const adv=()=>{const c=cvs[5],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const narrow=W<460,L=narrow?92:118,R=W-14,col=U(),sw=narrow?64:84,gap=5,off=(t*36)%(sw*4);
+const r1=[22,H*0.46],r2=[H*0.56,H*0.80],nowX=L+(R-L)*0.55;g.font=(narrow?'13px':'14px')+' Inter,sans-serif';
+g.fillStyle=css('--ink');g.textAlign='left';g.fillText('Shared',10,(r1[0]+r1[1])/2-4);g.fillText('channel',10,(r1[0]+r1[1])/2+14);g.fillText('User 1',10,(r2[0]+r2[1])/2-4);g.fillText('phone',10,(r2[0]+r2[1])/2+14);
+let now=null;
+for(let k=-1;k<Math.ceil((R-L)/sw)+5;k++){const x=L+k*sw-off,u=((k%4)+4)%4,a=Math.max(x,L),b=Math.min(x+sw-gap,R);if(b<=a)continue;
+g.globalAlpha=.2;g.fillStyle=col[u];g.fillRect(a,r1[0],b-a,r1[1]-r1[0]);g.globalAlpha=1;wave(g,a,b,(r1[0]+r1[1])/2,(r1[1]-r1[0])*.26,.07,col[u],2,1);
+const st=u===0?'send':u===2?'measure':'rest';g.fillStyle=st==='send'?col[0]:st==='measure'?col[3]:css('--line');g.globalAlpha=st==='rest'?1:.85;g.fillRect(a,r2[0],b-a,r2[1]-r2[0]);g.globalAlpha=1;
+if(x+sw/2>L+14&&x+sw/2<R-14){g.textAlign='center';g.fillStyle=col[u];g.fillText('U'+(u+1),x+(sw-gap)/2,r1[0]+18);g.fillStyle=st==='rest'?css('--mute'):'#ffffff';g.fillText(st,x+(sw-gap)/2,(r2[0]+r2[1])/2+5);}
+if(nowX>=x&&nowX<x+sw)now=st;}
+g.strokeStyle=css('--ink');g.lineWidth=1.5;g.setLineDash([4,4]);g.beginPath();g.moveTo(nowX,r1[0]-6);g.lineTo(nowX,r2[1]+6);g.stroke();g.setLineDash([]);
+const msg={send:'Now: User 1 is sending in its own slot',rest:'Now: another user\'s slot. User 1 radio rests, saving battery',measure:'Now: free slot. User 1 measures Tower B signal for handoff'}[now||'rest'];
+g.fillStyle=css('--ink');g.textAlign='left';g.font='600 '+(narrow?'13px':'15px')+' Inter,sans-serif';g.fillText(msg,10,H-16,W-20);
+g.font='13px Inter,sans-serif';g.fillStyle=css('--mute');g.textAlign='center';g.fillText('now',nowX,r1[0]-10);};
+const sketch=()=>{const c=cvs[6],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const L=24,R=W-24,T=H*0.32,B=H*0.62,n=8,gap=8,sw=(R-L-gap*(n-1))/n,col=U();
+g.font='14px Inter,sans-serif';for(let k=0;k<n;k++){const x=L+k*(sw+gap),u=k%4;g.globalAlpha=.22;g.fillStyle=col[u];g.fillRect(x,T,sw,B-T);g.globalAlpha=1;g.strokeStyle=col[u];g.lineWidth=1.5;g.strokeRect(x,T,sw,B-T);g.fillStyle=col[u];g.textAlign='center';g.fillText('U'+(u+1),x+sw/2,(T+B)/2+5);}
+const gx=L+sw+gap/2;g.strokeStyle=css('--ink');g.lineWidth=1;g.beginPath();g.moveTo(gx,B+6);g.lineTo(gx,B+22);g.stroke();g.fillStyle=css('--ink');g.textAlign='left';g.fillText('guard time',gx-4,B+38);
+g.textAlign='center';g.fillStyle=css('--mute');g.fillText('time →',(L+R)/2,H-10);g.fillText('one frequency channel',(L+R)/2,T-14);};
+
+const ro2=new ResizeObserver(()=>{fit();sketch();});ro2.observe(cvs[6]);sketch();
+let rxU=0,guardOn=true;
+const sup=(x,c,w)=>Math.exp(-(((x-c)/w)**6));
+const fdmaRx=()=>{const c=cvs[7],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),L=40,R=W-16,top=30,base=H*0.56,seg=(R-L)/4,w=guardOn?seg*0.34:seg*0.6;g.font='14px Inter,sans-serif';
+const amp=i=>(base-top-26)*(0.82+0.12*Math.sin(t*2.2+i*1.7));
+if(!guardOn){g.fillStyle=col[1];for(let x=L;x<=R;x+=2){let n=0;for(let i=0;i<4;i++)if(sup(x,L+(i+.5)*seg,w)>.12)n++;if(n>1){g.globalAlpha=.35;g.fillStyle='#e0303a';g.fillRect(x,top+10,2,base-top-10);}}g.globalAlpha=1;}
+for(let i=0;i<4;i++){const cx=L+(i+.5)*seg,on=i===rxU;g.beginPath();g.moveTo(L,base);for(let x=L;x<=R;x+=2)g.lineTo(x,base-amp(i)*sup(x,cx,w));g.lineTo(R,base);g.closePath();g.globalAlpha=on?.45:.18;g.fillStyle=col[i];g.fill();g.globalAlpha=1;g.strokeStyle=col[i];g.lineWidth=on?2.4:1.4;g.stroke();g.fillStyle=col[i];g.textAlign='center';g.fillText('Ch '+(i+1),cx,base+18);}
+if(guardOn){g.fillStyle=css('--mute');g.font='13px Inter,sans-serif';for(let i=1;i<4;i++){const gx=L+i*seg;g.fillText('guard',gx,top+4);}}
+const fx0=L+(rxU+.08)*seg,fx1=L+(rxU+.92)*seg;g.setLineDash([6,4]);g.strokeStyle=css('--ink');g.lineWidth=1.5;g.strokeRect(fx0,top+10,fx1-fx0,base-top-6);g.setLineDash([]);
+g.strokeStyle=css('--mute');g.lineWidth=1;g.beginPath();g.moveTo(L,base);g.lineTo(R,base);g.stroke();g.fillStyle=css('--mute');g.font='13px Inter,sans-serif';g.textAlign='right';g.fillText('frequency →',R,base+36);
+const y0=H*0.77,y1=H-12,yc=(y0+y1)/2;g.textAlign='left';g.fillStyle=css('--ink');g.font='600 14px Inter,sans-serif';g.fillText('Band-pass filter output',L,y0-4);
+g.strokeStyle=col[rxU];g.lineWidth=2.4;g.beginPath();for(let x=L;x<=R;x+=2){const y=yc+(y1-y0)*0.32*Math.sin((x+t*70)*(.05+rxU*.012));x===L?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();
+if(!guardOn){const nb=rxU>0?rxU-1:rxU+1;g.strokeStyle=col[nb];g.globalAlpha=.7;g.lineWidth=1.4;g.beginPath();for(let x=L;x<=R;x+=2){const y=yc+(y1-y0)*0.18*Math.sin((x+t*70)*(.05+nb*.012)+1);x===L?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();g.globalAlpha=1;g.fillStyle='#e0303a';g.textAlign='right';g.font='600 13px Inter,sans-serif';g.fillText('Leak from Ch '+(nb+1)+'!',R,y0-4);}
+else{g.fillStyle=col[rxU];g.textAlign='right';g.font='600 13px Inter,sans-serif';g.fillText('Clean Ch '+(rxU+1)+' signal',R,y0-4);}};
+const sketch2=()=>{const c=cvs[8],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),L=24,R=W-24,base=H*0.62,top=H*0.2,seg=(R-L)/4;g.font='14px Inter,sans-serif';
+for(let i=0;i<4;i++){const x0=L+i*seg+seg*.12,x1=L+(i+1)*seg-seg*.12;g.globalAlpha=.22;g.fillStyle=col[i];g.fillRect(x0,top,x1-x0,base-top);g.globalAlpha=1;g.strokeStyle=col[i];g.lineWidth=1.5;g.strokeRect(x0,top,x1-x0,base-top);g.fillStyle=col[i];g.textAlign='center';g.fillText('Ch '+(i+1),(x0+x1)/2,(top+base)/2+5);}
+g.strokeStyle=css('--mute');g.beginPath();g.moveTo(L,base);g.lineTo(R,base);g.stroke();
+const gx=L+seg;g.strokeStyle=css('--ink');g.beginPath();g.moveTo(gx,base+4);g.lineTo(gx,base+18);g.stroke();g.fillStyle=css('--ink');g.textAlign='center';g.fillText('guard band',gx,base+34);
+g.setLineDash([6,4]);g.strokeRect(L+2*seg+seg*.04,top-12,seg*.92,base-top+18);g.setLineDash([]);g.fillText('band-pass filter',L+2.5*seg,top-18);
+g.fillStyle=css('--mute');g.textAlign='right';g.fillText('frequency →',R,H-10);};
+const ro3=new ResizeObserver(()=>{fit();sketch2();});ro3.observe(cvs[8]);sketch2();
+document.querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>{rxU=+b.dataset.rx;document.querySelectorAll('[data-rx]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+document.getElementById('gbtn').onclick=e=>{guardOn=!guardOn;e.currentTarget.setAttribute('aria-pressed',guardOn);e.currentTarget.textContent=guardOn?'Guard bands on':'Guard bands off';};
+
+const CMP=[['Peak speed','','1 Gbps',5,'20 Gbps',100],['Latency','lower is better','30–50 ms',100,'1 ms',3],['Devices per km²','','100,000',10,'1,000,000',100],['Downtime per year','lower is better','~8.8 hours',100,'~5 minutes',2],['Energy per bit','lower is better','100%',100,'~10%',10]];
+const cmp=document.getElementById('cmp');
+cmp.innerHTML=CMP.map(r=>`<div class="row"><div class="lab">${r[0]}<small>${r[1]}</small></div><div class="bar g4"><span>4G</span><div class="tr"><div class="fl" data-w="${r[3]}"></div></div><span class="v">${r[2]}</span></div><div class="bar g5"><span>5G</span><div class="tr"><div class="fl" data-w="${r[5]}"></div></div><span class="v">${r[4]}</span></div></div>`).join('');
+const grow=()=>{const f=[...cmp.querySelectorAll('.fl')];f.forEach(e=>e.style.width='0');void cmp.offsetWidth;f.forEach(e=>e.style.width=e.dataset.w+'%');};
+document.getElementById('replay').onclick=grow;
+let grown=false;onSlide=i=>{if(slides[i]?.id==='s5-feat'&&!grown){grown=true;grow();}};onSlide(cur);
+const TL=[['S','Speed','up to 20 Gbps'],['L','Latency','about 1 ms'],['M','Massive devices','1 million / km²'],['R','Reliability','99.999%'],['E','Energy','90% less, 10-yr battery'],['S','Spectrum','low, mid, mmWave'],['T','Technologies','MIMO, beams, small cells'],['S','Slicing','+ SDN/NFV, edge'],['S','Security','SUCI, mutual auth']];
+document.getElementById('tiles').innerHTML=TL.map(x=>`<div class="tile"><b>${x[0]}</b><span>${x[1]}</span><small>${x[2]}</small></div>`).join('');
+const QZ5=[
+['What is the peak data rate of 5G?',['About 1 Gbps','Up to 20 Gbps','About 100 Mbps'],1,'5G peaks at 10–20 Gbps, 10–100× 4G.'],
+['What latency does 5G URLLC target?',['About 1 ms','About 50 ms','About 1 second'],0,'URLLC aims for about 1 ms.'],
+['How many devices per km² can 5G support?',['10,000','100,000','1 million'],2,'mMTC targets 1 million devices per km².'],
+['What availability does 5G aim for?',['99%','99.9%','99.999%'],2,'99.999% means only about 5 minutes of downtime a year.'],
+['How does 5G hide the user\'s permanent ID over the air?',['Sends IMSI in clear','Uses SUCI','Uses no ID'],1,'SUCI is the SUPI encrypted with the home network\'s public key.'],
+['Which is NOT a key 5G technology?',['Massive MIMO','Network slicing','Analog FM voice'],2,'Analog voice was 1G.'],
+['What IoT battery life can 5G support?',['About 1 month','About 1 year','Up to 10 years'],2,'Low-power design gives up to 10 years for IoT sensors.']];
+mkQuiz('qs5','score5','qreset5',QZ5);
+
+const T6=[['Peak speed','~1 Gbps','~10–20 Gbps'],['Latency','30–50 ms','about 1 ms'],['Devices per km²','~100,000','~1,000,000'],['Spectrum','below 6 GHz','low + mid + mmWave (to 52.6 GHz)'],['Radio','LTE, fixed 15 kHz spacing','NR, flexible numerology'],['Antennas','MIMO (up to 8×8)','massive MIMO (64+), 3D beamforming'],['Core','EPC, hardware-based','5GC, cloud-based, SDN/NFV'],['Network slicing','No','Yes'],['Cells','mainly macro','macro + many small cells'],['Main use','mobile broadband','eMBB + mMTC + URLLC'],['Security','IMSI sometimes sent openly','SUCI hides the ID']];
+document.getElementById('t6').innerHTML=T6.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td style="color:var(--cob);font-weight:600">${r[2]}</td></tr>`).join('');
+const r6=document.getElementById('r6');
+r6.innerHTML=T6.map((r,i)=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td><button data-r="${i}">Tap to reveal</button></td></tr>`).join('');
+r6.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;const on=!b.classList.contains('shown');b.classList.toggle('shown',on);b.textContent=on?T6[+b.dataset.r][2]:'Tap to reveal';});
+document.getElementById('rall').onclick=()=>r6.querySelectorAll('button').forEach(b=>{b.classList.add('shown');b.textContent=T6[+b.dataset.r][2];});
+document.getElementById('hall').onclick=()=>r6.querySelectorAll('button').forEach(b=>{b.classList.remove('shown');b.textContent='Tap to reveal';});
+let gen=5;
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gen=+b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+const net=()=>{const c=cvs[9],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const ink=css('--ink'),mute=css('--mute'),cob=css('--cob'),col=U(),five=gen===5;
+const ground=H-34;g.strokeStyle=css('--line');g.beginPath();g.moveTo(10,ground);g.lineTo(W-10,ground);g.stroke();
+const tower=(x,h,lab)=>{g.strokeStyle=ink;g.lineWidth=2;g.beginPath();g.moveTo(x-h*.18,ground);g.lineTo(x,ground-h);g.lineTo(x+h*.18,ground);g.moveTo(x-h*.1,ground-h*.45);g.lineTo(x+h*.1,ground-h*.45);g.stroke();g.fillStyle=ink;g.beginPath();g.arc(x,ground-h,4,0,7);g.fill();g.font='13px Inter,sans-serif';g.textAlign='center';g.fillStyle=mute;g.fillText(lab,x,ground+18);};
+const phone=(x,y)=>{g.fillStyle=css('--bg');g.strokeStyle=ink;g.lineWidth=1.5;g.beginPath();g.roundRect(x-7,y-12,14,24,3);g.fill();g.stroke();};
+const phones=[[.08,.52],[.14,.70],[.07,.84],[.2,.86]].map(p=>[p[0]*W,p[1]*H]);
+const mx=W*.36,mh=H*.55,coreX=W*.78,coreY=H*.38;
+tower(mx,mh,five?'macro gNB':'eNB tower');
+let cells=[];if(five){cells=[[W*.22,H*.30],[W*.5,H*.42]];cells.forEach((p,i)=>{const x=p[0],h=ground-p[1];g.strokeStyle=ink;g.lineWidth=2;g.beginPath();g.moveTo(x,ground);g.lineTo(x,ground-h*.5);g.stroke();g.fillStyle=cob;g.beginPath();g.roundRect(x-6,ground-h*.5-10,12,10,2);g.fill();});g.font='13px Inter,sans-serif';g.fillStyle=mute;g.textAlign='center';cells.forEach(p=>{const yy=ground-(ground-p[1])*.5-16;g.lineWidth=4;g.strokeStyle=css('--bg');g.strokeText('small cell',p[0],yy);g.fillText('small cell',p[0],yy);});}
+phones.forEach(p=>phone(p[0],p[1]));
+if(five){for(let i=0;i<14;i++){const x=W*(.04+((i*37)%100)/100*.26),y=H*(.30+((i*53)%100)/100*.18);g.fillStyle=col[3];g.globalAlpha=.85;g.beginPath();g.arc(x,y,3.2,0,7);g.fill();}g.globalAlpha=1;g.fillStyle=col[3];g.font='13px Inter,sans-serif';g.textAlign='left';g.fillText('IoT devices',W*.04,H*.26);
+phones.forEach((p,i)=>{g.globalAlpha=.16;g.fillStyle=cob;g.beginPath();g.moveTo(mx,ground-mh);const a=Math.atan2(p[1]-(ground-mh),p[0]-mx),d=Math.hypot(p[0]-mx,p[1]-(ground-mh));g.lineTo(mx+Math.cos(a-.09)*d,ground-mh+Math.sin(a-.09)*d);g.lineTo(mx+Math.cos(a+.09)*d,ground-mh+Math.sin(a+.09)*d);g.closePath();g.fill();g.globalAlpha=1;});}
+else{g.globalAlpha=.08;g.fillStyle=mute;g.beginPath();g.arc(mx,ground-mh,W*.33,0,7);g.fill();g.globalAlpha=1;}
+const cw=Math.min(W*.3,190),ch=five?120:80;
+if(five){g.fillStyle=css('--zone');g.strokeStyle=cob;g.lineWidth=2;g.beginPath();const cx=coreX,cy=coreY;g.ellipse(cx,cy,cw/2,ch/2,0,0,7);g.fill();g.stroke();g.fillStyle=cob;g.font='600 14px Inter,sans-serif';g.textAlign='center';g.fillText('5GC (cloud)',cx,cy-ch/2+26);g.font='13px Inter,sans-serif';g.fillStyle=mute;g.fillText('SDN / NFV',cx,cy-ch/2+42);
+['eMBB','URLLC','mMTC'].forEach((n,i)=>{const y=cy-4+i*16;g.fillStyle=col[i];g.globalAlpha=.85;g.fillRect(cx-cw*.32,y,cw*.64,11);g.globalAlpha=1;g.fillStyle='#fff';g.font='600 11px Inter,sans-serif';g.fillText(n,cx,y+9);});}
+else{g.fillStyle=css('--zone');g.strokeStyle=mute;g.lineWidth=2;g.beginPath();g.roundRect(coreX-cw/2,coreY-ch/2,cw,ch,6);g.fill();g.stroke();g.fillStyle=ink;g.font='600 14px Inter,sans-serif';g.textAlign='center';g.fillText('EPC core',coreX,coreY-4);g.font='13px Inter,sans-serif';g.fillStyle=mute;g.fillText('hardware boxes',coreX,coreY+14);}
+g.strokeStyle=mute;g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();g.moveTo(mx,ground-mh);g.lineTo(coreX-cw/2,coreY);g.stroke();g.setLineDash([]);
+const sp=five?1.1:.28,n=five?6:3;for(let k=0;k<n;k++){const f=((t*sp+k/n)%1);const p=phones[k%4];let x,y;if(f<.5){const u=f/.5;x=p[0]+(mx-p[0])*u;y=p[1]+(ground-mh-p[1])*u;}else{const u=(f-.5)/.5;x=mx+(coreX-cw/2-mx)*u;y=ground-mh+(coreY-(ground-mh))*u;}g.fillStyle=five?cob:mute;g.beginPath();g.arc(x,y,4.5,0,7);g.fill();}
+g.fillStyle=five?cob:ink;g.font='600 '+(W<460?'14px':'16px')+' Inter,sans-serif';g.textAlign='left';g.fillText(five?'5G: ~20 Gbps · ~1 ms · 1M devices/km²':'4G: ~1 Gbps · 30–50 ms · 100k devices/km²',12,22);};
+const QZ6=[
+['What core network does 4G use?',['EPC, hardware-based','5GC, cloud-based','MSC only'],0,'4G uses the Evolved Packet Core on dedicated hardware.'],
+['Which generation has network slicing?',['4G','5G','Both'],1,'Slicing is new in 5G, built on SDN/NFV.'],
+['What is typical 4G latency?',['About 1 ms','30–50 ms','About 1 second'],1,'5G cuts it to about 1 ms.'],
+['What antenna technology does 5G use?',['MIMO up to 8×8 only','Massive MIMO with 64+ antennas','A single antenna'],1,'Massive MIMO with 3D beamforming.'],
+['What subcarrier spacing does 4G LTE use?',['Fixed 15 kHz','Flexible 15–240 kHz','1 MHz'],0,'5G NR makes it flexible (numerology).'],
+['What is the 5G radio interface called?',['LTE','NR (New Radio)','GSM'],1,'NR is the 5G air interface.'],
+['Devices per km²: 4G vs 5G?',['100,000 vs 1,000,000','1,000,000 vs 100,000','Same'],0,'5G supports about 10× more devices.']];
+mkQuiz('qs6','score6','qreset6',QZ6);
+
+let ucSel=0;
+const UC=[['eMBB · enhanced Mobile Broadband','Speed: up to 20 Gbps down, 10 Gbps up, about 4 ms latency.','Apps: 4K/8K video, cloud gaming, AR/VR, holograms, remote classrooms.'],['mMTC · massive Machine Type Communication','Count: 1 million low-power devices per km², battery up to 10 years.','Apps: smart homes, smart cities, smart meters, farm sensors, logistics tracking.'],['URLLC · Ultra-Reliable Low Latency Communication','Delay: under 1 ms, 99.99% reliable, low data rate.','Apps: self-driving cars, remote surgery, factory robots, drones, traffic safety.']];
+const ucBox=()=>{const u=UC[ucSel];document.getElementById('ucbox').innerHTML=`<h3>${u[0]}</h3><p>${u[1]}</p><p>${u[2]}</p>`;};ucBox();
+document.querySelectorAll('[data-uc]').forEach(b=>b.onclick=()=>{ucSel=+b.dataset.uc;document.querySelectorAll('[data-uc]').forEach(x=>x.setAttribute('aria-pressed',x===b));ucBox();});
+const tri=()=>{const c=cvs[10],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),R=Math.min(W,H)*.15,P=[[W/2,R+14],[R+18,H-R-14],[W-R-18,H-R-14]],names=['eMBB','mMTC','URLLC'],sub=['speed','count','delay'],cc=[col[0],col[3],col[1]];
+g.strokeStyle=css('--line');g.lineWidth=2;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.stroke();
+g.fillStyle=css('--mute');g.font='600 15px "Space Grotesk",sans-serif';g.textAlign='center';g.fillText('One 5G network',W/2,(P[0][1]+P[1][1]*2)/3+6);
+P.forEach((p,i)=>{const on=i===ucSel;g.globalAlpha=on?1:.45;g.fillStyle=css('--bg');g.strokeStyle=cc[i];g.lineWidth=on?3.5:1.5;g.beginPath();g.arc(p[0],p[1],R,0,7);g.fill();g.stroke();
+g.save();g.beginPath();g.arc(p[0],p[1],R-4,0,7);g.clip();
+if(i===0){for(let k=0;k<6;k++){const bw=R*.16,x=p[0]-R*.6+k*R*.24,h=R*(.35+.3*Math.abs(Math.sin(t*3+k)));g.fillStyle=cc[0];g.fillRect(x,p[1]+R*.2-h,bw,h);}}
+if(i===1){for(let k=0;k<26;k++){const a=k*2.4+t*(.4+(k%3)*.15),r=R*(.25+(k%5)*.12);g.fillStyle=cc[1];g.beginPath();g.arc(p[0]+Math.cos(a)*r,p[1]-R*.08+Math.sin(a)*r*.7,2.6,0,7);g.fill();}}
+if(i===2){const x0=p[0]-R*.55,x1=p[0]+R*.55,f=(t*2.5)%1,x=x0+(x1-x0)*(f<.5?f*2:2-f*2);g.strokeStyle=css('--line');g.lineWidth=2;g.beginPath();g.moveTo(x0,p[1]);g.lineTo(x1,p[1]);g.stroke();g.fillStyle=cc[2];g.beginPath();g.arc(x,p[1],6,0,7);g.fill();g.fillStyle=css('--ink');g.font='13px Inter,sans-serif';g.fillText('< 1 ms',p[0],p[1]-R*.3);}
+g.restore();g.fillStyle=cc[i];g.font='600 16px "Space Grotesk",sans-serif';g.textAlign='center';g.fillText(names[i],p[0],p[1]+R*.62);g.fillStyle=css('--mute');g.font='13px Inter,sans-serif';g.fillText(sub[i],p[0],p[1]+R+16>H-2?p[1]-R-6:p[1]+R+16);g.globalAlpha=1;});};
+const SORT=[['4K video streaming',0],['Remote surgery',2],['Smart electricity meters',1],['Self-driving car braking',2],['Cloud gaming',0],['Farm soil sensors',1],['Factory robot arm',2],['VR headset at a stadium',0],['Smart street lights',1]];const SN=['eMBB','mMTC','URLLC'];const sGot=new Array(SORT.length).fill(null);
+const sortR=()=>{document.getElementById('sort').innerHTML=SORT.map((x,i)=>`<div class="it"><span>${x[0]}</span><div class="bs">${SN.map((n,j)=>`<button data-s="${i}" data-c="${j}" class="${sGot[i]===null?'':(j===x[1]?'ok':(j===sGot[i]?'no':''))}">${n}</button>`).join('')}</div></div>`).join('');const n=sGot.filter(v=>v!==null).length,c=sGot.filter((v,i)=>v===SORT[i][1]).length;document.getElementById('sortscore').textContent=n?`Sorted ${c} / ${SORT.length} correctly`:'Tap the right use case for each item.';};
+document.getElementById('sort').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const i=+b.dataset.s;if(sGot[i]!==null)return;sGot[i]=+b.dataset.c;sortR();});sortR();
+const QZM1=[
+['Which body defined the three 5G use cases (IMT-2020)?',['ITU','IEEE','ETSI'],0,'ITU set the IMT-2020 requirements: eMBB, mMTC, URLLC.'],
+['What is the eMBB peak download target?',['1 Gbps','20 Gbps','100 Mbps'],1,'eMBB: 20 Gbps down, 10 Gbps up.'],
+['mMTC is designed for…',['Very high speed video','Huge numbers of low-power devices','Remote surgery'],1,'1 million devices per km², long battery life.'],
+['What latency does URLLC target?',['Under 1 ms','About 50 ms','About 1 second'],0,'Plus 99.99% reliability.'],
+['Remote surgery belongs to which use case?',['eMBB','mMTC','URLLC'],2,'It cannot tolerate delay or failure.'],
+['A smart city with 50,000 sensors uses…',['eMBB','mMTC','URLLC'],1,'Many devices sending small data.'],
+['How long can mMTC device batteries last?',['About 1 week','About 1 year','Up to 10 years'],2,'Low power and small data give up to 10 years.']];
+mkQuiz('qsm1','scorem1','qresetm1',QZM1);
+
+const QQ={qpsk:[
+['How many bits does one QPSK symbol carry?',['1','2','4'],1,'4 phases = log2(4) = 2 bits.'],
+['What is the angle between neighbouring QPSK phases?',['45°','90°','180°'],1,'360° ÷ 4 = 90°.'],
+['Which carrier does the Q arm use?',['cos ωt','sin ωt','Neither'],1,'I = cos, Q = sin (90° shifted).'],
+['QPSK is like two ___ signals in quadrature.',['BPSK','QAM','FSK'],0,'Each arm is a BPSK signal; together they make QPSK.'],
+['What happens to QPSK amplitude?',['Stays constant','Changes with bits','Drops to zero'],0,'Only the phase changes, which helps against noise.'],
+['What does the QPSK receiver need?',['Coherent (synchronised) detection','No sync at all','Guard bands'],0,'It must know the carrier phase to decide the bits.']],
+chal:[
+['Why does mmWave need many more cell sites?',['Short range and poor wall penetration','It is too cheap','It uses codes'],0,'High frequencies fade fast and are blocked easily.'],
+['Which of these is a challenge?',['Spectrum availability','IoT growth','New jobs'],0,'Licences are limited and expensive.'],
+['Which of these is an opportunity?',['Interference','Remote surgery and self-driving cars','High cost'],1,'URLLC enables mission-critical apps.'],
+['The standards challenge means…',['Different vendors must work together','Phones are too big','Towers are too tall'],0,'Interoperability across vendors and devices.'],
+['What turns 5G challenges into opportunities?',['Small cells, massive MIMO, slicing, SDN','Going back to 2G','Removing towers'],0,'These technologies fix coverage, capacity and flexibility.'],
+['The backhaul challenge is about…',['Carrying huge traffic from many cells to the core','Battery size','Screen resolution'],0,'Dense small cells create massive backhaul demand.']],
+ofdm:[
+['Why does OFDM need no guard bands?',['Each peak sits on the others’ nulls (orthogonal)','It uses codes','It uses time slots'],0,'Orthogonal subcarriers overlap without interfering.'],
+['What does the IFFT do in OFDM?',['Creates the orthogonal subcarriers','Removes noise','Adds guard bands'],0,'The FFT at the receiver separates them again.'],
+['What does the cyclic prefix prevent?',['Inter-symbol interference','Battery drain','Handoff'],0,'It absorbs multipath echoes between symbols.'],
+['Why does OFDM resist multipath fading?',['Each subcarrier is slow and narrow','It uses one carrier','It uses mmWave only'],0,'Narrow subcarriers see flat fading.'],
+['What is a drawback of OFDM?',['High peak-to-average power (PAPR)','Low spectral efficiency','Cannot use QAM'],0,'Also sensitive to frequency offset.'],
+['What is the multi-user version of OFDM?',['OFDMA','CDMA','TDMA'],0,'Users get different sets of subcarriers.']],
+qam:[
+['What does QAM change?',['Phase only','Amplitude only','Both phase and amplitude'],2,'That is how it packs in more bits than QPSK.'],
+['How many bits per symbol in 64-QAM?',['4','6','8'],1,'log2(64) = 6.'],
+['What does the 16-QAM constellation look like?',['A 4 × 4 grid of dots','A circle of 4 dots','A line of 16 dots'],0,'16 points on a square grid.'],
+['Why does QAM use more phase changes than amplitude levels?',['Amplitude is more hurt by noise','Phase is cheaper to make','Amplitude cannot change'],0,'Phase differences are easier to tell apart in noise.'],
+['What is true of higher-order QAM?',['Faster but more noise-sensitive','Slower','Always uses less power'],0,'More points sit closer together.'],
+['In the QAM demodulator, the low-pass filter removes…',['The 2ω terms','The message','The cos carrier only'],0,'What is left is m1(t) or m2(t).']],
+cdma:[
+['Two different orthogonal codes multiplied and summed give…',['0','N','1'],0,'That is why other users cancel out.'],
+['How is bit 0 sent in CDMA examples?',['−1','0','+1'],0,'1 → +1, 0 → −1.'],
+['What does a silent user send?',['−1','0','+1'],1,'Silent → 0, so it adds nothing.'],
+['Sum · C1 = −4. With N = 4, the bit is…',['Bit 0','Bit 1','Silent'],0,'−4 ÷ 4 = −1 → bit 0.'],
+['What fixes the near-far problem?',['Power control','Guard bands','Time slots'],0,'Phones near the tower must lower their power.'],
+['What is the CDMA frequency reuse factor?',['1','3','7'],0,'Every cell can reuse the same frequency.']]};
+Object.keys(QQ).forEach(k=>mkQuiz('qs-'+k,'score-'+k,'qreset-'+k,QQ[k]));
+
+let qb=-1;document.querySelectorAll('[data-qb]').forEach(b=>b.onclick=()=>{qb=+b.dataset.qb;document.querySelectorAll('[data-qb]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+const QB=['00','01','11','10'],QA=[45,135,225,315];
+const qpskD=()=>{const c=cvs[11],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const sel=qb<0?Math.floor(t/1.4)%4:qb,cob=css('--cob'),ink=css('--ink'),mute=css('--mute'),side=W>=520;
+const cw=side?Math.min(W*.42,H-20):W-20,cx=side?cw/2+14:W/2,cy=side?H/2:Math.min(H*.3,cw/2)+10,r=Math.min(cw,side?H:H*.55)*.32;
+g.strokeStyle=css('--line');g.lineWidth=1;g.beginPath();g.moveTo(cx-r*1.4,cy);g.lineTo(cx+r*1.4,cy);g.moveTo(cx,cy-r*1.4);g.lineTo(cx,cy+r*1.4);g.stroke();g.beginPath();g.arc(cx,cy,r,0,7);g.setLineDash([4,4]);g.stroke();g.setLineDash([]);
+g.fillStyle=mute;g.font='13px Inter,sans-serif';g.textAlign='left';g.fillText('I (cos)',cx+r*1.05,cy-6);g.textAlign='center';g.fillText('Q (sin)',cx,cy-r*1.4-4);
+QA.forEach((a,i)=>{const x=cx+r*Math.cos(a*Math.PI/180),y=cy-r*Math.sin(a*Math.PI/180),on=i===sel;if(on){g.strokeStyle=cob;g.lineWidth=2;g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();}g.fillStyle=on?cob:mute;g.beginPath();g.arc(x,y,on?8:5,0,7);g.fill();g.fillStyle=on?cob:ink;g.font=(on?'600 ':'')+'14px Inter,sans-serif';g.fillText(QB[i],x+(Math.cos(a*Math.PI/180)>0?22:-22),y+(Math.sin(a*Math.PI/180)>0?-8:16));});
+const x0=side?cw+40:16,x1=W-14,yc=side?H/2:H*.78,amp=side?H*.22:H*.13,ph=QA[sel]*Math.PI/180;
+g.strokeStyle=mute;g.lineWidth=1.2;g.setLineDash([5,4]);g.beginPath();for(let x=x0;x<=x1;x+=2){const y=yc-amp*Math.cos((x-x0)/(x1-x0)*4*Math.PI);x===x0?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();g.setLineDash([]);
+g.strokeStyle=cob;g.lineWidth=2.6;g.beginPath();for(let x=x0;x<=x1;x+=2){const y=yc-amp*Math.cos((x-x0)/(x1-x0)*4*Math.PI+ph);x===x0?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();
+g.fillStyle=cob;g.font='600 16px Inter,sans-serif';g.textAlign='left';g.fillText('Bits '+QB[sel]+' → phase '+QA[sel]+'°',x0,side?yc-amp-18:yc-amp-12);g.fillStyle=mute;g.font='13px Inter,sans-serif';g.fillText('dashed = 0° reference',x0,yc+amp+20);};
+
+const CT1=[['C','Cost'],['S','Spectrum'],['C','Coverage'],['B','Blockage'],['B','Backhaul'],['S','Standards'],['S','Security'],['E','Energy']],CT2=[['U','User experience'],['I','IoT growth'],['I','Industry 4.0'],['M','Mission-critical'],['E','Economy and jobs']];
+const ctR=(id,a)=>{document.getElementById(id).innerHTML=a.map(x=>`<button><b>${x[0]}</b><span>${x[1]}</span></button>`).join('');};ctR('ct1',CT1);ctR('ct2',CT2);
+['ct1','ct2'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.classList.toggle('hid');}));
+document.getElementById('cthide').onclick=()=>document.querySelectorAll('.ctile button').forEach(b=>b.classList.add('hid'));
+document.getElementById('ctshow').onclick=()=>document.querySelectorAll('.ctile button').forEach(b=>b.classList.remove('hid'));
+
+let om='o';document.querySelectorAll('[data-om]').forEach(b=>b.onclick=()=>{om=b.dataset.om;document.querySelectorAll('[data-om]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+const sinc=x=>Math.abs(x)<1e-6?1:Math.sin(Math.PI*x)/(Math.PI*x);
+const ofdmD=()=>{const c=cvs[12],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const col=U(),L=20,R=W-20,base=H*.62,A=H*.42,ink=css('--ink'),mute=css('--mute');
+const n=om==='o'?7:3,band=R-L,sp=om==='o'?band/(n+1):band/(n+0.4),w=om==='o'?sp:sp*.42,cs=Array.from({length:n},(_,k)=>L+sp*(k+(om==='o'?1:.7)));const hi=Math.floor(t/1.2)%n;
+g.strokeStyle=css('--line');g.beginPath();g.moveTo(L,base);g.lineTo(R,base);g.stroke();
+cs.forEach((c0,k)=>{const on=k===hi,cl=col[k%4];g.strokeStyle=cl;g.globalAlpha=on?1:.55;g.lineWidth=on?2.8:1.5;g.beginPath();for(let x=L;x<=R;x+=1.5){const y=base-A*sinc((x-c0)/w);x===L?g.moveTo(x,y):g.lineTo(x,y);}g.stroke();g.globalAlpha=1;});
+if(om==='o'){const c0=cs[hi];g.strokeStyle=ink;g.setLineDash([4,4]);g.lineWidth=1;g.beginPath();g.moveTo(c0,base-A-8);g.lineTo(c0,base+10);g.stroke();g.setLineDash([]);cs.forEach((cc,k)=>{if(k!==hi){g.fillStyle=ink;g.beginPath();g.arc(cc,base,3.5,0,7);g.fill();}});g.fillStyle=ink;g.beginPath();g.arc(c0,base-A,5,0,7);g.fill();}
+else{g.fillStyle=mute;g.font='13px Inter,sans-serif';g.textAlign='center';for(let k=0;k<n-1;k++){const gx=(cs[k]+cs[k+1])/2;g.fillText('guard',gx,base+20);}}
+g.fillStyle=om==='o'?css('--cob'):ink;g.font='600 '+(W<460?'14px':'16px')+' Inter,sans-serif';g.textAlign='left';g.fillText(om==='o'?'OFDM: 7 subcarriers fit, overlapping':'FDM: only 3 carriers fit, with guard bands',L,24);
+g.fillStyle=mute;g.font='13px Inter,sans-serif';g.textAlign='left';g.fillText(om==='o'?'Peak of one = zero of the others (dots on the axis)':'Gaps waste bandwidth',L,H-14);g.textAlign='right';g.fillText('frequency →',R,base+38);};
+
+let qm=16,noise=.2;const qamD=()=>{const c=cvs[13],g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight;g.clearRect(0,0,W,H);const m=Math.sqrt(qm),S=Math.min(W,H)-70,ox=(W-S)/2,oy=40,step=S/m,col=U(),ink=css('--ink'),mute=css('--mute');let seed=7;const rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647-.5;};
+g.strokeStyle=css('--line');g.lineWidth=1;for(let i=1;i<m;i++){g.beginPath();g.moveTo(ox+i*step,oy);g.lineTo(ox+i*step,oy+S);g.moveTo(ox,oy+i*step);g.lineTo(ox+S,oy+i*step);g.stroke();}g.strokeRect(ox,oy,S,S);
+for(let i=0;i<m;i++)for(let j=0;j<m;j++){const cx=ox+(i+.5)*step,cy=oy+(j+.5)*step;g.fillStyle=col[0];g.globalAlpha=.55;for(let k=0;k<14;k++){g.beginPath();g.arc(cx+rnd()*noise*S*.32,cy+rnd()*noise*S*.32,2,0,7);g.fill();}g.globalAlpha=1;g.fillStyle=ink;g.beginPath();g.arc(cx,cy,m>6?2.5:4,0,7);g.fill();}
+g.fillStyle=ink;g.font='600 16px Inter,sans-serif';g.textAlign='left';g.fillText(qm+'-QAM: '+Math.log2(qm)+' bits per symbol',ox,26);g.fillStyle=mute;g.font='13px Inter,sans-serif';g.textAlign='center';g.fillText('I (cos) →',ox+S/2,oy+S+20);};
+const qamRo=new ResizeObserver(()=>{fit();qamD();});qamRo.observe(cvs[13]);qamD();
+document.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>{qm=+b.dataset.qm;document.querySelectorAll('[data-qm]').forEach(x=>x.setAttribute('aria-pressed',x===b));qamD();});
+document.getElementById('noise').addEventListener('input',e=>{noise=+e.target.value/100;document.getElementById('nval').textContent=e.target.value+'%';qamD();});
+
+const CD=[[1,1,1,1],[1,-1,1,-1],[1,1,-1,-1],[1,-1,-1,1]],cdB=[-1,1,0,1];let dcU=1;const bl=v=>v===1?'bit 1 → +1':v===-1?'bit 0 → −1':'silent → 0';
+const cdR=()=>{const sum=[0,1,2,3].map(k=>CD.reduce((s,c,i)=>s+c[k]*cdB[i],0)),pr=sum.map((v,k)=>v*CD[dcU][k]),tot=pr.reduce((a,b)=>a+b,0),bit=tot/4;
+document.getElementById('cdg').innerHTML=CD.map((c,i)=>`<div class="r"><span style="display:inline-flex;align-items:center;gap:6px"><i class="dot" style="background:var(--u${i+1})"></i>User ${i+1}</span><code>code ${fmt(c)}</code><button data-cb="${i}">${bl(cdB[i])}</button></div>`).join('')+`<div class="r" style="border-top:1px solid var(--line);padding-top:6px"><b>Sum</b><code><b>${fmt(sum)}</b></code><span></span></div>`;
+document.getElementById('cdout').innerHTML=`<b>Decode User ${dcU+1}:</b> <code>${fmt(sum)}</code> × <code>${fmt(CD[dcU])}</code> = <code>${fmt(pr)}</code> → sum ${tot} → ÷ 4 = ${bit} → <b>${bit>0?'bit 1':bit<0?'bit 0':'silent'}</b>. ${bit===cdB[dcU]?'Matches what User '+(dcU+1)+' sent.':''}`;};
+document.getElementById('cdg').addEventListener('click',e=>{const b=e.target.closest('button[data-cb]');if(!b)return;const i=+b.dataset.cb;cdB[i]=cdB[i]===1?-1:cdB[i]===-1?0:1;cdR();});
+document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{dcU=+b.dataset.dc;document.querySelectorAll('[data-dc]').forEach(x=>x.setAttribute('aria-pressed',x===b));cdR();});cdR();
+
+const QNAME={qs:'Q1 · FDMA, TDMA, CDMA',qs2:'Q2 · Advantages of TDMA',qs4:'Q4 · FDMA principle',qs5:'Q5 · Key features of 5G',qs6:'Q6 · 4G vs 5G',qsm1:'Use cases of 5G','qs-qpsk':'QPSK','qs-chal':'Challenges and opportunities','qs-ofdm':'OFDM','qs-qam':'QAM','qs-cdma':'CDMA with example'};
+const ALLQ=QREG.flatMap(([id,arr])=>arr.map(q=>({t:QNAME[id]||id,q})));
+const topics=[...new Set(ALLQ.map(x=>x.t))];
+const ftSel=document.getElementById('fttopic');ftSel.innerHTML=`<option value="">All topics (${ALLQ.length} questions)</option>`+topics.map(t=>`<option value="${t}">${t} (${ALLQ.filter(x=>x.t===t).length})</option>`).join('');
+let ftList=[],ftI=0,ftAns=null,ftRight=0,ftMiss=[];
+const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+const ftStart=list=>{ftList=shuf(list).map(x=>({t:x.t,q:x.q,p:shuf(x.q[1].map((_,i)=>i))}));ftI=0;ftAns=null;ftRight=0;ftMiss=[];ftR();};
+const ftR=()=>{const card=document.getElementById('ftcard');
+ if(ftI>=ftList.length){const pct=Math.round(ftRight/Math.max(1,ftList.length)*100);card.innerHTML=`<p class="meta"><span>Finished</span></p><div class="big">${ftRight} / ${ftList.length}</div><p style="margin:0 0 6px;font-weight:600">${pct}% · ${pct>=85?'Exam ready. Great work.':pct>=60?'Good. Revise the ones below.':'Go back to the slides for the topics below, then retry.'}</p>`+(ftMiss.length?`<p style="margin:12px 0 0;font-weight:600">Missed (${ftMiss.length})</p><ol class="miss">${ftMiss.map(x=>`<li><span style="color:var(--mute);font-size:14px">${x.t}</span><br>${x.q[0]}<br><b style="color:var(--u3)">${x.q[1][x.q[2]]}</b></li>`).join('')}</ol><button class="nx" id="ftretry">Retry missed only</button>`:'');const r=document.getElementById('ftretry');if(r)r.onclick=()=>ftStart(ftMiss);return;}
+ const x=ftList[ftI],q=x.q;card.innerHTML=`<div class="meta"><span>Question <b>${ftI+1}</b> of ${ftList.length}</span><span>${x.t}</span><span>Score <b>${ftRight}</b></span></div><div class="prog"><i style="width:${ftI/ftList.length*100}%"></i></div><p class="qq">${q[0]}</p><div class="op">${x.p.map(j=>`<button data-fo="${j}" class="${ftAns===null?'':(j===q[2]?'ok':(j===ftAns?'no':''))}">${q[1][j]}</button>`).join('')}</div><p class="fb">${ftAns===null?'':(ftAns===q[2]?'<b style="color:var(--u3)">Correct.</b> ':'<b style="color:var(--u2)">Not quite.</b> ')+q[3]}</p>${ftAns===null?'':`<button class="nx" id="ftnext">${ftI+1<ftList.length?'Next question':'See results'}</button>`}`;
+ const n=document.getElementById('ftnext');if(n){n.onclick=()=>{ftI++;ftAns=null;ftR();};n.focus({preventScroll:true});}};
+document.getElementById('ftcard').addEventListener('click',e=>{const b=e.target.closest('button[data-fo]');if(!b||ftAns!==null)return;ftAns=+b.dataset.fo;const x=ftList[ftI];if(ftAns===x.q[2])ftRight++;else ftMiss.push(x);ftR();});
+const ftPool=()=>ftSel.value?ALLQ.filter(x=>x.t===ftSel.value):ALLQ;
+ftSel.addEventListener('change',()=>ftStart(ftPool()));document.getElementById('ftstart').onclick=()=>ftStart(ftPool());
+ftStart(ALLQ);
+
+let last=performance.now();
+const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(!reduce)t+=dt;[0,1,2,3].forEach(i=>{if(Math.abs(i-cur)<=1)big(i);});if(Math.abs(sIdx('s-exam')-cur)<=1)trio();if(Math.abs(sIdx('s2-adv')-cur)<=1)adv();if(Math.abs(sIdx('s4-how')-cur)<=1)fdmaRx();if(Math.abs(sIdx('s6-cmp')-cur)<=1)net();if(Math.abs(sIdx('m1-tri')-cur)<=1)tri();if(Math.abs(sIdx('qpsk-1')-cur)<=1)qpskD();if(Math.abs(sIdx('ofdm-1')-cur)<=1)ofdmD();requestAnimationFrame(loop);};
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
